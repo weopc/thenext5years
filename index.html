@@ -80,18 +80,57 @@ h1 em{font-style:italic;font-weight:400;color:var(--sage)}
 }
 .lede b{color:var(--ink);font-weight:600}
 
-/* ---- track ---- */
+/* ---- section shell ---- */
 .track{margin-top:2.9rem}
 .th{display:flex;align-items:baseline;gap:.85rem;margin-bottom:.3rem;flex-wrap:wrap}
 .th h2{font-family:Petrona,Georgia,serif;font-weight:600;font-size:1.35rem;margin:0;letter-spacing:-.01em}
-.th .tag{
+.sn{
+  font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;
+  color:var(--ink-faint);flex:none;
+}
+.tag{
   font-family:"JetBrains Mono",monospace;font-size:.64rem;letter-spacing:.1em;
   text-transform:uppercase;padding:.2rem .45rem;border-radius:2px;
   background:var(--sage-wash);color:var(--sage);
 }
-.track.macro .th .tag{background:var(--plum-wash);color:var(--plum)}
+.tag.plum{background:var(--plum-wash);color:var(--plum)}
 .th .r{flex:1;min-width:2rem;height:1px;background:var(--line)}
 .tn{margin:0 0 1.1rem;font-size:.9rem;color:var(--ink-soft);max-width:62ch}
+.tn b{color:var(--ink);font-weight:600}
+
+/* ---- goal checklist ---- */
+.glist{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr))}
+.gg{
+  background:var(--surface);border:1px solid var(--line);
+  border-left:3px solid var(--sage);border-radius:3px;
+  padding:1.05rem 1.15rem 1.1rem;
+}
+.gg h3{
+  font-family:"JetBrains Mono",monospace;font-weight:500;font-size:.64rem;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--sage);margin:0 0 .55rem;
+}
+.gg ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.1rem}
+.gg li{display:flex;align-items:flex-start;gap:.6rem}
+.gg label{
+  font-size:.88rem;color:var(--ink);cursor:pointer;
+  padding:.24rem 0;flex:1;line-height:1.5;
+}
+.gg input[type=checkbox]{
+  appearance:none;-webkit-appearance:none;flex:none;position:relative;
+  width:1.02rem;height:1.02rem;margin:.44rem 0 0;cursor:pointer;
+  border:1px solid var(--line);border-radius:2px;background:var(--ground);
+  transition:background .12s ease,border-color .12s ease;
+}
+.gg input[type=checkbox]:hover{border-color:var(--sage)}
+.gg input[type=checkbox]:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
+.gg input[type=checkbox]:checked{background:var(--sage);border-color:var(--sage)}
+.gg input[type=checkbox]:checked::after{
+  content:"";position:absolute;left:.3rem;top:.14rem;
+  width:.26rem;height:.5rem;border:solid var(--surface);
+  border-width:0 1.6px 1.6px 0;transform:rotate(45deg);
+}
+.gg li.done label{color:var(--ink-faint);text-decoration:line-through}
+.gt.ph{color:var(--ink-faint);font-style:italic}
 
 /* ---- page card ---- */
 .card{
@@ -99,10 +138,11 @@ h1 em{font-style:italic;font-weight:400;color:var(--sage)}
   border-left:3px solid var(--sage);border-radius:3px;
   padding:1.35rem 1.4rem 1.45rem;transition:background .13s ease,transform .13s ease;
 }
-.track.macro .card{border-left-color:var(--plum)}
+.card.macro{border-left-color:var(--plum)}
 .card+.card{margin-top:.8rem}
 .card:hover,.card:focus-visible{background:var(--surface-2);transform:translateX(2px);outline:none}
 .card:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
+.card .ch{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:.6rem}
 .card h3{
   font-family:Petrona,Georgia,serif;font-weight:600;font-size:1.22rem;margin:0;
   line-height:1.26;text-wrap:balance;
@@ -119,7 +159,7 @@ h1 em{font-style:italic;font-weight:400;color:var(--sage)}
   font-family:"JetBrains Mono",monospace;font-size:.66rem;color:var(--ink-faint);
 }
 .card .foot b{color:var(--sage);font-weight:500}
-.track.macro .card .foot b{color:var(--plum)}
+.card.macro .foot b{color:var(--plum)}
 
 /* ---- source list ---- */
 .srcs{margin-top:.85rem;display:flex;flex-direction:column;gap:.3rem}
@@ -136,6 +176,15 @@ h1 em{font-style:italic;font-weight:400;color:var(--sage)}
 }
 .srcs .todo{color:var(--plum);border-color:var(--plum)}
 
+/* ---- deliberately empty section ---- */
+.stub{
+  border:1px dashed var(--line);border-radius:3px;background:var(--surface);
+  padding:2.1rem 1.4rem;text-align:center;
+  font-family:"JetBrains Mono",monospace;font-size:.7rem;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--ink-faint);
+}
+.stub b{display:block;color:var(--plum);font-weight:500;margin-bottom:.5rem}
+
 footer{
   margin-top:3.4rem;padding-top:1.3rem;border-top:1px solid var(--line);
   font-family:"JetBrains Mono",monospace;font-size:.66rem;color:var(--ink-faint);
@@ -148,44 +197,93 @@ footer{
 <div class="wrap">
 
 <header class="hero">
-  <div class="kicker">Chuỗi ghi chú · 5 năm tới</div>
+  <div class="kicker">Mục tiêu · Ghi chú · 5 năm tới</div>
   <h1>Next<br><em>Five Years</em></h1>
-  <p class="lede">Hai thứ quyết định 5 năm tới: <b>cách bạn nghĩ</b>, và <b>điều đang thực sự xảy ra</b> với nền kinh tế. Tư duy trước — vì nó là lăng kính để đọc mọi thứ còn lại.</p>
+  <p class="lede">Ba thứ giữ ở cùng một chỗ: <b>mục tiêu</b> của 5 năm tới, <b>những gì đang học</b> để tới đó, và một mục nữa còn để trống.</p>
 </header>
 
-<!-- ============ TRACK 1 ============ -->
+<!-- ============ 01 · MỤC TIÊU ============ -->
 <section class="track">
   <div class="th">
-    <h2>Tư duy</h2>
-    <span class="tag">Mô hình tư duy</span>
+    <span class="sn">01</span>
+    <h2>Mục tiêu 5 năm</h2>
+    <span class="tag">2026 → 2031</span>
     <div class="r"></div>
   </div>
-  <p class="tn">Latticework của Charlie Munger — hệ thống mô hình tư duy để nhìn hiện tại bớt méo mó hơn.</p>
+  <p class="tn">Tick được lưu trong browser này (localStorage) — đóng file mở lại vẫn còn.</p>
+
+  <!-- ==================================================================
+       ĐIỀN MỤC TIÊU Ở ĐÂY
+
+       Sửa một dòng  : thay chữ "[điền mục tiêu]" bằng mục tiêu thật,
+                       rồi đổi class="gt ph" thành class="gt".
+       Thêm một dòng : copy cả khối <li>...</li>, đặt id MỚI chưa dùng
+                       (đổi cả for="..." của <label> cho khớp id).
+       Xóa một dòng  : xóa cả khối <li>...</li>.
+
+       ĐỪNG đổi id của dòng đã tick — id chính là khóa lưu trạng thái.
+       ================================================================== -->
+  <div class="glist">
+    <div class="gg">
+      <h3>Sự nghiệp</h3>
+      <ul>
+        <li><input type="checkbox" id="g-career-1"><label for="g-career-1"><span class="gt ph">Trở thành một nhà đầu tư thông minh</span></label></li>
+        <li><input type="checkbox" id="g-career-2"><label for="g-career-2"><span class="gt ph">Trở thành một cấp quản lý trong lĩnh vực của mình</span></label></li>
+      </ul>
+    </div>
+
+    <div class="gg">
+      <h3>Tài chính</h3>
+      <ul>
+        <li><input type="checkbox" id="g-money-1"><label for="g-money-1"><span class="gt ph">Đạt được ngưỡng tự do tài chính 2M $</span></label></li>
+        <li><input type="checkbox" id="g-money-2"><label for="g-money-2"><span class="gt ph">Tạo được một quỹ từ thiện để giúp đỡ cho các em bé mắc bệnh hiểm nghèo</span></label></li>
+        <li><input type="checkbox" id="g-money-1"><label for="g-money-1"><span class="gt ph">Mua được một ngôi nhà cho gia đình</span></label></li>
+        <li><input type="checkbox" id="g-money-3"><label for="g-money-3"><span class="gt ph">Đặt chân được đến 5 quốc gia</span></label></li>
+      </ul>
+    </div>
+
+    <div class="gg">
+      <h3>Học tập</h3>
+      <ul>
+        <li><input type="checkbox" id="g-learn-1"><label for="g-learn-1"><span class="gt ph">Tự tin nói tiếng anh chuyên nghiệp trong môi trường quốc tế</span></label></li>
+        <li><input type="checkbox" id="g-learn-2"><label for="g-learn-2"><span class="gt ph">Thành thạo trong lĩnh vực Tài chính</span></label></li>
+        <li><input type="checkbox" id="g-learn-3"><label for="g-learn-3"><span class="gt ph">Đọc nhiều hơn và thành thạo trong lĩnh vực phụ trợ: Tâm lý, Khoa học, ...</span></label></li>
+      </ul>
+    </div>
+
+    <div class="gg">
+      <h3>Sức khỏe & Tinh Thần</h3>
+      <ul>
+        <li><input type="checkbox" id="g-health-1"><label for="g-health-1"><span class="gt ph">Cùng con gái vượt qua giai đoạn khó nhất trong cuộc đời</span></label></li>
+        <li><input type="checkbox" id="g-health-2"><label for="g-health-2"><span class="gt ph">Thấu hiểu được con người bên trong của mình</span></label></li>
+        <li><input type="checkbox" id="g-health-3"><label for="g-health-3"><span class="gt ph">Chạy bộ mỗi thứ 7 và chủ nhật</span></label></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 · ĐANG HỌC ============ -->
+<section class="track">
+  <div class="th">
+    <span class="sn">02</span>
+    <h2>Đang học</h2>
+    <span class="tag">Ghi chú</span>
+    <div class="r"></div>
+  </div>
+  <p class="tn">Hai thứ quyết định 5 năm tới: <b>cách bạn nghĩ</b>, và <b>điều đang thực sự xảy ra</b> với nền kinh tế. Tư duy trước — vì nó là lăng kính để đọc mọi thứ còn lại.</p>
 
   <a class="card" href="Books/CharlieMunger/mang-luoi-tu-duy.html">
+    <div class="ch"><span class="tag">Tư duy</span></div>
     <h3>Mạng Lưới Tư Duy</h3>
-    <p class="sub">9 mô hình tư duy, chia ba tầng: nhìn → chọn → giữ mình. Kèm mindmap và timestamp gốc.</p>
+    <p class="sub">Latticework của Charlie Munger — 9 mô hình tư duy, chia ba tầng: nhìn → chọn → giữ mình. Kèm mindmap và timestamp gốc.</p>
     <div class="chips">
       <span>Liên ngành</span><span>Đảo ngược</span><span>Vòng tròn năng lực</span><span>Biên an toàn</span><span>Chi phí cơ hội</span><span>Lãi kép</span><span>Thiên kiến</span><span>Môi trường</span><span>Đạo đức</span>
     </div>
     <div class="foot"><b>HTML</b><span>9 mô hình · 64 phút · mindmap 3 tầng</span></div>
   </a>
 
-  <div class="srcs">
-    <a href="Books/CharlieMunger/next_five_years.md"><span class="ext">MD</span>Transcript gốc — 260 dòng</a>
-  </div>
-</section>
-
-<!-- ============ TRACK 2 ============ -->
-<section class="track macro">
-  <div class="th">
-    <h2>Kinh tế vĩ mô</h2>
-    <span class="tag">Chu kỳ &amp; khủng hoảng</span>
-    <div class="r"></div>
-  </div>
-  <p class="tn">Kinh Tế Vĩ Mô — cách nền kinh tế vận hành, và những chu kỳ đã lặp lại.</p>
-
-  <a class="card" href="KinhTeViMo/cach-mang-cong-nghiep-notes.html">
+  <a class="card macro" href="KinhTeViMo/cach-mang-cong-nghiep-notes.html">
+    <div class="ch"><span class="tag plum">Kinh tế vĩ mô</span></div>
     <h3>Cách mạng công nghiệp &amp; AI</h3>
     <p class="sub">Mỗi cuộc cách mạng công nghiệp mất bao lâu mới ổn định — và AI đang ở đoạn nào của đường cong đó.</p>
     <div class="chips">
@@ -193,10 +291,22 @@ footer{
     </div>
     <div class="foot"><b>HTML</b><span>ghi chú rút gọn</span></div>
   </a>
+</section>
 
-  <div class="srcs">
-    <a href="KinhTeViMo/CachmangCongNghiep.md"><span class="ext">MD</span>Cách mạng công nghiệp — transcript gốc</a>
-    <a href="KinhTeViMo/KhungHoangTaiChinh2008.md"><span class="ext todo">MD</span>Khủng hoảng tài chính 2008 — transcript, chưa dựng trang</a>
+<!-- ============ 03 · CHƯA ĐẶT TÊN ============ -->
+<!-- Mục 03 để trống CÓ CHỦ Ý — chưa quyết định nội dung.
+     Khi đã quyết: đổi <h2> bên dưới, xóa cả <div class="stub">,
+     rồi dựng nội dung theo cùng pattern của mục 01 / 02. -->
+<section class="track">
+  <div class="th">
+    <span class="sn">03</span>
+    <h2>Chưa đặt tên</h2>
+    <span class="tag plum">TODO</span>
+    <div class="r"></div>
+  </div>
+  <div class="stub">
+    <b>Để trống có chủ ý</b>
+    Chưa quyết định nội dung mục này
   </div>
 </section>
 
@@ -207,5 +317,28 @@ footer{
 </footer>
 
 </div>
+
+<script>
+(function(){
+  var KEY='nfy.goals.v1';
+  var saved={};
+  try{saved=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+
+  function paint(box){
+    box.parentNode.className=box.checked?'done':'';
+  }
+
+  var boxes=document.querySelectorAll('.glist input[type=checkbox]');
+  Array.prototype.forEach.call(boxes,function(box){
+    if(saved[box.id]===true){box.checked=true}
+    paint(box);
+    box.addEventListener('change',function(){
+      saved[box.id]=box.checked;
+      try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}
+      paint(box);
+    });
+  });
+})();
+</script>
 </body>
 </html>
