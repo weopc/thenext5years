@@ -1,0 +1,421 @@
+<title>Mạng Lưới Tư Duy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400&family=Be+Vietnam+Pro:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+<style>
+:root{
+  --ground:#E6E9E4;
+  --surface:#EFF1ED;
+  --frame:#C3CBC4;
+  --frame-soft:#D6DCD6;
+  --ink:#1F2A2E;
+  --ink-soft:#4C5A5E;
+  --ink-faint:#78868A;
+  --accent:#2E6B5E;
+  --accent-wash:#DCE6E0;
+  --brass:#836D1C;
+  --brass-wash:#E9E5D1;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#141A1C;
+    --surface:#1C2427;
+    --frame:#33403F;
+    --frame-soft:#26312F;
+    --ink:#DCE2DE;
+    --ink-soft:#A3B0AD;
+    --ink-faint:#78857F;
+    --accent:#63B29C;
+    --accent-wash:#1E2E2B;
+    --brass:#C9A94A;
+    --brass-wash:#2A2718;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#141A1C;
+  --surface:#1C2427;
+  --frame:#33403F;
+  --frame-soft:#26312F;
+  --ink:#DCE2DE;
+  --ink-soft:#A3B0AD;
+  --ink-faint:#78857F;
+  --accent:#63B29C;
+  --accent-wash:#1E2E2B;
+  --brass:#C9A94A;
+  --brass-wash:#2A2718;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--ground);
+  color:var(--ink);
+  font-family:"Be Vietnam Pro",system-ui,-apple-system,sans-serif;
+  font-weight:300;
+  line-height:1.68;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:76rem;margin:0 auto;padding:clamp(2rem,5vw,4.5rem) clamp(1.1rem,4vw,2.5rem) 5rem}
+
+.hero{display:flex;flex-direction:column;gap:1.35rem;padding-bottom:2.2rem;border-bottom:1px solid var(--frame)}
+.eyebrow{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--accent);display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;
+}
+.eyebrow i{color:var(--ink-faint);font-style:normal}
+h1{
+  font-family:Spectral,Georgia,serif;font-weight:700;
+  font-size:clamp(2.3rem,6.5vw,4rem);line-height:1.04;letter-spacing:-.02em;
+  margin:0;text-wrap:balance;
+}
+h1 em{font-style:italic;font-weight:400;color:var(--accent)}
+.thesis{
+  font-family:Spectral,Georgia,serif;font-size:clamp(1.05rem,2.1vw,1.28rem);
+  line-height:1.58;color:var(--ink-soft);max-width:46ch;margin:0;
+}
+.thesis b{color:var(--ink);font-weight:600}
+
+.sec{margin-top:3.4rem}
+.sec-head{display:flex;align-items:baseline;gap:.85rem;margin-bottom:1.1rem}
+.sec-head h2{
+  font-family:Spectral,Georgia,serif;font-weight:600;font-size:1.42rem;
+  margin:0;letter-spacing:-.01em;
+}
+.sec-head .rule{flex:1;height:1px;background:var(--frame)}
+.sec-note{font-size:.92rem;color:var(--ink-soft);max-width:64ch;margin:0 0 1.4rem}
+.sec-note b{color:var(--ink);font-weight:500}
+
+.map{
+  background:var(--surface);border:1px solid var(--frame);
+  padding:1.7rem 1.4rem;overflow-x:auto;
+}
+.tree{display:flex;align-items:center;min-width:min-content}
+.t-root{
+  font-family:Spectral,Georgia,serif;font-weight:600;font-size:1rem;
+  letter-spacing:.05em;color:var(--surface);background:var(--accent);
+  padding:.72rem .95rem;border-radius:3px;white-space:nowrap;position:relative;flex:none;
+}
+.t-root::after{content:"";position:absolute;left:100%;top:50%;width:1.1rem;height:1px;background:var(--frame)}
+.t-branches{
+  position:relative;display:flex;flex-direction:column;gap:1.4rem;
+  margin-left:1.1rem;border-left:1px solid var(--frame);
+}
+.t-branches::before,.t-branches::after{
+  content:"";position:absolute;left:-1px;width:1px;height:14%;background:var(--surface);
+}
+.t-branches::before{top:0}
+.t-branches::after{bottom:0}
+.t-group{display:flex;align-items:center;position:relative;padding-left:1.1rem}
+.t-group::before{content:"";position:absolute;left:0;top:50%;width:1.1rem;height:1px;background:var(--frame)}
+.t-branch{
+  font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.14em;
+  color:var(--accent);border:1px solid var(--accent);padding:.36rem .58rem;
+  border-radius:2px;white-space:nowrap;position:relative;flex:none;
+}
+.t-branch::after{content:"";position:absolute;left:100%;top:50%;width:1rem;height:1px;background:var(--frame)}
+.t-leaves{
+  position:relative;display:flex;flex-direction:column;gap:.34rem;
+  margin-left:1rem;border-left:1px solid var(--frame);
+}
+.t-leaves::before,.t-leaves::after{
+  content:"";position:absolute;left:-1px;width:1px;height:16%;background:var(--surface);
+}
+.t-leaves::before{top:0}
+.t-leaves::after{bottom:0}
+.t-leaf{
+  position:relative;padding-left:1rem;font-size:.875rem;
+  color:var(--ink-soft);white-space:nowrap;
+}
+.t-leaf::before{content:"";position:absolute;left:0;top:50%;width:.85rem;height:1px;background:var(--frame)}
+.t-leaf b{
+  font-family:"IBM Plex Mono",monospace;font-size:.72rem;color:var(--ink-faint);
+  font-weight:500;margin-right:.4rem;font-variant-numeric:tabular-nums;
+}
+.t-leaf.brass b{color:var(--brass)}
+@media (max-width:46rem){
+  .tree{flex-direction:column;align-items:flex-start}
+  .t-root::after,.t-group::before,.t-branch::after{display:none}
+  .t-branches{margin:.9rem 0 0;border-left:none;gap:1.15rem}
+  .t-branches::before,.t-branches::after{display:none}
+  .t-group{flex-direction:column;align-items:flex-start;padding-left:0;gap:.55rem}
+  .t-leaves{margin-left:.45rem}
+}
+
+.band{margin-top:2.6rem}
+.band-head{display:flex;align-items:center;gap:.85rem;margin-bottom:1.05rem;flex-wrap:wrap}
+.band-num{
+  font-family:"IBM Plex Mono",monospace;font-size:.74rem;font-weight:500;
+  letter-spacing:.1em;color:var(--surface);background:var(--accent);
+  padding:.2rem .5rem;border-radius:2px;
+}
+.band-head h3{
+  font-family:Spectral,Georgia,serif;font-weight:600;font-size:1.16rem;margin:0;
+  letter-spacing:.03em;
+}
+.band-head p{margin:0;font-size:.87rem;color:var(--ink-faint);font-style:italic;
+  font-family:Spectral,Georgia,serif}
+.band-head .rule{flex:1;min-width:2rem;height:1px;background:var(--frame-soft)}
+
+.grid{display:grid;gap:1px;background:var(--frame);border:1px solid var(--frame);
+  grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+
+.win{background:var(--surface);padding:1.35rem 1.3rem 1.5rem;display:flex;
+  flex-direction:column;gap:.72rem}
+.win-top{display:flex;align-items:baseline;justify-content:space-between;gap:.7rem}
+.win-n{
+  font-family:"IBM Plex Mono",monospace;font-size:1.55rem;font-weight:400;
+  line-height:1;color:var(--frame);font-variant-numeric:tabular-nums;
+}
+.win-t{
+  font-family:"IBM Plex Mono",monospace;font-size:.68rem;color:var(--ink-faint);
+  font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.win h4{
+  font-family:Spectral,Georgia,serif;font-weight:600;font-size:1.14rem;
+  margin:0;line-height:1.24;text-wrap:balance;
+}
+.q{
+  margin:0;padding:.62rem .8rem;background:var(--accent-wash);
+  border-left:2px solid var(--accent);
+  font-family:Spectral,Georgia,serif;font-style:italic;font-size:.94rem;
+  line-height:1.5;color:var(--ink);
+}
+.win.brass .q{background:var(--brass-wash);border-left-color:var(--brass)}
+.win.brass .win-n{color:var(--brass);opacity:.55}
+ul{margin:0;padding-left:1.05rem;display:flex;flex-direction:column;gap:.34rem}
+li{font-size:.885rem;line-height:1.55;color:var(--ink-soft)}
+li b{color:var(--ink);font-weight:500}
+.lens{display:flex;flex-wrap:wrap;gap:.3rem}
+.lens span{
+  font-family:"IBM Plex Mono",monospace;font-size:.655rem;
+  border:1px solid var(--frame);padding:.16rem .42rem;color:var(--ink-soft);
+  border-radius:2px;
+}
+.trap{
+  margin:0;font-size:.85rem;line-height:1.52;color:var(--ink-soft);
+  padding-top:.55rem;border-top:1px dashed var(--frame);
+}
+.trap b.lbl{font-family:"IBM Plex Mono",monospace;font-size:.655rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--brass);display:block;margin-bottom:.22rem;
+  font-weight:500}
+.trap b{color:var(--ink);font-weight:500}
+
+.close{margin-top:3.6rem;padding-top:2rem;border-top:1px solid var(--frame);
+  display:grid;gap:1.6rem;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr))}
+.close blockquote{
+  margin:0;font-family:Spectral,Georgia,serif;font-size:1.1rem;line-height:1.55;
+  font-style:italic;color:var(--ink);
+}
+.close p{margin:.55rem 0 0;font-size:.86rem;color:var(--ink-faint)}
+.src{margin-top:2.4rem;font-family:"IBM Plex Mono",monospace;font-size:.7rem;
+  color:var(--ink-faint)}
+</style>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">Charlie Munger &middot; Latticework <i>/</i> <i>9 mô hình &middot; 64 phút</i></div>
+    <h1>Mạng lưới<br><em>tư duy</em></h1>
+    <p class="thesis">Tương lai không chỉ được tạo nên từ hành động — mà từ <b>mô hình tư duy đứng sau</b> hành động ấy. Hệ thống này không giúp đoán đúng tương lai, nó giúp <b>nhìn hiện tại bớt méo mó hơn</b>.</p>
+  </header>
+
+  <section class="sec">
+    <div class="sec-head"><h2>Toàn cảnh</h2><div class="rule"></div></div>
+    <p class="sec-note">Chín mô hình không rời rạc. Chúng xếp thành ba tầng theo thứ tự phụ thuộc: học cách <b>nhìn</b> trước, rồi cách <b>chọn</b>, cuối cùng là cách <b>giữ mình</b> khỏi tự phá hoại.</p>
+    <div class="map">
+      <div class="tree">
+        <div class="t-root">5 NĂM TỚI</div>
+        <div class="t-branches">
+
+          <div class="t-group">
+            <div class="t-branch">NHÌN</div>
+            <div class="t-leaves">
+              <div class="t-leaf"><b>01</b>Tư duy liên ngành</div>
+              <div class="t-leaf brass"><b>02</b>Tư duy đảo ngược</div>
+              <div class="t-leaf"><b>03</b>Vòng tròn năng lực</div>
+            </div>
+          </div>
+
+          <div class="t-group">
+            <div class="t-branch">CHỌN</div>
+            <div class="t-leaves">
+              <div class="t-leaf"><b>04</b>Biên an toàn</div>
+              <div class="t-leaf"><b>05</b>Chi phí cơ hội</div>
+              <div class="t-leaf"><b>06</b>Lãi kép</div>
+            </div>
+          </div>
+
+          <div class="t-group">
+            <div class="t-branch">GIỮ MÌNH</div>
+            <div class="t-leaves">
+              <div class="t-leaf"><b>07</b>Tâm lý học sai lầm</div>
+              <div class="t-leaf"><b>08</b>Động cơ và môi trường</div>
+              <div class="t-leaf"><b>09</b>Đạo đức</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="band-head">
+      <span class="band-num">I</span>
+      <h3>NHÌN</h3>
+      <p>— mở rộng và kiểm tra tầm nhìn</p>
+      <div class="rule"></div>
+    </div>
+    <div class="grid">
+
+      <article class="win">
+        <div class="win-top"><span class="win-n">01</span><span class="win-t">05:25–09:23</span></div>
+        <h4>Tư duy liên ngành</h4>
+        <p class="q">Nếu trong tay bạn chỉ có một chiếc búa, bạn sẽ nhìn mọi thứ như cái đinh.</p>
+        <div class="lens">
+          <span>Toán &middot; xác suất</span><span>Tâm lý &middot; thiên kiến</span><span>Lịch sử &middot; lặp lại</span><span>Sinh học &middot; thích nghi</span><span>Vật lý &middot; quán tính</span><span>Đạo đức</span>
+        </div>
+        <ul>
+          <li>Leonardo học giải phẫu để vẽ người, học toán để hiểu tỷ lệ — <b>một hộp công cụ, không phải một cái búa</b>.</li>
+          <li>Xác suất: kết quả tốt <b>không</b> chứng minh quyết định đúng.</li>
+          <li>Càng nhiều cửa sổ, càng ít nhầm mảnh ghép với toàn bộ bức tranh.</li>
+        </ul>
+        <p class="trap"><b class="lbl">Không phải</b>Học lan man để chen thuật ngữ. Là nắm <b>ý tưởng lớn, nguyên lý bền</b> dùng lại được trong nhiều hoàn cảnh.</p>
+      </article>
+
+      <article class="win brass">
+        <div class="win-top"><span class="win-n">02</span><span class="win-t">10:46–17:21</span></div>
+        <h4>Tư duy đảo ngược</h4>
+        <p class="q">Người chiến thắng không phải người tìm được nước đi thiên tài — mà là người tránh được những nước đi ngu ngốc đủ lâu.</p>
+        <ul>
+          <li>Munger không hỏi "làm sao giàu" mà hỏi <b>"làm sao nghèo đi"</b> rồi tránh những điều đó.</li>
+          <li>Áp vào 4 miền: sức khỏe &middot; tài chính &middot; sự nghiệp &middot; quan hệ.</li>
+          <li>Câu hỏi lạnh nhưng sắc: <b>nếu muốn phá hỏng 5 năm tới, mình sẽ làm gì?</b> Viết ra và đừng làm.</li>
+        </ul>
+        <p class="trap"><b class="lbl">Bẫy</b>"5 năm kinh nghiệm" có thể chỉ là <b>1 năm được photocopy 5 lần</b>.</p>
+      </article>
+
+      <article class="win">
+        <div class="win-top"><span class="win-n">03</span><span class="win-t">18:44–26:21</span></div>
+        <h4>Vòng tròn năng lực</h4>
+        <p class="q">Nguy hiểm không nằm ở việc không biết. Nguy hiểm lớn hơn là không biết mà tưởng mình biết.</p>
+        <ul>
+          <li>Biết <b>tên</b> không phải là hiểu. Dùng một sản phẩm không phải là hiểu lợi thế cạnh tranh của công ty làm ra nó.</li>
+          <li>Giỏi một việc <b>không</b> tự động giỏi việc kế tiếp.</li>
+          <li>Được phép nói "tôi không biết" — và đừng đặt cược ngoài vòng.</li>
+        </ul>
+        <p class="trap"><b class="lbl">Cân bằng</b>Không đứng ngoài mãi, nhưng cũng không bịt mắt chạy vào.</p>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="band-head">
+      <span class="band-num">II</span>
+      <h3>CHỌN</h3>
+      <p>— phân bổ nguồn lực và thời gian</p>
+      <div class="rule"></div>
+    </div>
+    <div class="grid">
+
+      <article class="win">
+        <div class="win-top"><span class="win-n">04</span><span class="win-t">29:02–30:17</span></div>
+        <h4>Biên an toàn</h4>
+        <p class="q">Đổ xăng dư ra một chút — vì có thể kẹt xe, có thể đi lệch đường.</p>
+        <ul>
+          <li>Đừng thiết kế cuộc sống hay tài chính <b>vừa đủ</b> cho kịch bản đẹp nhất.</li>
+          <li>Không phải nhút nhát — <b>nó giúp tham vọng sống lâu</b>.</li>
+          <li>Tránh được một sai lầm lớn đôi khi quý hơn tìm được một cơ hội lớn.</li>
+        </ul>
+        <p class="trap"><b class="lbl">Vì sao</b>Tiền mất có thể kiếm lại. Danh tiếng, sức khỏe, sự tự tin bị đánh gãy thì <b>khó phục hồi hơn nhiều</b>.</p>
+      </article>
+
+      <article class="win">
+        <div class="win-top"><span class="win-n">05</span><span class="win-t">36:48–39:16</span></div>
+        <h4>Chi phí cơ hội</h4>
+        <p class="q">Mỗi lần nói CÓ với một điều ít quan trọng, rất có thể bạn đang âm thầm nói KHÔNG với một điều quan trọng hơn.</p>
+        <ul>
+          <li>Đào giếng mỗi ngày một chỗ → <b>nhiều hố nông, không giếng nào sâu</b>.</li>
+          <li>Nhà đầu tư <b>không có nghĩa vụ</b> đánh vào mọi quả bóng bay tới.</li>
+          <li>5 năm tới được tạo nên bởi những điều bạn <b>dám từ chối</b>.</li>
+        </ul>
+        <p class="trap"><b class="lbl">Tự kiểm</b>Điều gì đang chiếm nhiều thời gian &middot; năng lượng &middot; suy nghĩ nhất? Nếu lặp lại 5 năm, bạn sẽ trở thành ai?</p>
+      </article>
+
+      <article class="win">
+        <div class="win-top"><span class="win-n">06</span><span class="win-t">41:59–47:04</span></div>
+        <h4>Lãi kép</h4>
+        <p class="q">Đường cong lúc đầu bò rất chậm như con kiến trên mặt đất, nhưng càng về sau càng dốc lên như một con đường núi.</p>
+        <ul>
+          <li>Không chỉ tiền: <b>tri thức &middot; thói quen &middot; sức khỏe &middot; danh tiếng &middot; kỹ năng &middot; quan hệ &middot; nhân cách</b>.</li>
+          <li>Một buổi đọc sách không làm bạn sâu sắc. Một lần giữ lời không tạo ra danh tiếng. Cộng dồn thì có.</li>
+        </ul>
+        <p class="trap"><b class="lbl">Chiều ngược</b>Thói quen <b>xấu</b> cũng có lãi kép. Một lần trì hoãn trông vô hại — cho đến khi nó thành cấu trúc.</p>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="band-head">
+      <span class="band-num">III</span>
+      <h3>GIỮ MÌNH</h3>
+      <p>— chống tự phá hoại</p>
+      <div class="rule"></div>
+    </div>
+    <div class="grid">
+
+      <article class="win">
+        <div class="win-top"><span class="win-n">07</span><span class="win-t">49:46–56:45</span></div>
+        <h4>Tâm lý học sai lầm</h4>
+        <p class="q">Bạn có thể tưởng mình đang cầm lái bằng lý trí, trong khi chiếc xe đang bị nỗi sợ kéo đi.</p>
+        <ul>
+          <li><b>Thiên kiến xác nhận</b> — chỉ tìm thông tin khiến mình yên tâm là mình đúng.</li>
+          <li><b>Tâm lý bầy đàn</b> — dùng số đông thay cho suy nghĩ của chính mình.</li>
+          <li><b>Nỗi sợ mất mát</b> — đau vì mất một đồng hơn vui vì được một đồng → giữ quyết định sai quá lâu.</li>
+        </ul>
+        <p class="trap"><b class="lbl">Thuốc giải</b>Tập tìm bằng chứng <b>ngược lại</b>: "Điều gì có thể khiến mình sai? Người phản đối mình có lý ở điểm nào?"</p>
+      </article>
+
+      <article class="win">
+        <div class="win-top"><span class="win-n">08</span><span class="win-t">56:52–1:00:43</span></div>
+        <h4>Động cơ và môi trường</h4>
+        <p class="q">Ý chí giống như cơ bắp — nó mệt. Môi trường giống dòng chảy — nó đẩy bạn mỗi ngày.</p>
+        <ul>
+          <li>Con người làm điều mà <b>hệ thống thưởng cho họ</b>, không phải điều họ tuyên bố muốn.</li>
+          <li>Muốn đọc sách nhưng để điện thoại đầy thông báo bên cạnh → bạn đang <b>thiết kế môi trường thưởng cho sự phân tâm</b>.</li>
+        </ul>
+        <p class="trap"><b class="lbl">Đổi câu hỏi</b>Không phải "tôi muốn gì" mà <b>"môi trường quanh mình đang khuyến khích hành vi nào"</b>. Mỗi ngày môi trường của bạn đều bỏ phiếu.</p>
+      </article>
+
+      <article class="win">
+        <div class="win-top"><span class="win-n">09</span><span class="win-t">1:00:50–1:04:48</span></div>
+        <h4>Đạo đức</h4>
+        <p class="q">Có những lợi ích ngắn hạn âm thầm làm rỗng danh tiếng dài hạn — như mối mọt ăn từ bên trong một thân gỗ vẫn còn nguyên vẹn.</p>
+        <ul>
+          <li>Là <b>nền móng</b>, không phải phần trang trí "tốt nếu có".</li>
+          <li>Có những chiến thắng khiến tâm hồn nghèo đi. Có những con đường tắt dẫn đến cái giá rất dài.</li>
+        </ul>
+        <p class="trap"><b class="lbl">Cốt lõi</b>Trí tuệ thiếu đạo đức sẽ <b>tự phá hủy chính nó</b>.</p>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="close">
+    <div>
+      <blockquote>“Trong 5 năm, sự khác biệt giữa một người thường xuyên quyết định tốt hơn một chút và một người thường xuyên quyết định tệ hơn một chút có thể trở nên rất lớn.”</blockquote>
+      <p>Đây là lãi kép áp lên chất lượng quyết định — mô hình 06 vận hành trên tất cả tám mô hình còn lại.</p>
+    </div>
+    <div>
+      <blockquote>“Đôi khi con đường đi lên không bắt đầu bằng việc tìm thêm phép màu — nó bắt đầu bằng việc ngưng tự đào hố dưới chân mình.”</blockquote>
+      <p>Và đây là tư duy đảo ngược — mô hình 02, cũng là mô hình rẻ nhất để bắt đầu.</p>
+    </div>
+  </section>
+
+  <p class="src">Nguồn: news/next_five_years.md &middot; 260 dòng transcript &middot; timestamp theo bản gốc</p>
+
+</div>

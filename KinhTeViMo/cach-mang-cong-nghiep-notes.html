@@ -1,0 +1,387 @@
+<title>Cách mạng công nghiệp & AI — Ghi chú</title>
+<style>
+  :root{
+    --ground:#F7F4EC;
+    --paper:#FFFFFF;
+    --ink:#2B2620;
+    --ink-soft:#5C5346;
+    --line:#DED5C2;
+    --brass:#9C6B3E;
+    --brass-soft:#F1E3D2;
+    --steel:#2F6F8F;
+    --steel-soft:#DCEBF1;
+    --warn:#8A3B2E;
+    --warn-soft:#F3DFD8;
+    --good:#3E7A4D;
+    --good-soft:#DEEBE0;
+    --neutral-soft:#EDE8DC;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --ground:#1C1812; --paper:#252019; --ink:#EDE6D8; --ink-soft:#B6AA96;
+      --line:#3C3428; --brass:#D19A63; --brass-soft:#3A2C1C; --steel:#7FBAD6;
+      --steel-soft:#1E323C; --warn:#E29483; --warn-soft:#3A241F;
+      --good:#8FCC9E; --good-soft:#233227; --neutral-soft:#2C271E;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#1C1812; --paper:#252019; --ink:#EDE6D8; --ink-soft:#B6AA96;
+    --line:#3C3428; --brass:#D19A63; --brass-soft:#3A2C1C; --steel:#7FBAD6;
+    --steel-soft:#1E323C; --warn:#E29483; --warn-soft:#3A241F;
+    --good:#8FCC9E; --good-soft:#233227; --neutral-soft:#2C271E;
+  }
+  :root[data-theme="light"]{
+    --ground:#F7F4EC; --paper:#FFFFFF; --ink:#2B2620; --ink-soft:#5C5346;
+    --line:#DED5C2; --brass:#9C6B3E; --brass-soft:#F1E3D2; --steel:#2F6F8F;
+    --steel-soft:#DCEBF1; --warn:#8A3B2E; --warn-soft:#F3DFD8;
+    --good:#3E7A4D; --good-soft:#DEEBE0; --neutral-soft:#EDE8DC;
+  }
+
+  *{box-sizing:border-box}
+  body{
+    background:var(--ground);
+    color:var(--ink);
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+    line-height:1.62;
+    padding: clamp(20px, 5vw, 64px);
+    max-width: 920px;
+    margin: 0 auto;
+  }
+  .sans{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  .eyebrow{
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:28px; height:2px;
+    background: linear-gradient(90deg, var(--brass), var(--steel));
+    display:inline-block;
+  }
+  h1{
+    font-size: clamp(1.6rem, 4vw, 2.3rem);
+    margin: 10px 0 4px;
+    text-wrap: balance;
+    font-weight: 600;
+  }
+  .subtitle{
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--ink-soft);
+    font-size: 1rem;
+    margin: 0 0 20px;
+  }
+  p{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 70ch; }
+
+  .method-note{
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 0.86rem;
+    font-style: italic;
+    color: var(--ink-soft);
+    background: var(--neutral-soft);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 4px 0 40px;
+  }
+
+  .era{ margin-top: 56px; }
+  .era-head{
+    display:flex; align-items:baseline; gap:12px;
+    margin-bottom: 6px;
+  }
+  .era-tag{
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .era.old .era-tag{ background: var(--brass-soft); color: var(--brass); }
+  .era.new .era-tag{ background: var(--steel-soft); color: var(--steel); }
+  .era h2{
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 1.5rem;
+    margin: 0;
+  }
+  .era-sub{
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--ink-soft);
+    font-size: 0.92rem;
+    margin: 0 0 20px;
+  }
+
+  .factor-grid{
+    display:grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+  @media (max-width: 680px){ .factor-grid{ grid-template-columns: 1fr; } }
+  .card{
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+  .card h3{
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin: 0 0 10px;
+  }
+  .card ul{
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    margin: 0; padding-left: 1.1em;
+    font-size: 0.92rem;
+  }
+  .card li{ margin-bottom: 6px; }
+  .card li .added{ color: var(--ink-soft); font-style: italic; }
+  .card.context{ border-top: 3px solid var(--ink-soft); }
+  .card.context h3{ color: var(--ink-soft); }
+  .card.negative{ background: var(--warn-soft); border-top: 3px solid var(--warn); }
+  .card.negative h3{ color: var(--warn); }
+  .card.positive{ background: var(--good-soft); border-top: 3px solid var(--good); }
+  .card.positive h3{ color: var(--good); }
+  .card.keys{ border-top: 3px solid var(--brass); }
+  .card.keys h3{ color: var(--brass); }
+  .era.new .card.keys{ border-top-color: var(--steel); }
+  .era.new .card.keys h3{ color: var(--steel); }
+
+  .diagram-wrap{
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px;
+    overflow-x: auto;
+    margin: 8px 0 4px;
+  }
+  .diagram-wrap pre.mermaid{ margin:0; }
+
+  table{
+    width:100%;
+    border-collapse: collapse;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 0.9rem;
+    margin: 8px 0;
+  }
+  th,td{ text-align:left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th{ font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); }
+
+  footer{
+    margin-top: 48px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 0.72rem;
+    color: var(--ink-soft);
+  }
+</style>
+
+<div class="eyebrow">Ghi chú vĩ mô · Cách mạng công nghệ</div>
+<h1>Hai cuộc cách mạng, một khuôn mẫu: Hơi nước và AI</h1>
+<p class="subtitle">Mind map tách riêng theo 4 nhân tố: Bối cảnh kinh tế → Hệ quả tiêu cực → Động lực tích cực dài hạn → Chìa khóa thích nghi</p>
+
+<div class="method-note">
+  Ghi chú phương pháp: nội dung <i>in nghiêng</i> trong các thẻ và mind map bên dưới là kiến thức bổ sung
+  ngoài video gốc (mốc luật, số liệu ước tính, khái niệm kinh tế học) — thêm vào để thấy rõ hơn bản chất
+  và cơ chế vận hành của mỗi cuộc cách mạng, không chỉ dừng ở câu chuyện kể.
+</div>
+
+<!-- ================= ERA 1 ================= -->
+<section class="era old">
+  <div class="era-head">
+    <span class="era-tag">1769–1840s</span>
+    <h2>Cách mạng công nghiệp lần 1 — Động cơ hơi nước</h2>
+  </div>
+  <p class="era-sub">Nước Anh thoát bẫy tăng trưởng nông nghiệp bằng cơ khí hóa sản xuất.</p>
+
+  <div class="factor-grid">
+    <div class="card context">
+      <h3>Bối cảnh kinh tế</h3>
+      <ul>
+        <li>Kinh tế nông nghiệp truyền thống chạm giới hạn năng suất, dân số tăng nhanh hơn sản lượng lương thực</li>
+        <li class="added">Phong trào Enclosure rào đất công thành tư hữu, đẩy nông dân mất đất ra thành thị — tạo nguồn lao động giá rẻ dồi dào cho nhà máy</li>
+        <li class="added">Anh sẵn có than đá và quặng sắt gần nhau, cộng với hệ thống thuộc địa cung cấp nguyên liệu thô và thị trường tiêu thụ</li>
+        <li>James Watt cải tiến động cơ hơi nước (1769) — cú hích công nghệ then chốt</li>
+        <li class="added">Tích lũy tư bản từ thương mại hàng hải và ngân hàng tư nhân sẵn sàng tài trợ cho máy móc</li>
+      </ul>
+    </div>
+    <div class="card negative">
+      <h3>Ảnh hưởng & hệ quả — tiêu cực</h3>
+      <ul>
+        <li>Thợ dệt, thợ thủ công lành nghề mất việc hàng loạt trong thời gian ngắn</li>
+        <li>Khủng hoảng thừa: sản lượng tăng vọt nhưng thu nhập đại chúng giảm, không đủ sức mua</li>
+        <li>Điều kiện lao động khắc nghiệt: 12–16 giờ/ngày, lao động trẻ em, tai nạn thường xuyên</li>
+        <li>Đô thị hóa vượt tầm kiểm soát: khu ổ chuột lan rộng, dịch bệnh hoành hành</li>
+        <li>Khoảng cách giàu nghèo giãn rộng giữa tư sản công nghiệp và công nhân</li>
+        <li>Phong trào Luddite (1811–1816): công nhân đập phá máy móc</li>
+        <li class="added">Khủng hoảng tài chính 1825 — được xem là khủng hoảng kinh tế mang tính chu kỳ đầu tiên của thời đại công nghiệp</li>
+      </ul>
+    </div>
+    <div class="card positive">
+      <h3>Động lực tích cực các thập kỷ sau</h3>
+      <ul>
+        <li>Làn sóng phát minh nối tiếp: đường sắt, điện tín, điện, động cơ đốt trong</li>
+        <li>Năng suất lao động tăng vọt, giá hàng hóa giảm, mức sống đại chúng dần cải thiện</li>
+        <li class="added">Hình thành tầng lớp trung lưu công nghiệp mới — tiền đề cho tiêu dùng đại chúng</li>
+        <li>Ngành nghề hoàn toàn mới ra đời: kỹ sư, kỹ thuật viên, quản lý nhà máy</li>
+        <li class="added">Thương mại toàn cầu và thị trường vốn bùng nổ — cổ phiếu công ty đường sắt là một trong những bong bóng tài chính hiện đại đầu tiên</li>
+      </ul>
+    </div>
+    <div class="card keys">
+      <h3>Chìa khóa thích nghi</h3>
+      <ul>
+        <li class="added">Factory Act 1833: giới hạn giờ làm, cấm lao động trẻ em dưới độ tuổi nhất định</li>
+        <li>Luật lao động quy định điều kiện an toàn trong nhà máy</li>
+        <li class="added">Trade Union Act 1871 hợp pháp hóa công đoàn — công nhân có tiếng nói thương lượng</li>
+        <li class="added">Education Act 1870 phổ cập giáo dục tiểu học — chuẩn bị lực lượng lao động cho nền kinh tế công nghiệp</li>
+        <li class="added">Vai trò nhà nước chuyển từ đứng ngoài thị trường sang chủ động điều tiết</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="diagram-wrap">
+<pre class="mermaid">
+mindmap
+  root((Cách mạng công nghiệp lần 1<br/>Hơi nước · 1769-1840s))
+    Bối cảnh kinh tế
+      Nông nghiệp chạm giới hạn tăng trưởng
+      Enclosure dồn nông dân ra thành thị
+      Sẵn than đá quặng sắt và thị trường thuộc địa
+      James Watt cải tiến động cơ hơi nước 1769
+      Tích lũy tư bản từ thương mại hàng hải
+    Hệ quả tiêu cực
+      Thất nghiệp hàng loạt thợ thủ công
+      Khủng hoảng thừa cung vượt cầu
+      Lao động khắc nghiệt và trẻ em làm việc
+      Đô thị hóa vượt tầm, khu ổ chuột, dịch bệnh
+      Bất bình đẳng giàu nghèo giãn rộng
+      Phong trào Luddite 1811-1816
+      Khủng hoảng tài chính chu kỳ 1825
+    Động lực tích cực dài hạn
+      Phát minh nối tiếp đường sắt điện động cơ đốt trong
+      Năng suất tăng vọt giá hàng hóa giảm
+      Tầng lớp trung lưu công nghiệp hình thành
+      Ngành nghề mới kỹ sư kỹ thuật viên quản lý
+      Thương mại toàn cầu và thị trường vốn bùng nổ
+    Chìa khóa thích nghi
+      Factory Act 1833 giới hạn giờ làm
+      Cấm lao động trẻ em, an toàn nhà máy
+      Trade Union Act 1871 hợp pháp hóa công đoàn
+      Education Act 1870 phổ cập giáo dục
+      Nhà nước chuyển sang điều tiết thị trường
+</pre>
+  </div>
+</section>
+
+<!-- ================= ERA 2 ================= -->
+<section class="era new">
+  <div class="era-head">
+    <span class="era-tag">2022 — nay</span>
+    <h2>AI — Cách mạng công nghệ thế kỷ 21</h2>
+  </div>
+  <p class="era-sub">Trí tuệ nhân tạo được kỳ vọng là "động cơ hơi nước" giúp kinh tế toàn cầu thoát bẫy tăng trưởng thấp.</p>
+
+  <div class="factor-grid">
+    <div class="card context">
+      <h3>Bối cảnh kinh tế</h3>
+      <ul>
+        <li>Stagflation hậu Covid: lạm phát cao đi kèm tăng trưởng ì ạch</li>
+        <li>Chính sách tiền tệ và tài khóa chạm giới hạn — nợ công cao, lãi suất khó hạ sâu</li>
+        <li class="added">Năng suất lao động toàn cầu tăng chậm lại rõ rệt từ giữa những năm 2000 — giới kinh tế học gọi đây là "nghịch lý năng suất"</li>
+        <li class="added">Dân số già hóa nhanh ở các nền kinh tế phát triển — lực lượng lao động thu hẹp dài hạn</li>
+        <li class="added">Bùng nổ mô hình ngôn ngữ lớn từ cuối 2022 kéo theo làn sóng đầu tư khổng lồ vào hạ tầng tính toán AI</li>
+      </ul>
+    </div>
+    <div class="card negative">
+      <h3>Ảnh hưởng & hệ quả — tiêu cực</h3>
+      <ul>
+        <li>Đe dọa công việc lặp lại, quy trình rõ ràng: tài xế, kế toán, dịch thuật, chăm sóc khách hàng, chẩn đoán hình ảnh</li>
+        <li class="added">Goldman Sachs ước tính khoảng 300 triệu việc làm toàn cầu bị ảnh hưởng bởi tự động hóa AI</li>
+        <li>Bất bình đẳng kỹ năng công nghệ nới rộng giữa người biết dùng AI và người không</li>
+        <li class="added">Quyền lực kinh tế tập trung vào số ít công ty sở hữu hạ tầng tính toán và dữ liệu quy mô lớn</li>
+        <li class="added">Áp lực năng lượng khổng lồ từ trung tâm dữ liệu AI, cạnh tranh nguồn điện với dân dụng</li>
+        <li class="added">Rủi ro bong bóng đầu tư nếu năng suất thực tế không theo kịp kỳ vọng thị trường vốn</li>
+      </ul>
+    </div>
+    <div class="card positive">
+      <h3>Động lực tích cực các thập kỷ sau</h3>
+      <ul>
+        <li class="added">McKinsey ước tính AI tạo sinh có thể đóng góp khoảng 4,4 nghìn tỷ USD giá trị kinh tế mỗi năm</li>
+        <li>Tự động hóa việc thường nhật, giải phóng con người cho sáng tạo và tư duy chiến lược</li>
+        <li class="added">Ngành nghề mới: kỹ sư prompt, chuyên gia an toàn AI, quản trị dữ liệu</li>
+        <li>Giáo dục cá nhân hóa, chẩn đoán y tế chính xác hơn, tăng tốc nghiên cứu khoa học</li>
+        <li class="added">Có thể là lối thoát cho bẫy tăng trưởng thấp và nợ cao nhờ tăng năng suất tổng hợp (TFP) thay vì kích cầu bằng tiền tệ</li>
+      </ul>
+    </div>
+    <div class="card keys">
+      <h3>Chìa khóa thích nghi</h3>
+      <ul>
+        <li>Đào tạo lại kỹ năng liên tục — bỏ tư duy "học một lần dùng cả đời"</li>
+        <li class="added">Thể chế và luật AI linh hoạt, ví dụ khung quản trị rủi ro như EU AI Act</li>
+        <li class="added">Mạng an sinh xã hội thích ứng — tranh luận về bảo hiểm thất nghiệp linh hoạt, thu nhập cơ bản</li>
+        <li class="added">Chính sách cạnh tranh chống độc quyền hạ tầng và dữ liệu AI</li>
+        <li>Tư duy cá nhân chủ động làm chủ công cụ AI thay vì chờ bị thay thế</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="diagram-wrap">
+<pre class="mermaid">
+mindmap
+  root((AI<br/>Cách mạng công nghệ thế kỷ 21))
+    Bối cảnh kinh tế
+      Stagflation hậu Covid
+      Chính sách tiền tệ và tài khóa chạm giới hạn
+      Nghịch lý năng suất từ giữa những năm 2000
+      Dân số già hóa ở các nền kinh tế phát triển
+      Bùng nổ mô hình ngôn ngữ lớn từ cuối 2022
+    Hệ quả tiêu cực
+      Đe dọa việc làm lặp lại có quy trình rõ ràng
+      Goldman Sachs ước tính 300 triệu việc làm bị ảnh hưởng
+      Bất bình đẳng kỹ năng công nghệ nới rộng
+      Tập trung quyền lực vào số ít Big Tech
+      Áp lực năng lượng từ trung tâm dữ liệu
+      Rủi ro bong bóng đầu tư AI
+    Động lực tích cực dài hạn
+      McKinsey ước tính 4.4 nghìn tỷ USD giá trị mỗi năm
+      Tự động hóa giải phóng con người cho sáng tạo
+      Ngành nghề mới prompt engineer AI safety
+      Giáo dục và y tế cá nhân hóa chính xác hơn
+      Lối thoát bẫy tăng trưởng thấp qua năng suất tổng hợp
+    Chìa khóa thích nghi
+      Đào tạo lại kỹ năng liên tục
+      Thể chế luật AI linh hoạt như EU AI Act
+      Mạng an sinh xã hội thích ứng
+      Chính sách chống độc quyền hạ tầng dữ liệu
+      Chủ động làm chủ công cụ AI
+</pre>
+  </div>
+</section>
+
+<h2 class="sans" style="font-size:1.05rem;text-transform:uppercase;letter-spacing:.06em;margin:44px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line);">Đối chiếu nhanh</h2>
+<table>
+  <tr><th>Nhân tố</th><th>CMCN lần 1 (Hơi nước)</th><th>AI (Thế kỷ 21)</th></tr>
+  <tr><td>Bối cảnh</td><td>Nông nghiệp chạm trần tăng trưởng</td><td>Stagflation, chính sách tiền tệ hết dư địa</td></tr>
+  <tr><td>Tiêu cực</td><td>Thất nghiệp thợ thủ công, Luddite</td><td>Đe dọa việc lặp lại, bất bình đẳng kỹ năng</td></tr>
+  <tr><td>Tích cực</td><td>Phát minh nối tiếp, ngành nghề mới</td><td>Tăng năng suất tổng hợp, ngành nghề mới</td></tr>
+  <tr><td>Chìa khóa</td><td>Luật lao động, công đoàn, giáo dục phổ cập</td><td>Đào tạo lại kỹ năng, luật AI, an sinh xã hội mới</td></tr>
+</table>
+
+<footer>Nguồn: KinhTeViMo/CachmangCongNghiep.md · Phần in nghiêng là kiến thức bổ sung ngoài video gốc</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "default"
+  });
+</script>

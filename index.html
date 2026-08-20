@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Next Five Years</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Petrona:ital,wght@0,400;0,600;0,700;1,400&family=Nunito+Sans:wght@300;400;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --ground:#F0EDF1;
+  --surface:#F8F6F9;
+  --surface-2:#E8E3EA;
+  --line:#CFC7D3;
+  --line-soft:#DED8E2;
+  --ink:#241E2A;
+  --ink-soft:#544A5C;
+  --ink-faint:#857A8C;
+  --sage:#456647;
+  --sage-wash:#DFE6DE;
+  --plum:#8A5567;
+  --plum-wash:#EDE1E5;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#171320;
+    --surface:#201B2A;
+    --surface-2:#292235;
+    --line:#3B3348;
+    --line-soft:#2C2538;
+    --ink:#E3DDE7;
+    --ink-soft:#A99FB2;
+    --ink-faint:#7C7288;
+    --sage:#85A888;
+    --sage-wash:#1D2A1E;
+    --plum:#C58FA0;
+    --plum-wash:#2C1F25;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#171320;
+  --surface:#201B2A;
+  --surface-2:#292235;
+  --line:#3B3348;
+  --line-soft:#2C2538;
+  --ink:#E3DDE7;
+  --ink-soft:#A99FB2;
+  --ink-faint:#7C7288;
+  --sage:#85A888;
+  --sage-wash:#1D2A1E;
+  --plum:#C58FA0;
+  --plum-wash:#2C1F25;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--ground);color:var(--ink);
+  font-family:"Nunito Sans",system-ui,-apple-system,sans-serif;
+  font-weight:300;line-height:1.65;-webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:64rem;margin:0 auto;padding:clamp(2rem,5vw,4.5rem) clamp(1.1rem,4vw,2.4rem) 5rem}
+
+/* ---- hero ---- */
+.hero{padding-bottom:1.9rem;border-bottom:1px solid var(--line)}
+.kicker{
+  font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.7rem;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--sage);margin-bottom:1rem;
+}
+h1{
+  font-family:Petrona,Georgia,serif;font-weight:700;margin:0;
+  font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.06;letter-spacing:-.02em;
+  text-wrap:balance;
+}
+h1 em{font-style:italic;font-weight:400;color:var(--sage)}
+.lede{
+  font-family:Petrona,Georgia,serif;font-size:clamp(1.02rem,2vw,1.22rem);
+  line-height:1.6;color:var(--ink-soft);max-width:48ch;margin:1.1rem 0 0;
+}
+.lede b{color:var(--ink);font-weight:600}
+
+/* ---- track ---- */
+.track{margin-top:2.9rem}
+.th{display:flex;align-items:baseline;gap:.85rem;margin-bottom:.3rem;flex-wrap:wrap}
+.th h2{font-family:Petrona,Georgia,serif;font-weight:600;font-size:1.35rem;margin:0;letter-spacing:-.01em}
+.th .tag{
+  font-family:"JetBrains Mono",monospace;font-size:.64rem;letter-spacing:.1em;
+  text-transform:uppercase;padding:.2rem .45rem;border-radius:2px;
+  background:var(--sage-wash);color:var(--sage);
+}
+.track.macro .th .tag{background:var(--plum-wash);color:var(--plum)}
+.th .r{flex:1;min-width:2rem;height:1px;background:var(--line)}
+.tn{margin:0 0 1.1rem;font-size:.9rem;color:var(--ink-soft);max-width:62ch}
+
+/* ---- page card ---- */
+.card{
+  display:block;background:var(--surface);border:1px solid var(--line);
+  border-left:3px solid var(--sage);border-radius:3px;
+  padding:1.35rem 1.4rem 1.45rem;transition:background .13s ease,transform .13s ease;
+}
+.track.macro .card{border-left-color:var(--plum)}
+.card+.card{margin-top:.8rem}
+.card:hover,.card:focus-visible{background:var(--surface-2);transform:translateX(2px);outline:none}
+.card:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
+.card h3{
+  font-family:Petrona,Georgia,serif;font-weight:600;font-size:1.22rem;margin:0;
+  line-height:1.26;text-wrap:balance;
+}
+.card .sub{font-size:.86rem;color:var(--ink-soft);margin:.32rem 0 0}
+.card .chips{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.7rem}
+.card .chips span{
+  font-family:"JetBrains Mono",monospace;font-size:.63rem;
+  border:1px solid var(--line);border-radius:2px;padding:.13rem .38rem;color:var(--ink-faint);
+}
+.card .foot{
+  display:flex;flex-wrap:wrap;gap:.35rem .9rem;align-items:center;margin-top:.85rem;
+  padding-top:.7rem;border-top:1px dashed var(--line);
+  font-family:"JetBrains Mono",monospace;font-size:.66rem;color:var(--ink-faint);
+}
+.card .foot b{color:var(--sage);font-weight:500}
+.track.macro .card .foot b{color:var(--plum)}
+
+/* ---- source list ---- */
+.srcs{margin-top:.85rem;display:flex;flex-direction:column;gap:.3rem}
+.srcs a{
+  display:flex;align-items:baseline;gap:.55rem;font-size:.83rem;color:var(--ink-soft);
+  padding:.3rem .5rem;border-radius:2px;transition:background .12s ease;
+}
+.srcs a:hover,.srcs a:focus-visible{background:var(--surface-2);color:var(--ink);outline:none}
+.srcs a:focus-visible{outline:1px solid var(--sage)}
+.srcs .ext{
+  font-family:"JetBrains Mono",monospace;font-size:.6rem;letter-spacing:.05em;
+  color:var(--ink-faint);border:1px solid var(--line);border-radius:2px;
+  padding:.06rem .28rem;flex:none;
+}
+.srcs .todo{color:var(--plum);border-color:var(--plum)}
+
+footer{
+  margin-top:3.4rem;padding-top:1.3rem;border-top:1px solid var(--line);
+  font-family:"JetBrains Mono",monospace;font-size:.66rem;color:var(--ink-faint);
+  display:flex;flex-wrap:wrap;gap:.35rem 1.4rem;
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="kicker">Chuỗi ghi chú · 5 năm tới</div>
+  <h1>Next<br><em>Five Years</em></h1>
+  <p class="lede">Hai thứ quyết định 5 năm tới: <b>cách bạn nghĩ</b>, và <b>điều đang thực sự xảy ra</b> với nền kinh tế. Tư duy trước — vì nó là lăng kính để đọc mọi thứ còn lại.</p>
+</header>
+
+<!-- ============ TRACK 1 ============ -->
+<section class="track">
+  <div class="th">
+    <h2>Tư duy</h2>
+    <span class="tag">Mô hình tư duy</span>
+    <div class="r"></div>
+  </div>
+  <p class="tn">Latticework của Charlie Munger — hệ thống mô hình tư duy để nhìn hiện tại bớt méo mó hơn.</p>
+
+  <a class="card" href="Books/CharlieMunger/mang-luoi-tu-duy.html">
+    <h3>Mạng Lưới Tư Duy</h3>
+    <p class="sub">9 mô hình tư duy, chia ba tầng: nhìn → chọn → giữ mình. Kèm mindmap và timestamp gốc.</p>
+    <div class="chips">
+      <span>Liên ngành</span><span>Đảo ngược</span><span>Vòng tròn năng lực</span><span>Biên an toàn</span><span>Chi phí cơ hội</span><span>Lãi kép</span><span>Thiên kiến</span><span>Môi trường</span><span>Đạo đức</span>
+    </div>
+    <div class="foot"><b>HTML</b><span>9 mô hình · 64 phút · mindmap 3 tầng</span></div>
+  </a>
+
+  <div class="srcs">
+    <a href="Books/CharlieMunger/next_five_years.md"><span class="ext">MD</span>Transcript gốc — 260 dòng</a>
+  </div>
+</section>
+
+<!-- ============ TRACK 2 ============ -->
+<section class="track macro">
+  <div class="th">
+    <h2>Kinh tế vĩ mô</h2>
+    <span class="tag">Chu kỳ &amp; khủng hoảng</span>
+    <div class="r"></div>
+  </div>
+  <p class="tn">Kinh Tế Vĩ Mô — cách nền kinh tế vận hành, và những chu kỳ đã lặp lại.</p>
+
+  <a class="card" href="KinhTeViMo/cach-mang-cong-nghiep-notes.html">
+    <h3>Cách mạng công nghiệp &amp; AI</h3>
+    <p class="sub">Mỗi cuộc cách mạng công nghiệp mất bao lâu mới ổn định — và AI đang ở đoạn nào của đường cong đó.</p>
+    <div class="chips">
+      <span>Độ trễ năng suất</span><span>Chu kỳ công nghệ</span><span>AI</span><span>Lịch sử lặp lại</span>
+    </div>
+    <div class="foot"><b>HTML</b><span>ghi chú rút gọn</span></div>
+  </a>
+
+  <div class="srcs">
+    <a href="KinhTeViMo/CachmangCongNghiep.md"><span class="ext">MD</span>Cách mạng công nghiệp — transcript gốc</a>
+    <a href="KinhTeViMo/KhungHoangTaiChinh2008.md"><span class="ext todo">MD</span>Khủng hoảng tài chính 2008 — transcript, chưa dựng trang</a>
+  </div>
+</section>
+
+<footer>
+  <span>Ghi chú tiếng Việt</span>
+  <span>HTML = mở trực tiếp browser</span>
+  <span>MD = transcript nguồn, mở bằng editor</span>
+</footer>
+
+</div>
+</body>
+</html>
