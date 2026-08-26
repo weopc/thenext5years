@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kinh tế học vĩ mô — Ghi chú</title>
+<style>
+  :root{
+    --ground:#F7F4EC;
+    --paper:#FFFFFF;
+    --ink:#2B2620;
+    --ink-soft:#5C5346;
+    --line:#DED5C2;
+    --brass:#9C6B3E;
+    --brass-soft:#F1E3D2;
+    --steel:#2F6F8F;
+    --steel-soft:#DCEBF1;
+    --warn:#8A3B2E;
+    --warn-soft:#F3DFD8;
+    --good:#3E7A4D;
+    --good-soft:#DEEBE0;
+    --neutral-soft:#EDE8DC;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ground:#1C1812; --paper:#252019; --ink:#EDE6D8; --ink-soft:#B6AA96;
+      --line:#3C3428; --brass:#D19A63; --brass-soft:#3A2C1C; --steel:#7FBAD6;
+      --steel-soft:#1E323C; --warn:#E29483; --warn-soft:#3A241F;
+      --good:#8FCC9E; --good-soft:#233227; --neutral-soft:#2C271E;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#1C1812; --paper:#252019; --ink:#EDE6D8; --ink-soft:#B6AA96;
+    --line:#3C3428; --brass:#D19A63; --brass-soft:#3A2C1C; --steel:#7FBAD6;
+    --steel-soft:#1E323C; --warn:#E29483; --warn-soft:#3A241F;
+    --good:#8FCC9E; --good-soft:#233227; --neutral-soft:#2C271E;
+  }
+  :root[data-theme="light"]{
+    --ground:#F7F4EC; --paper:#FFFFFF; --ink:#2B2620; --ink-soft:#5C5346;
+    --line:#DED5C2; --brass:#9C6B3E; --brass-soft:#F1E3D2; --steel:#2F6F8F;
+    --steel-soft:#DCEBF1; --warn:#8A3B2E; --warn-soft:#F3DFD8;
+    --good:#3E7A4D; --good-soft:#DEEBE0; --neutral-soft:#EDE8DC;
+  }
+
+  *{box-sizing:border-box}
+  body{
+    background:var(--ground);
+    color:var(--ink);
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+    line-height:1.62;
+    padding: clamp(20px, 5vw, 64px);
+    max-width: 920px;
+    margin: 0 auto;
+  }
+  .sans{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  .mono{ font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  p{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 70ch; }
+  a{ color: var(--steel); }
+  a:focus-visible{ outline:2px solid var(--steel); outline-offset:3px; border-radius:2px }
+
+  /* ---------- header ---------- */
+  .back{
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size:.72rem; letter-spacing:.06em; color:var(--ink-soft);
+    text-decoration:none; display:inline-block; margin-bottom:26px;
+  }
+  .back:hover{ color:var(--brass) }
+  .eyebrow{
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size:.72rem; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--ink-soft); display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{
+    content:""; width:28px; height:2px; display:inline-block;
+    background: linear-gradient(90deg, var(--brass), var(--steel));
+  }
+  h1{ font-size: clamp(1.6rem,4vw,2.3rem); margin:10px 0 4px; text-wrap:balance; font-weight:600 }
+  .subtitle{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    color:var(--ink-soft); font-size:1rem; margin:0 0 20px; max-width:62ch;
+  }
+  .method-note{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    font-size:.86rem; font-style:italic; color:var(--ink-soft);
+    background:var(--neutral-soft); border-radius:8px; padding:12px 16px; margin:4px 0 36px;
+  }
+
+  /* ---------- table of contents ---------- */
+  .toc{
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    padding:18px 0; margin-bottom:44px;
+    display:grid; gap:18px 28px; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));
+  }
+  .toc section > span{
+    font-family:ui-monospace,"SF Mono",Menlo,monospace; font-size:.66rem;
+    letter-spacing:.12em; text-transform:uppercase; color:var(--brass); display:block; margin-bottom:6px;
+  }
+  .toc ol{ margin:0; padding-left:1.1rem; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; font-size:.85rem }
+  .toc li{ margin:.15rem 0 }
+  .toc a{ color:var(--ink-soft); text-decoration:none }
+  .toc a:hover{ color:var(--ink); text-decoration:underline }
+
+  /* ---------- parts ---------- */
+  .part{ margin-top:64px }
+  .part-head{ display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin-bottom:6px }
+  .part-tag{
+    font-family:ui-monospace,"SF Mono",Menlo,monospace; font-size:.7rem;
+    letter-spacing:.08em; text-transform:uppercase; padding:3px 9px;
+    border-radius:999px; white-space:nowrap;
+    background:var(--brass-soft); color:var(--brass);
+  }
+  .part.sup .part-tag{ background:var(--steel-soft); color:var(--steel) }
+  .part h2{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    font-size:1.5rem; margin:0; scroll-margin-top:1rem;
+  }
+  .part-sub{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    color:var(--ink-soft); font-size:.92rem; margin:0 0 4px;
+  }
+
+  h3{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    font-size:1.06rem; margin:36px 0 2px; scroll-margin-top:1rem;
+    padding-bottom:5px; border-bottom:1px solid var(--line);
+  }
+  h4{
+    font-family:ui-monospace,"SF Mono",Menlo,monospace; font-size:.72rem;
+    letter-spacing:.1em; text-transform:uppercase; color:var(--ink-soft);
+    margin:22px 0 8px; font-weight:500;
+  }
+
+  ul.dot{ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; font-size:.92rem; max-width:70ch; padding-left:1.15rem; margin:10px 0 }
+  ul.dot li{ margin:.28rem 0 }
+  ul.dot ul{ margin:.25rem 0; padding-left:1.1rem; font-size:.95em; color:var(--ink-soft) }
+
+  /* ---------- cards ---------- */
+  .cards{ display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); margin:16px 0 }
+  .card{
+    background:var(--paper); border:1px solid var(--line); border-radius:10px;
+    padding:15px 17px 16px;
+  }
+  .card > b{
+    display:block; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    font-size:.95rem; margin-bottom:5px;
+  }
+  .card p{ margin:0; font-size:.87rem; color:var(--ink-soft) }
+  .card.dem{ border-left:3px solid var(--brass) }
+  .card.sup{ border-left:3px solid var(--steel) }
+
+  /* ---------- formula ---------- */
+  .formula{
+    background:var(--paper); border:1px solid var(--line);
+    border-left:3px solid var(--brass); border-radius:10px;
+    padding:16px 18px; margin:18px 0; overflow-x:auto;
+  }
+  .formula.sup{ border-left-color:var(--steel) }
+  .formula .fx{
+    font-family:ui-monospace,"SF Mono",Menlo,monospace;
+    font-size:1.02rem; color:var(--ink); white-space:nowrap; display:block;
+  }
+  .formula dl{
+    margin:12px 0 0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    font-size:.84rem; display:grid; grid-template-columns:auto 1fr; gap:4px 12px; align-items:baseline;
+  }
+  .formula dt{ font-family:ui-monospace,"SF Mono",Menlo,monospace; color:var(--brass); white-space:nowrap }
+  .formula.sup dt{ color:var(--steel) }
+  .formula dd{ margin:0; color:var(--ink-soft) }
+
+  /* ---------- signature: causal chain ---------- */
+  .chain{
+    display:flex; flex-wrap:wrap; align-items:center; gap:7px 5px; margin:12px 0 16px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; font-size:.85rem;
+  }
+  .chain i{
+    font-style:normal; padding:5px 11px; border-radius:7px;
+    background:var(--neutral-soft); border:1px solid var(--line); color:var(--ink);
+  }
+  .chain s{
+    text-decoration:none; font-family:ui-monospace,"SF Mono",Menlo,monospace;
+    color:var(--ink-soft); font-size:.8rem; opacity:.75;
+  }
+  .chain i:last-of-type{ font-weight:600; border-color:transparent }
+  .chain.dem i:last-of-type{ background:var(--brass-soft); color:var(--brass) }
+  .chain.sup i:last-of-type{ background:var(--steel-soft); color:var(--steel) }
+
+  /* ---------- table ---------- */
+  .tw{ overflow-x:auto; margin:16px 0 }
+  table{
+    border-collapse:collapse; width:100%; min-width:34rem;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; font-size:.87rem;
+  }
+  th,td{ text-align:left; padding:10px 13px; border-bottom:1px solid var(--line); vertical-align:top }
+  th{
+    font-family:ui-monospace,"SF Mono",Menlo,monospace; font-size:.68rem;
+    letter-spacing:.09em; text-transform:uppercase; color:var(--ink-soft); font-weight:500;
+    border-bottom:1px solid var(--ink-soft);
+  }
+  td:first-child{ font-weight:600; white-space:nowrap; color:var(--brass) }
+  tbody tr:last-child td{ border-bottom:none }
+
+  /* ---------- two columns ---------- */
+  .duo{ display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(18rem,1fr)); margin:18px 0 }
+  .duo > div{
+    background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:16px 18px;
+  }
+  .duo > div.dem{ border-top:3px solid var(--brass) }
+  .duo > div.sup{ border-top:3px solid var(--steel) }
+  .duo h4{ margin-top:0 }
+  .duo > div > b{
+    display:block; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    font-size:1.02rem; margin-bottom:6px;
+  }
+  .duo.dem > div > b{ color:var(--brass) }
+  .duo p{ font-size:.87rem; margin:.4rem 0; color:var(--ink-soft) }
+
+  /* ---------- callouts ---------- */
+  .ex, .warn-box{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    font-size:.87rem; border-radius:9px; padding:13px 16px; margin:14px 0; max-width:74ch;
+  }
+  .ex{ background:var(--good-soft); color:var(--ink) }
+  .warn-box{ background:var(--warn-soft); color:var(--ink) }
+  .ex::before, .warn-box::before{
+    font-family:ui-monospace,"SF Mono",Menlo,monospace; font-size:.64rem;
+    letter-spacing:.12em; text-transform:uppercase; display:block; margin-bottom:5px;
+  }
+  .ex::before{ content:"Ví dụ"; color:var(--good) }
+  .warn-box::before{ content:"Lưu ý"; color:var(--warn) }
+  .ex p, .warn-box p{ margin:0; font-size:.87rem; max-width:none }
+
+  /* ---------- diagram ---------- */
+  .fig{
+    background:var(--paper); border:1px solid var(--line); border-radius:10px;
+    padding:18px 18px 12px; margin:26px 0;
+  }
+  .fig svg{ display:block; width:100%; height:auto; max-width:520px; margin:0 auto }
+  .fig figcaption{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    font-size:.8rem; color:var(--ink-soft); margin-top:10px; text-align:center;
+  }
+  .legend{
+    display:flex; flex-wrap:wrap; gap:6px 16px; justify-content:center; margin-top:12px;
+    font-family:ui-monospace,"SF Mono",Menlo,monospace; font-size:.68rem; color:var(--ink-soft);
+  }
+  .legend span{ display:flex; align-items:center; gap:6px }
+  .legend em{ width:16px; height:2px; display:inline-block; font-style:normal }
+
+  /* ---------- empty ---------- */
+  .empty{
+    border:1px dashed var(--line); border-radius:9px; padding:22px; text-align:center;
+    font-family:ui-monospace,"SF Mono",Menlo,monospace; font-size:.7rem;
+    letter-spacing:.1em; text-transform:uppercase; color:var(--ink-soft); margin:16px 0;
+  }
+
+  footer{
+    margin-top:70px; padding-top:18px; border-top:1px solid var(--line);
+    font-family:ui-monospace,"SF Mono",Menlo,monospace; font-size:.68rem;
+    color:var(--ink-soft); display:flex; flex-wrap:wrap; gap:6px 22px;
+  }
+
+  @media (prefers-reduced-motion:reduce){ *{ transition:none !important; animation:none !important } }
+</style>
+</head>
+<body>
+
+<a class="back" href="../index.html">← Next Five Years</a>
+
+<div class="eyebrow">Ghi chú · Kinh tế vĩ mô</div>
+<h1>Kinh tế học vĩ mô</h1>
+<p class="subtitle">Từ ba câu hỏi cơ bản của một nền kinh tế, đến cách đo nó bằng GDP, đến công cụ nhà nước dùng để điều khiển nó.</p>
+<p class="method-note">Ghi chú tự học, viết lại từ dàn ý gốc. Màu đồng = phía <b>cầu</b>, màu xanh thép = phía <b>cung</b> — giữ nguyên quy ước này trong cả trang.</p>
+
+<nav class="toc">
+  <section>
+    <span>Phần 1</span>
+    <ol>
+      <li><a href="#p1-3vd">Ba vấn đề cơ bản</a></li>
+      <li><a href="#p1-loai">Các loại nền kinh tế</a></li>
+      <li><a href="#p1-tt">Thị trường và cân bằng</a></li>
+      <li><a href="#p1-kn">Khái niệm cơ bản</a></li>
+      <li><a href="#p1-cc">Cung / Cầu</a></li>
+    </ol>
+  </section>
+  <section>
+    <span>Phần 2</span>
+    <ol>
+      <li><a href="#p2-ad">Tổng cầu (AD)</a></li>
+      <li><a href="#p2-as">Tổng cung (AS)</a></li>
+      <li><a href="#p2-eq">AD = AS?</a></li>
+      <li><a href="#p2-gdp">GDP / GNP</a></li>
+    </ol>
+  </section>
+  <section>
+    <span>Phần 3</span>
+    <ol>
+      <li><a href="#p3-ad">Thành phần của AD</a></li>
+      <li><a href="#p3-cstk">Chính sách tài khoá</a></li>
+      <li><a href="#p3-vd">Các vấn đề của CSTK</a></li>
+      <li><a href="#p3-od">Yếu tố tự ổn định</a></li>
+      <li><a href="#p3-th">Thâm hụt ngân sách</a></li>
+      <li><a href="#p3-no">Nợ chính phủ</a></li>
+    </ol>
+  </section>
+</nav>
+
+<!-- ==================== PHẦN 1 ==================== -->
+<div class="part">
+  <div class="part-head">
+    <span class="part-tag">Phần 1</span>
+    <h2 id="p1">Khái quát nền kinh tế</h2>
+  </div>
+  <p class="part-sub">Nền kinh tế trả lời câu hỏi gì, ai trả lời, và bằng cơ chế nào.</p>
+
+  <h3 id="p1-3vd">Ba vấn đề cơ bản</h3>
+  <div class="cards">
+    <div class="card dem">
+      <b>Sản xuất cái gì?</b>
+      <p>Hàng hoá nào, số lượng bao nhiêu, vào thời điểm nào, và đặc trưng gì khiến nó khó bị thay thế (moat).</p>
+    </div>
+    <div class="card dem">
+      <b>Sản xuất như thế nào?</b>
+      <p>Ai sản xuất, bằng phương thức nào, dùng công nghệ gì.</p>
+    </div>
+    <div class="card dem">
+      <b>Sản xuất cho ai?</b>
+      <p>Ai là người hưởng lợi, và hưởng lợi cái gì.</p>
+    </div>
+  </div>
+
+  <h3 id="p1-loai">Các loại nền kinh tế</h3>
+  <p>Bốn loại khác nhau ở chỗ: <b>ai</b> là người trả lời ba câu hỏi trên.</p>
+  <div class="tw">
+    <table>
+      <thead>
+        <tr><th>Loại</th><th>Ai quyết định ba vấn đề cơ bản</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Truyền thống</td>
+          <td>Tập quán, truyền thống quyết định sản xuất cái gì và cho ai.</td>
+        </tr>
+        <tr>
+          <td>Chỉ huy</td>
+          <td>Chính phủ ra quyết định về sản xuất và phân phối. Nhà nước quyết định cả ba chức năng trên.</td>
+        </tr>
+        <tr>
+          <td>Thị trường</td>
+          <td>Người tiêu dùng và doanh nghiệp tương tác với nhau để quyết định giá hàng hoá, lợi nhuận, thu nhập. Nhà nước không can thiệp.</td>
+        </tr>
+        <tr>
+          <td>Hỗn hợp</td>
+          <td>Trộn ba loại trên. Các bàn tay vô hình là các tổ chức công cộng và tư nhân, đều có quyền kiểm soát nền kinh tế. Nhà nước đưa ra thể chế, chính sách để đảm bảo nền kinh tế duy trì được sự ổn định và phát triển.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="p1-tt">Thị trường và cân bằng</h3>
+  <ul class="dot">
+    <li><b>Thị trường</b> là nơi người mua bán trao đổi, đấu giá để đưa ra một mức giá mà cả hai bên đều sẵn sàng thực hiện giao dịch.</li>
+    <li><b>Cân bằng thị trường</b> là cơ chế để thị trường tự cân bằng lại lượng cung cầu.</li>
+  </ul>
+
+  <h3 id="p1-kn">Khái niệm cơ bản</h3>
+
+  <h4>Chi phí cơ hội</h4>
+  <p>Thứ phải đánh đổi, bỏ ra để có được một thứ gì đó.</p>
+
+  <h4>Luật khan hiếm</h4>
+  <p>Các nguồn lực đều có giới hạn nhất định, đặc biệt là nguồn lực tự nhiên không thể tái sinh.</p>
+  <ul class="dot">
+    <li>Nguyên nhân:
+      <ul>
+        <li>Nhu cầu sử dụng</li>
+        <li>Cạnh tranh, độc quyền, …</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h4>Lợi suất giảm dần</h4>
+  <p>Nếu đưa vào một lượng đầu vào biến đổi trong khi giữ các đầu vào khác cố định, thì đầu ra ngày càng giảm đi.</p>
+  <div class="ex">
+    <p>Một nhà bếp chỉ đủ chỗ cho 2–3 người: một bếp chính, các phục vụ, và hiện tại phục vụ được 100 người. Cho thêm người thứ 4 vào thì có thể phục vụ được 110 người. Nhưng đến một ngưỡng nào đó, càng đưa thêm người vào thì lợi suất của mỗi người càng giảm — vì lượng phục vụ không tăng mà nhân công thì lại tăng, mỗi người sẽ không làm hết công suất của mình.</p>
+  </div>
+
+  <h4>Hiệu quả kinh tế</h4>
+  <ul class="dot">
+    <li>Nền kinh tế có sản xuất được tối đa theo nhu cầu thị trường không?</li>
+    <li>Có sử dụng đầy đủ năng lực sản xuất hiện có không?</li>
+  </ul>
+
+  <h3 id="p1-cc">Cung / Cầu</h3>
+  <div class="duo">
+    <div class="dem">
+      <b>Cầu</b>
+      <p>Số lượng hàng hoá, dịch vụ mà người mua sẵn sàng mua tại các mức giá trong mỗi thời kỳ nhất định.</p>
+      <p><b>Biểu cầu</b> là bảng mô tả số lượng hàng hoá sẵn sàng mua và các mức giá.</p>
+      <h4>Luật cầu</h4>
+      <p>Quan hệ nghịch đảo giữa giá và lượng. Khi lượng tăng thì giá thành phải giảm đi.</p>
+      <h4>Yếu tố ảnh hưởng</h4>
+      <ul class="dot"><li>Thu nhập</li><li>Chính sách của chính phủ</li><li>Kỳ vọng</li></ul>
+    </div>
+    <div class="sup">
+      <b>Cung</b>
+      <p>Số lượng hàng hoá, dịch vụ mà người bán sẵn sàng bán tại các mức giá trong mỗi thời kỳ nhất định.</p>
+      <p><b>Biểu cung</b> là bảng mô tả số lượng hàng hoá sẵn sàng bán và các mức giá.</p>
+      <h4>Luật cung</h4>
+      <p>Quan hệ thuận giữa giá và lượng. Khi lượng tăng thì giá thành phải tăng lên.</p>
+      <h4>Yếu tố ảnh hưởng</h4>
+      <ul class="dot"><li>Công nghệ</li><li>Chính sách của chính phủ</li><li>Kỳ vọng</li></ul>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PHẦN 2 ==================== -->
+<div class="part sup">
+  <div class="part-head">
+    <span class="part-tag">Phần 2</span>
+    <h2 id="p2">Hạch toán tổng sản phẩm quốc dân</h2>
+  </div>
+  <p class="part-sub">Đo nền kinh tế: tổng cầu, tổng cung, điểm cân bằng, và hai thước đo GDP / GNP.</p>
+
+  <h3 id="p2-ad">Tổng cầu — AD</h3>
+  <div class="formula">
+    <span class="fx">AD = C + I + G + NX</span>
+    <dl>
+      <dt>C</dt><dd>Consumer — chi tiêu của người tiêu dùng</dd>
+      <dt>I</dt><dd>Investment — đầu tư</dd>
+      <dt>G</dt><dd>Government — chi tiêu chính phủ, như đầu tư công: xây đường xá, bệnh viện, …</dd>
+      <dt>NX</dt><dd>Net Export − Import — kim ngạch xuất khẩu ròng</dd>
+    </dl>
+  </div>
+
+  <h4>Tại sao đường cầu dốc xuống</h4>
+
+  <p><b>Hiệu ứng lãi suất.</b> Giá giảm thì người tiêu dùng cần ít tiền hơn để mua hàng hoá, nên giữ ít tiền mặt và dành tiền đầu tư, gửi tiết kiệm để sinh lời. Người cho vay muốn lãi cao nhưng người vay muốn lãi thấp.</p>
+  <div class="chain dem">
+    <i>Giá giảm</i><s>→</s><i>cần ít tiền mặt</i><s>→</s><i>gửi tiết kiệm, đầu tư</i><s>→</s><i>lãi suất giảm</i><s>→</s><i>doanh nghiệp vay nhiều hơn</i><s>→</s><i>I tăng</i>
+  </div>
+
+  <p><b>Hiệu ứng của cải.</b> Giá giảm, người ta cảm tưởng rằng mình có nhiều tiền hơn, vì cùng một đồng trước đây mua được ít giờ mua được nhiều.</p>
+  <div class="chain dem">
+    <i>Giá giảm</i><s>→</s><i>cảm thấy giàu hơn</i><s>→</s><i>mạnh tay chi mua nhiều hơn</i><s>→</s><i>C tăng</i>
+  </div>
+
+  <p><b>Hiệu ứng tỉ giá.</b> Lãi suất giảm làm trái phiếu trong nước kém hấp dẫn, dòng vốn chảy ra nước ngoài.</p>
+  <div class="chain dem">
+    <i>Lãi suất giảm</i><s>→</s><i>đầu tư ra nước ngoài</i><s>→</s><i>bán nội tệ, mua ngoại tệ</i><s>→</s><i>tăng cung nội tệ</i><s>→</s><i>nội tệ mất giá</i><s>→</s><i>hàng trong nước rẻ hơn</i><s>→</s><i>X − M tăng</i>
+  </div>
+
+  <p><b>Sức mạnh quốc gia.</b> Nhà nước đầu tư xây dựng cơ sở hạ tầng để ổn định và phát triển nền kinh tế.</p>
+  <div class="chain dem">
+    <i>Đầu tư hạ tầng</i><s>→</s><i>G tăng</i>
+  </div>
+
+  <h3 id="p2-as">Tổng cung — AS</h3>
+
+  <h4>Dài hạn</h4>
+  <div class="formula sup">
+    <span class="fx">Y* = A × F(L, K, H, N)</span>
+    <dl>
+      <dt>A</dt><dd>hệ số</dd>
+      <dt>F</dt><dd>hàm của Labor, Capital, Human, Natural resource</dd>
+    </dl>
+  </div>
+  <p>Là đường thẳng song song với trục Price. Về mặt dài hạn thì mọi thứ đầu vào, đầu ra đều tăng — lúc đó lượng không phụ thuộc vào giá. Lượng sẽ phụ thuộc vào <span class="mono">F(L, K, H, N)</span>: năng lực, công nghệ, con người, tài nguyên sở hữu… Lúc này đường cung dịch chuyển sang trái hoặc phải.</p>
+
+  <h4>Ngắn hạn</h4>
+  <div class="formula sup">
+    <span class="fx">Y = Y* + a(P − Pᵉ)</span>
+    <dl>
+      <dt>Pᵉ</dt><dd>mức giá kỳ vọng</dd>
+      <dt>P</dt><dd>mức giá thực tế</dd>
+      <dt>a &gt; 0</dt><dd>độ nhạy</dd>
+    </dl>
+  </div>
+
+  <h4>Tại sao đường cung dốc lên</h4>
+
+  <p><b>Nhận thức sai lầm.</b> Nhà cung cấp nhận thức sai lầm về tình hình thị trường. Khi giá cao, người ta tưởng rằng hàng hoá bán chạy nên sản xuất thêm; ngược lại thì cắt giảm đầu vào.</p>
+  <div class="chain sup">
+    <i>Giá cao</i><s>→</s><i>tưởng hàng bán chạy</i><s>→</s><i>sản xuất thêm</i>
+  </div>
+
+  <p><b>Tiền lương cứng nhắc.</b> Tiền lương danh nghĩa điều chỉnh chậm trong ngắn hạn. Nếu tiền lương danh nghĩa trả cho công nhân là W và giá cả hàng hoá là P, thì W/P là giá thực mà công nhân nhận được.</p>
+  <div class="chain sup">
+    <i>P tăng</i><s>→</s><i>W/P giảm</i><s>→</s><i>có lợi cho nhà cung cấp</i><s>→</s><i>thuê nhiều nhân công</i><s>→</s><i>sản xuất nhiều hơn</i>
+  </div>
+  <p>Ngược lại, nếu W/P giảm thì người lao động được hưởng lợi, và nhà cung cấp thu hẹp sản xuất.</p>
+
+  <p><b>Giá cả cứng nhắc.</b> Giá cả không thể điều chỉnh ngay lập tức với các điều kiện kinh tế.</p>
+  <div class="ex">
+    <p>Hai quán A, B cùng kinh doanh phở. Do giá thịt bò tăng nên quán B tăng lên 55K một bát, trong khi quán A vẫn giữ 50K. Khách chuyển từ quán B sang quán A, lượng của A tăng.</p>
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 300" role="img" aria-label="Đồ thị AD–AS: đường AD dốc xuống, SRAS dốc lên, LRAS thẳng đứng, cắt nhau tại điểm cân bằng P sao Y sao">
+      <!-- axes -->
+      <line x1="60" y1="30"  x2="60"  y2="252" stroke="var(--ink-soft)" stroke-width="1.2"/>
+      <line x1="60" y1="252" x2="400" y2="252" stroke="var(--ink-soft)" stroke-width="1.2"/>
+      <!-- guides -->
+      <line x1="60" y1="150" x2="250" y2="150" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 3"/>
+      <line x1="250" y1="150" x2="250" y2="252" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 3"/>
+      <!-- curves -->
+      <line x1="250" y1="40"  x2="250" y2="252" stroke="var(--ink)"   stroke-width="2"/>
+      <line x1="100" y1="57"  x2="370" y2="224" stroke="var(--brass)" stroke-width="2.4"/>
+      <line x1="100" y1="237" x2="370" y2="80"  stroke="var(--steel)" stroke-width="2.4"/>
+      <!-- equilibrium dot -->
+      <circle cx="250" cy="150" r="4" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/>
+      <!-- labels -->
+      <text x="52"  y="26"  fill="var(--ink-soft)" font-size="12" font-family="ui-monospace,Menlo,monospace">P</text>
+      <text x="406" y="256" fill="var(--ink-soft)" font-size="12" font-family="ui-monospace,Menlo,monospace">Y</text>
+      <text x="376" y="230" fill="var(--brass)"    font-size="12" font-family="ui-monospace,Menlo,monospace" font-weight="600">AD</text>
+      <text x="376" y="76"  fill="var(--steel)"    font-size="12" font-family="ui-monospace,Menlo,monospace" font-weight="600">SRAS</text>
+      <text x="228" y="32"  fill="var(--ink)"      font-size="12" font-family="ui-monospace,Menlo,monospace" font-weight="600">LRAS</text>
+      <text x="38"  y="154" fill="var(--ink-soft)" font-size="11" font-family="ui-monospace,Menlo,monospace">P*</text>
+      <text x="243" y="270" fill="var(--ink-soft)" font-size="11" font-family="ui-monospace,Menlo,monospace">Y*</text>
+    </svg>
+    <div class="legend">
+      <span><em style="background:var(--brass)"></em>AD — tổng cầu, dốc xuống</span>
+      <span><em style="background:var(--steel)"></em>SRAS — tổng cung ngắn hạn, dốc lên</span>
+      <span><em style="background:var(--ink)"></em>LRAS — tổng cung dài hạn, thẳng đứng</span>
+    </div>
+    <figcaption>Dài hạn lượng không phụ thuộc giá nên LRAS dựng đứng tại Y*. Ngắn hạn, Y = Y* + a(P − Pᵉ) nên SRAS dốc lên.</figcaption>
+  </figure>
+
+  <h3 id="p2-eq">AD = AS?</h3>
+
+  <h4>Ex-post — kế toán, đối soát</h4>
+  <ul class="dot">
+    <li>AD = AS là một chân lý.</li>
+    <li>AS dư thừa được coi như là Investment.</li>
+  </ul>
+
+  <h4>Ex-ante — kỳ vọng</h4>
+  <p>Thị trường luôn có xu hướng tiến tới điểm cân bằng AD = AS.</p>
+  <div class="chain sup"><i>P &lt; P*</i><s>→</s><i>AD &gt; AS</i><s>→</s><i>thiếu hụt</i><s>→</s><i>AS tăng</i></div>
+  <div class="chain sup"><i>P &gt; P*</i><s>→</s><i>AD &lt; AS</i><s>→</s><i>dư thừa</i><s>→</s><i>AS giảm</i></div>
+
+  <h4>Tại sao AD khó bằng AS</h4>
+  <ul class="dot">
+    <li>Giá cả và tiền lương cứng nhắc.</li>
+    <li>Sự tác động của các chính sách, yếu tố ngoại cảnh tới nền kinh tế: chiến tranh, chính sách thuế, tiền tệ…</li>
+    <li>Kỳ vọng thị trường của con người.</li>
+  </ul>
+
+  <h3 id="p2-gdp">GDP / GNP</h3>
+  <div class="duo">
+    <div class="dem">
+      <b>GDP — Gross Domestic Product</b>
+      <p>Tổng giá trị thị trường của các sản phẩm, dịch vụ được sản xuất ra trên <b>lãnh thổ kinh tế</b> của một quốc gia.</p>
+      <div class="formula" style="margin:12px 0 0"><span class="fx">GDP = C + I + G ± NX</span></div>
+    </div>
+    <div class="sup">
+      <b>GNP — Gross National Product</b>
+      <p>Tổng giá trị thị trường của các sản phẩm, dịch vụ mà <b>lao động / doanh nghiệp Việt Nam</b> sản xuất ra trong một khoảng thời gian (thường là 1 năm), không có giới hạn về mặt địa lý.</p>
+      <div class="formula sup" style="margin:12px 0 0">
+        <span class="fx">GNP = GDP ± NFI</span>
+        <dl><dt>NFI</dt><dd>Net Factor Income from Abroad</dd></dl>
+      </div>
+    </div>
+  </div>
+  <div class="ex">
+    <p>Samsung xuất khẩu 1 tỉ $ điện thoại sang Mỹ, 500K $ tiền chi phí linh kiện, 150K $ chi phí lao động, 50 triệu $ thuế. NX = 500K, cộng vào GDP Việt Nam. Lãi ròng = 300K, cộng vào GNP Hàn Quốc và trừ khỏi GNP Việt Nam.</p>
+  </div>
+</div>
+
+<!-- ==================== PHẦN 3 ==================== -->
+<div class="part">
+  <div class="part-head">
+    <span class="part-tag">Phần 3</span>
+    <h2 id="p3">Tổng cầu và chính sách tài khoá</h2>
+  </div>
+  <p class="part-sub">Nhà nước tác động vào AD bằng hai công cụ — và chuyện gì đi kèm khi dùng chúng.</p>
+
+  <h3 id="p3-ad">Thành phần của AD</h3>
+  <div class="formula"><span class="fx">AD = C + I + G + NX</span></div>
+
+  <div class="duo dem">
+    <div class="dem">
+      <b>C — Tiêu dùng</b>
+      <h4>Yếu tố ảnh hưởng</h4>
+      <ul class="dot">
+        <li>Thu nhập khả dụng</li>
+        <li>Hiệu ứng tài sản</li>
+        <li>Quy luật tâm lý cơ bản: khi giá tăng, nhu cầu chi tiêu cũng tăng theo nhưng chậm hơn</li>
+      </ul>
+    </div>
+    <div class="dem">
+      <b>I — Đầu tư</b>
+      <h4>Yếu tố ảnh hưởng</h4>
+      <ul class="dot">
+        <li>Sản lượng</li>
+        <li>Chi phí đầu tư
+          <ul><li>Lãi suất</li><li>Thuế</li></ul>
+        </li>
+        <li>Kỳ vọng tương lai
+          <ul><li>Tiềm năng thị trường</li><li>Sức mạnh nền kinh tế</li></ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 id="p3-cstk">Chính sách tài khoá</h3>
+  <h4>Công cụ</h4>
+  <ul class="dot">
+    <li><b>G</b> — chi tiêu chính phủ</li>
+    <li><b>T</b> (Tax) — gián tiếp tác động lên C</li>
+  </ul>
+
+  <div class="tw">
+    <table>
+      <thead>
+        <tr><th>Loại</th><th>Khi nào</th><th>Hành động</th><th>Tác động</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Mở rộng</td>
+          <td>Y &lt; Y* — nền kinh tế suy thoái, thất nghiệp cao…</td>
+          <td>Tăng G hoặc giảm I</td>
+          <td>AD dịch sang phải</td>
+        </tr>
+        <tr>
+          <td>Thu hẹp</td>
+          <td>Tăng trưởng nóng — lạm phát</td>
+          <td>Giảm G hoặc tăng I</td>
+          <td>AD dịch sang trái</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="p3-vd">Các vấn đề của chính sách tài khoá</h3>
+  <div class="cards">
+    <div class="card">
+      <b>Tính bất định</b>
+      <p>Nhà nước không thể tính toán chính xác các con số thuế, chi tiêu, mà chỉ có thể dựa vào quá khứ.</p>
+    </div>
+    <div class="card">
+      <b>Tính miễn cưỡng</b>
+      <p>—</p>
+    </div>
+    <div class="card">
+      <b>Thời gian chậm trễ</b>
+      <p>Các cú sốc kinh tế đã xảy ra rồi mới đưa ra được giải pháp. Và cần thời gian để các chính sách có hiệu quả.</p>
+    </div>
+    <div class="card">
+      <b>Lo ngại thâm hụt ngân sách</b>
+      <p>Suy thoái. Lạm phát.</p>
+    </div>
+  </div>
+
+  <h3 id="p3-od">Yếu tố tự ổn định</h3>
+  <ul class="dot">
+    <li><b>Thuế luỹ tiến.</b> Thuế được đánh trên sản lượng của người kinh doanh, nên tự động giãn nở và thu hẹp tuỳ theo tình hình kinh doanh của cá nhân / doanh nghiệp theo các thời kỳ.</li>
+    <li><b>Trợ cấp thất nghiệp.</b> Cũng sẽ tự động giãn nở và thu hẹp.</li>
+  </ul>
+
+  <h3 id="p3-th">Thâm hụt ngân sách</h3>
+
+  <h4>Phân loại</h4>
+  <ul class="dot">
+    <li><b>Thâm hụt chu kỳ.</b> Thâm hụt tự động do sự tác động của chu kỳ kinh tế — nó sẽ tự điều chỉnh, nhờ cơ chế tự ổn định của thuế luỹ tiến và trợ cấp thất nghiệp.</li>
+    <li><b>Thâm hụt cơ cấu:</b> <span class="mono">G &gt; I</span></li>
+  </ul>
+
+  <h4>Nguyên nhân — chủ động</h4>
+  <div class="formula"><span class="fx">K = 1 / (1 − MPC)</span><dl><dt>K</dt><dd>hệ số nhân</dd></dl></div>
+  <p>Nếu G tăng mà không tăng T, nghĩa là ΔG = −G, tức chấp nhận thâm hụt. Khi đó K sẽ phụ thuộc vào MPC:</p>
+  <div class="chain dem"><i>MPC cao</i><s>→</s><i>MS thấp</i><s>→</s><i>NX = (S − I) + (T − G) rất thấp</i><s>→</s><i>GDP tăng nhưng nhập siêu — thâm hụt kép</i></div>
+  <div class="chain dem"><i>MPC thấp</i><s>→</s><i>MS cao</i><s>→</s><i>NX = (S − I) + (T − G) cao</i><s>→</s><i>GDP tăng, NX tăng</i></div>
+  <p>Nếu có tăng T thì GDP hồi phục chậm nhưng an toàn với nền kinh tế.</p>
+
+  <h4>Tác động</h4>
+  <ul class="dot">
+    <li>Nếu tăng G mà làm cho GDP tăng mạnh, nghĩa là cùng một khoản thâm hụt nhưng đánh đổi lợi ích cao hơn, GDP cao hơn — chính sách hiệu quả. Tuy nhiên ở chiều ngược lại có thể tạo ra thâm hụt kép.</li>
+    <li>Khi Y tiệm cận Y*, nghĩa là AD dịch sang phải, AS dựng đứng, tiệm cận cân bằng — Y không tăng, Price tăng, lạm phát.</li>
+  </ul>
+
+  <h4>Nguyên nhân — tự động</h4>
+  <p>Thâm hụt tự động điều chỉnh.</p>
+
+  <h4>Nguyên nhân — đầu tư dài hạn</h4>
+  <p>Khi đầu tư công quá nhiều, gây áp lực cho việc đóng thuế và các thế hệ kế nhiệm.</p>
+
+  <h3 id="p3-no">Nợ chính phủ</h3>
+  <div class="empty">Chưa có ghi chú</div>
+</div>
+
+<footer>
+  <span>Ghi chú tiếng Việt</span>
+  <span>Nguồn: dàn ý tự học</span>
+  <span>Đồng = cầu · Xanh thép = cung</span>
+</footer>
+
+</body>
+</html>
