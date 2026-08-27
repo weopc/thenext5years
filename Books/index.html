@@ -245,20 +245,22 @@ footer{
       </div>
     </li>
 
-    <li class="book ph">
-      <input type="checkbox" id="bk-2">
+    <li class="book">
+      <input type="checkbox" id="bk-musk-tu-duy" checked>
       <div class="body">
-        <label class="title" for="bk-2">[tên sách]</label>
-        <p class="by">[tác giả]</p>
-        <p class="why">[một dòng: rút ra gì, hoặc vì sao muốn đọc]</p>
+        <label class="title" for="bk-musk-tu-duy">Elon Musk tư duy thế nào?</label>
+        <p class="by">Nguyên lý vận hành</p>
+        <p class="why">Nguyên lý tư duy số 1. Thứ tự là bắt buộc.</p>
+        <div class="chips"><span>Vận hành</span><span>Đội ngũ</span><span>Tốc độ</span></div>
+        <a class="note" href="ElonMusk/elon-musk-tu-duy-the-nao.html">Đọc ghi chú</a>
       </div>
     </li>
 
     <li class="book ph">
       <input type="checkbox" id="bk-3">
       <div class="body">
-        <label class="title" for="bk-3">[tên sách]</label>
-        <p class="by">[tác giả]</p>
+        <label class="title" for="bk-3">[Einstein Cuộc Đời và Vũ Trụ]</label>
+        <p class="by">[Walter Isaacson]</p>
         <p class="why">[một dòng: rút ra gì, hoặc vì sao muốn đọc]</p>
       </div>
     </li>
@@ -347,7 +349,9 @@ footer{
   Array.prototype.forEach.call(books,function(li){
     var box=li.querySelector('input[type=checkbox]');
     if(!box) return;
-    if(saved[box.id]===true) box.checked=true;
+    // authoritative in both directions, so a book marked read in the
+    // markup can still be un-ticked and stay un-ticked after a reload
+    if(box.id in saved) box.checked=(saved[box.id]===true);
     paint(li,box);
     box.addEventListener('change',function(){
       saved[box.id]=box.checked;

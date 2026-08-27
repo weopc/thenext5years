@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elon Musk tư duy thế nào?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400&family=Be+Vietnam+Pro:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --ground:#E6E9E4;
+  --surface:#EFF1ED;
+  --frame:#C3CBC4;
+  --frame-soft:#D6DCD6;
+  --ink:#1F2A2E;
+  --ink-soft:#4C5A5E;
+  --ink-faint:#78868A;
+  --accent:#2E6B5E;
+  --accent-wash:#DCE6E0;
+  --brass:#836D1C;
+  --brass-wash:#E9E5D1;
+  --warn:#9C4A32;
+  --warn-wash:#F0E0D8;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#141A1C;
+    --surface:#1C2427;
+    --frame:#33403F;
+    --frame-soft:#26312F;
+    --ink:#DCE2DE;
+    --ink-soft:#A3B0AD;
+    --ink-faint:#78857F;
+    --accent:#63B29C;
+    --accent-wash:#1E2E2B;
+    --brass:#C9A94A;
+    --brass-wash:#2A2718;
+    --warn:#D98E73;
+    --warn-wash:#33221C;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#141A1C;
+  --surface:#1C2427;
+  --frame:#33403F;
+  --frame-soft:#26312F;
+  --ink:#DCE2DE;
+  --ink-soft:#A3B0AD;
+  --ink-faint:#78857F;
+  --accent:#63B29C;
+  --accent-wash:#1E2E2B;
+  --brass:#C9A94A;
+  --brass-wash:#2A2718;
+  --warn:#D98E73;
+  --warn-wash:#33221C;
+}
+:root[data-theme="light"]{
+  --ground:#E6E9E4; --surface:#EFF1ED; --frame:#C3CBC4; --frame-soft:#D6DCD6;
+  --ink:#1F2A2E; --ink-soft:#4C5A5E; --ink-faint:#78868A;
+  --accent:#2E6B5E; --accent-wash:#DCE6E0; --brass:#836D1C; --brass-wash:#E9E5D1;
+  --warn:#9C4A32; --warn-wash:#F0E0D8;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--ground);color:var(--ink);
+  font-family:"Be Vietnam Pro",system-ui,-apple-system,sans-serif;
+  font-weight:300;line-height:1.68;-webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:54rem;margin:0 auto;padding:clamp(2rem,5vw,4.5rem) clamp(1.1rem,4vw,2.5rem) 5rem}
+
+/* ---- header ---- */
+.back{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.72rem;
+  letter-spacing:.06em;color:var(--ink-faint);display:inline-block;margin-bottom:1.9rem;
+}
+.back:hover,.back:focus-visible{color:var(--accent);outline:none}
+.back:focus-visible{text-decoration:underline}
+.kicker{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.7rem;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:.9rem;
+}
+h1{
+  font-family:Spectral,Georgia,serif;font-weight:700;margin:0;
+  font-size:clamp(1.9rem,5vw,2.9rem);line-height:1.1;letter-spacing:-.02em;text-wrap:balance;
+}
+h1 em{font-style:italic;font-weight:400;color:var(--accent)}
+.lede{
+  font-family:Spectral,Georgia,serif;font-size:clamp(1rem,2vw,1.16rem);
+  line-height:1.6;color:var(--ink-soft);max-width:52ch;margin:1rem 0 0;
+}
+.legend{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.68rem;
+  color:var(--ink-faint);margin-top:1.5rem;padding:.6rem .8rem;
+  background:var(--brass-wash);border-radius:3px;line-height:1.6;
+}
+.legend b{color:var(--brass);font-weight:500}
+
+/* ---- thesis ---- */
+.thesis{
+  margin-top:2.6rem;background:var(--surface);
+  border:1px solid var(--frame);border-left:3px solid var(--warn);
+  border-radius:3px;padding:1.4rem 1.5rem 1.2rem;
+}
+.thesis .tt{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.66rem;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--warn);margin-bottom:.6rem;
+}
+.thesis p{margin:0;font-size:.94rem;color:var(--ink-soft);max-width:62ch}
+.thesis p+p{margin-top:.6rem}
+.thesis b{color:var(--ink);font-weight:500}
+.thesis svg{display:block;width:100%;height:auto;max-width:34rem;margin:1.3rem auto .2rem}
+.thesis figcaption{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.64rem;
+  color:var(--ink-faint);text-align:center;letter-spacing:.04em;
+}
+.thesis figure{margin:0}
+
+/* ---- the ladder: order is the whole point ---- */
+.algo{margin-top:3.4rem;counter-reset:step}
+.algo > h2{
+  font-family:Spectral,Georgia,serif;font-weight:600;font-size:1.45rem;
+  margin:0 0 .3rem;letter-spacing:-.01em;
+}
+.algo > .sub{font-size:.88rem;color:var(--ink-faint);margin:0 0 1.6rem}
+
+.step{
+  position:relative;padding:0 0 1.9rem 3.6rem;
+}
+.step::before{
+  counter-increment:step;content:"0" counter(step);
+  position:absolute;left:0;top:-.15rem;
+  font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.82rem;font-weight:500;
+  color:var(--accent);background:var(--accent-wash);
+  width:2.15rem;height:2.15rem;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+}
+/* the rail that makes the sequence literal */
+.step::after{
+  content:"";position:absolute;left:1.07rem;top:2.15rem;bottom:.1rem;
+  width:1px;background:var(--frame);
+}
+.step:last-child::after{display:none}
+.step h3{
+  font-family:Spectral,Georgia,serif;font-weight:600;font-size:1.16rem;
+  margin:0 0 .2rem;line-height:1.35;
+}
+.step .gloss{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.66rem;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin:0 0 .6rem;
+}
+.step.last::before{background:var(--brass-wash);color:var(--brass)}
+
+/* ---- lists ---- */
+ul.pts{list-style:none;margin:.5rem 0 0;padding:0}
+ul.pts li{
+  position:relative;padding-left:1rem;margin:.5rem 0;
+  font-size:.92rem;color:var(--ink-soft);max-width:64ch;
+}
+ul.pts li::before{
+  content:"";position:absolute;left:0;top:.72rem;
+  width:5px;height:5px;border-radius:50%;background:var(--frame);
+}
+ul.pts li b{color:var(--ink);font-weight:500}
+
+/* items I added, marked so they can be pulled back out */
+ul.pts li.add{
+  border-left:2px solid var(--brass-wash);
+  padding-left:1.5rem;margin-left:-.5rem;
+}
+ul.pts li.add::before{left:.85rem;background:var(--brass)}
+ul.pts li.add .mk{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  color:var(--brass);font-size:.72rem;margin-right:.3rem;
+}
+p.add{
+  border-left:2px solid var(--brass-wash);padding-left:.9rem;
+  font-size:.92rem;color:var(--ink-soft);max-width:64ch;margin:.7rem 0;
+}
+p.add .mk{font-family:"IBM Plex Mono",ui-monospace,monospace;color:var(--brass);font-size:.72rem;margin-right:.3rem}
+
+blockquote{
+  margin:1rem 0;padding:.1rem 0 .1rem 1.1rem;
+  border-left:2px solid var(--accent);
+  font-family:Spectral,Georgia,serif;font-style:italic;
+  font-size:1.02rem;color:var(--ink);max-width:58ch;
+}
+
+/* ---- plain sections ---- */
+.sec{margin-top:3.2rem}
+.sec h2{
+  font-family:Spectral,Georgia,serif;font-weight:600;font-size:1.35rem;
+  margin:0 0 .1rem;letter-spacing:-.01em;
+  padding-bottom:.45rem;border-bottom:1px solid var(--frame);
+}
+
+footer{
+  margin-top:4rem;padding-top:1.3rem;border-top:1px solid var(--frame);
+  font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.66rem;color:var(--ink-faint);
+  display:flex;flex-wrap:wrap;gap:.35rem 1.4rem;
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<a class="back" href="../index.html">← Tủ sách</a>
+
+<div class="kicker">Ghi chú sách · Nguyên lý vận hành</div>
+<h1>Elon Musk<br><em>tư duy thế nào?</em></h1>
+<p class="lede">Một thuật toán năm bước để làm ra thứ gì đó — và một quy tắc duy nhất khiến nó là thuật toán chứ không phải danh sách: thứ tự.</p>
+
+<p class="legend">Dấu <b>⊕</b> là phần bổ sung ngoài bản đúc kết gốc — đánh dấu để có thể gỡ ra nếu thấy sách không nói vậy.</p>
+
+<div class="thesis">
+  <div class="tt">Quy tắc chi phối tất cả</div>
+  <p><b>Thứ tự là bắt buộc.</b> Sai lầm phổ biến nhất của một kỹ sư giỏi là tối ưu một thứ lẽ ra không nên tồn tại. Tự động hoá một quy trình đáng lẽ phải xoá bỏ chỉ làm cho cái sai chạy nhanh hơn.</p>
+  <p>Chính Musk đã trả giá cho việc này ở Gigafactory Nevada và nhà máy Fremont: bắt đầu bằng tự động hoá mọi công đoạn, rồi phải tháo băng chuyền ra làm lại từ bước một.</p>
+
+  <figure>
+    <svg viewBox="0 0 520 130" role="img" aria-label="Năm bước theo thứ tự: hỏi, xoá, gọn, nhanh, tự động. Một mũi tên tắt nhảy thẳng từ bước 1 sang bước 5 bị gạch chéo.">
+      <!-- forward path -->
+      <g stroke="var(--accent)" stroke-width="1.6">
+        <line x1="69"  y1="80" x2="132" y2="80"/>
+        <line x1="174" y1="80" x2="237" y2="80"/>
+        <line x1="279" y1="80" x2="342" y2="80"/>
+        <line x1="384" y1="80" x2="447" y2="80"/>
+      </g>
+      <g fill="var(--accent)">
+        <polygon points="132,80 125,76.5 125,83.5"/>
+        <polygon points="237,80 230,76.5 230,83.5"/>
+        <polygon points="342,80 335,76.5 335,83.5"/>
+        <polygon points="447,80 440,76.5 440,83.5"/>
+      </g>
+      <!-- nodes -->
+      <g>
+        <circle cx="52"  cy="80" r="17" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.4"/>
+        <circle cx="157" cy="80" r="17" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.4"/>
+        <circle cx="262" cy="80" r="17" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.4"/>
+        <circle cx="367" cy="80" r="17" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.4"/>
+        <circle cx="472" cy="80" r="17" fill="var(--brass-wash)"  stroke="var(--brass)"  stroke-width="1.4"/>
+      </g>
+      <g font-family="IBM Plex Mono,ui-monospace,monospace" font-size="12" font-weight="500" text-anchor="middle">
+        <text x="52"  y="85" fill="var(--accent)">1</text>
+        <text x="157" y="85" fill="var(--accent)">2</text>
+        <text x="262" y="85" fill="var(--accent)">3</text>
+        <text x="367" y="85" fill="var(--accent)">4</text>
+        <text x="472" y="85" fill="var(--brass)">5</text>
+      </g>
+      <g font-family="IBM Plex Mono,ui-monospace,monospace" font-size="10" text-anchor="middle" fill="var(--ink-faint)">
+        <text x="52"  y="117">hỏi</text>
+        <text x="157" y="117">xoá</text>
+        <text x="262" y="117">gọn</text>
+        <text x="367" y="117">nhanh</text>
+        <text x="472" y="117">tự động</text>
+      </g>
+      <!-- the shortcut that fails -->
+      <path d="M52,63 Q262,12 472,63" fill="none" stroke="var(--warn)"
+            stroke-width="1.6" stroke-dasharray="5 4"/>
+      <circle cx="262" cy="37" r="11" fill="var(--ground)"/>
+      <g stroke="var(--warn)" stroke-width="2" stroke-linecap="round">
+        <line x1="256" y1="31" x2="268" y2="43"/>
+        <line x1="268" y1="31" x2="256" y2="43"/>
+      </g>
+    </svg>
+    <figcaption>Nhảy thẳng tới bước 5 là con đường đã thất bại</figcaption>
+  </figure>
+</div>
+
+<!-- ==================== THUẬT TOÁN ==================== -->
+<div class="algo">
+  <h2>Thuật toán 5 bước</h2>
+  <p class="sub">Mỗi bước chỉ được bắt đầu khi bước trước đã xong.</p>
+
+  <div class="step">
+    <h3>Bắt mọi yêu cầu bớt ngu ngốc đi</h3>
+    <p class="gloss">Question every requirement</p>
+    <ul class="pts">
+      <li>Đừng vội đi tìm một câu trả lời hoàn hảo. Hỏi trước: <b>yêu cầu này có thật sự cần không?</b></li>
+      <li>Mỗi yêu cầu phải gắn với <b>tên một người</b>, không phải tên một phòng ban.</li>
+      <li class="add"><span class="mk">⊕</span>"Bên pháp chế yêu cầu" là một câu vô chủ — không có ai để hỏi lại, cũng không có ai chịu trách nhiệm.</li>
+      <li class="add"><span class="mk">⊕</span>Yêu cầu đến từ <b>người thông minh</b> là nguy hiểm nhất, vì ít ai dám chất vấn.</li>
+    </ul>
+  </div>
+
+  <div class="step">
+    <h3>Thẳng tay cắt bỏ</h3>
+    <p class="gloss">Delete any part or process you can</p>
+    <ul class="pts">
+      <li>Cắt bỏ tất cả những gì không cần thiết.</li>
+      <li>Nếu sau đó bạn <b>không phải thêm lại ít nhất 10%</b> những gì đã vứt đi, nghĩa là bạn vứt chưa đủ mạnh.</li>
+    </ul>
+  </div>
+
+  <div class="step">
+    <h3>Đơn giản hoá và tối ưu</h3>
+    <p class="gloss">Simplify and optimize</p>
+    <ul class="pts">
+      <li>Lại hỏi: liệu nó có thật sự cần thiết không?</li>
+      <li>Tối ưu lại các tiến trình.</li>
+      <li class="add"><span class="mk">⊕</span>Chỉ làm sau bước 2. Tối ưu một quy trình đáng lẽ phải xoá là công sức đổ xuống sông.</li>
+    </ul>
+  </div>
+
+  <div class="step">
+    <h3>Tăng tốc</h3>
+    <p class="gloss">Accelerate cycle time</p>
+    <ul class="pts">
+      <li>Khi mọi thứ đã tinh gọn thì phải tăng tốc, để làm được nhiều nhất trong quỹ thời gian hữu hạn.</li>
+      <li>Làm hỏng một thiết bị thì còn chấp nhận được. <b>Lãng phí thời gian thì không.</b></li>
+      <li>Tốc độ là vũ khí chiến lược của một doanh nghiệp.</li>
+      <li class="add"><span class="mk">⊕</span>Nhưng là vũ khí của một chiến đấu cơ không giáp: thắng nhờ bay nhanh hơn đối thủ — và cũng chết ngay khi chậm lại.</li>
+      <li class="add"><span class="mk">⊕</span>Deadline phi lý không phải sự tàn nhẫn. Nó ép người ta nghĩ lại từ đầu, thay vì cải tiến dần cái đang có.</li>
+    </ul>
+  </div>
+
+  <div class="step last">
+    <h3>Tự động hoá</h3>
+    <p class="gloss">Automate — bước cuối cùng, không bao giờ là bước đầu tiên</p>
+    <ul class="pts">
+      <li>Chỉ tự động hoá khi bốn bước trên đã xong: yêu cầu đã bị chất vấn, chi tiết thừa đã bị xoá, quy trình đã gọn và đã chạy nhanh.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ==================== ĐỘI NGŨ ==================== -->
+<div class="sec">
+  <h2>Chọn người đi cùng</h2>
+  <ul class="pts">
+    <li>Một đội <b>ít người tinh hoa</b> hơn hẳn một đội quân đông người trung bình.</li>
+    <li>Ưu tiên <b>thái độ</b> hơn kinh nghiệm. Kinh nghiệm dạy được, thái độ thì không.</li>
+    <li class="add"><span class="mk">⊕</span>Sự hoà thuận dễ chịu là nguy hiểm: khi ai cũng nể nhau thì không còn ai phản biện ai.</li>
+  </ul>
+</div>
+
+<!-- ==================== QUẢN TRỊ ==================== -->
+<div class="sec">
+  <h2>Quản trị con người</h2>
+  <ul class="pts">
+    <li>Không thể bắt người khác hy sinh, cống hiến trong khi mình ngồi bàn giấy. Nhân viên phải <b>nhìn thấy</b> người chủ đang chịu đựng nhiều hơn họ — chứ không phải nghe kể lại.</li>
+    <li class="add"><span class="mk">⊕</span>Quản lý kỹ thuật phải có tay nghề thật, và phải xuống tận xưởng.</li>
+    <li class="add"><span class="mk">⊕</span>Sai thì được. Vừa tự tin vừa sai thì không.</li>
+    <li>Tiền một mình <b>không đủ</b> để giữ chân người tài. Phải có thêm tầm nhìn và năng lực thật của người đứng đầu.</li>
+  </ul>
+</div>
+
+<!-- ==================== SỨ MỆNH ==================== -->
+<div class="sec">
+  <h2>Sứ mệnh</h2>
+  <ul class="pts">
+    <li>Lý tưởng cao đẹp: trách nhiệm mang những thứ tốt đẹp đến cho loài người.</li>
+    <li class="add"><span class="mk">⊕</span>Cụ thể là chọn bài toán ở quy mô văn minh — đưa con người thành loài đa hành tinh, chuyển thế giới sang năng lượng sạch.</li>
+  </ul>
+  <p class="add"><span class="mk">⊕</span>Đây chính là vế còn thiếu của ý "tiền không đủ giữ người" ở trên: thứ giữ được người tài là <b>được tham gia vào một bài toán đủ lớn</b>.</p>
+  <blockquote>Quy tắc duy nhất là những quy tắc do định luật vật lý quy định. Mọi thứ còn lại đều là gợi ý.</blockquote>
+</div>
+
+<footer>
+  <span>Ghi chú tiếng Việt</span>
+  <span>⊕ = phần bổ sung</span>
+  <span>Nguồn: bản đúc kết cá nhân</span>
+</footer>
+
+</div>
+</body>
+</html>
