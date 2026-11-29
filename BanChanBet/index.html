@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài tập bàn chân dẹt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F2F6F7; --surface: #FFFFFF; --ink: #1C2A33; --muted: #586A74; --line: #D6DFE3;
+    --figure: #2A3A44; --disc: #BFE3DF; --disc-edge: #2B726D; --move: #C2410C; --floor: #B9C6CC;
+    --warn: #8A4B00; --warn-bg: #FBF0DC; --tag: #E2F0EE; --tag-ink: #1F5E5A;
+    --radius: 10px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #11181C; --surface: #19232A; --ink: #E4ECEF; --muted: #9AACB5; --line: #2B3A42;
+      --figure: #DCE6EA; --disc: #2C5B57; --disc-edge: #7CCBC4; --move: #F5925E; --floor: #4A5A62;
+      --warn: #E8AF5A; --warn-bg: #352A17; --tag: #1F3634; --tag-ink: #9FDCD5;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #11181C; --surface: #19232A; --ink: #E4ECEF; --muted: #9AACB5; --line: #2B3A42;
+    --figure: #DCE6EA; --disc: #2C5B57; --disc-edge: #7CCBC4; --move: #F5925E; --floor: #4A5A62;
+    --warn: #E8AF5A; --warn-bg: #352A17; --tag: #1F3634; --tag-ink: #9FDCD5;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 16px; line-height: 1.6; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+  header { padding: 44px 0 8px; }
+  h1 { font-size: clamp(1.8rem, 4.4vw, 2.6rem); line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 10px; }
+  .lede { color: var(--muted); max-width: 66ch; margin: 0; }
+  .note { margin: 22px 0 8px; padding: 14px 16px; border-radius: var(--radius); background: var(--warn-bg); color: var(--ink); border-left: 5px solid var(--warn); }
+  .note strong { color: var(--warn); }
+  .note ul { margin: 6px 0 0; padding-left: 20px; }
+
+  h2 { font-size: 1.45rem; margin: 40px 0 4px; letter-spacing: -0.01em; }
+  .sec-lede { color: var(--muted); margin: 0 0 16px; max-width: 70ch; }
+
+  .list { display: flex; flex-direction: column; gap: 20px; margin-top: 28px; }
+  .list .card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+  .list .card > svg.fig, .list .card > .photos, .list .card > .fig-wrap { border-bottom: 0; border-right: 1px solid var(--line); height: 100%; }
+  .list .card > .fig-wrap { background: color-mix(in srgb, var(--disc) 18%, var(--surface)); }
+  .list .card > .fig-wrap svg.fig { height: 100%; border: 0; }
+  .list .card > .photos { display: flex; flex-direction: column; }
+  .list .card > .photos a { flex: 1 1 0; min-height: 200px; }
+  .list .card > .photos img { height: 100%; aspect-ratio: auto; }
+  .list .body { padding: 20px 24px; }
+  .list .body h3 { font-size: 1.2rem; flex-wrap: wrap; }
+  @media (max-width: 720px) {
+    .list .card { grid-template-columns: 1fr; }
+    .list .card > svg.fig, .list .card > .photos, .list .card > .fig-wrap { border-right: 0; border-bottom: 1px solid var(--line); height: auto; }
+    .list .card > .photos a { flex: none; min-height: 0; }
+    .list .card > .photos img { height: auto; aspect-ratio: 16 / 9; }
+    .list .body { padding: 14px 16px 16px; }
+  }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+  .card svg.fig { display: block; width: 100%; height: auto; background: color-mix(in srgb, var(--disc) 18%, var(--surface)); border-bottom: 1px solid var(--line); }
+  .body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .body h3 { margin: 0; font-size: 1.08rem; line-height: 1.3; display: flex; gap: 10px; align-items: baseline; }
+  .body h3 .n { color: var(--disc-edge); font-weight: 700; min-width: 1.6em; }
+  .body ol { margin: 2px 0 0; padding-left: 20px; font-size: .94rem; }
+  .body li { margin: 2px 0; }
+  .dose { margin-top: auto; padding-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; font-size: .84rem; }
+  .dose span { background: var(--tag); color: var(--tag-ink); padding: 2px 8px; border-radius: 999px; font-weight: 500; }
+  .tip { font-size: .86rem; color: var(--muted); }
+  .level { display: inline-block; font-size: .78rem; font-weight: 600; color: var(--disc-edge); margin-left: auto; white-space: nowrap; }
+
+  table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: .92rem; }
+  .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: .84rem; }
+  tr:last-child td { border-bottom: 0; }
+
+  .photos { display: grid; grid-template-columns: 1fr; gap: 2px; background: var(--line); border-bottom: 1px solid var(--line); }
+  .photos a { display: block; }
+  .photos img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .fig-wrap { position: relative; }
+  .nophoto { position: absolute; top: 10px; left: 10px; font-size: .78rem; font-weight: 600; color: var(--warn); background: var(--warn-bg); padding: 2px 8px; border-radius: 999px; }
+  .body h3 .n { min-width: 2.2em; }
+  footer { color: var(--muted); font-size: .85rem; padding: 28px 0 48px; }
+
+  /* figure styling */
+  .fg { stroke: var(--figure); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+  .fg-fill { fill: var(--figure); }
+  .head { fill: var(--surface); stroke: var(--figure); stroke-width: 4; }
+  .floor { stroke: var(--floor); stroke-width: 3; }
+  .mv { stroke: var(--move); stroke-width: 3.5; fill: none; stroke-linecap: round; marker-end: url(#arr); }
+  .mv2 { stroke: var(--move); stroke-width: 3.5; fill: none; stroke-linecap: round; marker-end: url(#arr); marker-start: url(#arrs); }
+  .prop { stroke: var(--muted); stroke-width: 4; fill: none; stroke-linecap: round; }
+  .soft { fill: color-mix(in srgb, var(--move) 22%, transparent); stroke: var(--move); stroke-width: 2.5; }
+  .skin { fill: color-mix(in srgb, var(--figure) 10%, var(--surface)); stroke: var(--figure); stroke-width: 4; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+
+<!-- Shared drawing parts -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" style="fill:var(--move)"/>
+    </marker>
+    <marker id="arrs" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" style="fill:var(--move)"/>
+    </marker>
+    <symbol id="disc" viewBox="-62 -14 124 32" overflow="visible">
+      <path d="M-58,0 L-58,9 A58,9 0 0 0 58,9 L58,0" style="fill:var(--disc);stroke:var(--disc-edge);stroke-width:2.5"/>
+      <ellipse cx="0" cy="0" rx="58" ry="9" style="fill:var(--disc);stroke:var(--disc-edge);stroke-width:2.5"/>
+      <g style="fill:var(--disc-edge)">
+        <circle cx="-38" cy="0" r="2"/><circle cx="-24" cy="-4" r="2"/><circle cx="-24" cy="4" r="2"/>
+        <circle cx="-10" cy="0" r="2"/><circle cx="4" cy="-4" r="2"/><circle cx="4" cy="4" r="2"/>
+        <circle cx="18" cy="0" r="2"/><circle cx="32" cy="-4" r="2"/><circle cx="32" cy="4" r="2"/><circle cx="44" cy="0" r="2"/>
+      </g>
+    </symbol>
+    <!-- side view of a foot with lower leg, arch raised -->
+    <symbol id="foot" viewBox="0 0 240 180">
+      <path class="skin" d="M70,20 L70,112 C70,128 52,134 48,146 C45,156 54,162 68,162 L96,162 C110,150 132,146 150,158 L196,160 C210,160 214,148 202,144 L160,134 C132,126 112,114 104,100 L104,20"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+<header>
+  <h1>Bài tập cho bàn chân dẹt ở trẻ</h1>
+  <p class="lede">Bài 1–4 theo giáo án tập bàn chân dẹt của MYREHAB MATSUOKA. Bài 5–9 là bài bổ sung, bài 10–17 tập với đĩa thăng bằng. Ảnh chụp từ video hướng dẫn của trung tâm. Bài nào chưa có ảnh thì dùng hình vẽ minh họa.</p>
+  <div class="note">
+    <strong>Trước khi tập</strong>
+    <ul>
+      <li>Bài 1–4 lấy theo video của MYREHAB MATSUOKA. Bài 5–17 là bài tập tham khảo chung, nên hỏi chuyên viên phục hồi chức năng trước khi cho bé tập.</li>
+      <li>Bé đã dùng Vincristin hơn 2 năm, thuốc này có thể làm yếu cơ cổ chân và bàn chân. Nếu bé đau, tê chân, vấp ngã nhiều hoặc mỏi bất thường thì dừng tập và báo bác sĩ.</li>
+      <li>Với đĩa thăng bằng (bài 10–17): tập theo thứ tự từ dễ đến khó, chỉ chuyển bài khi bé đã làm vững bài trước. Luôn có người lớn đứng sát bên cạnh, tập trên thảm, cạnh ghế vững hoặc tường để vịn.</li>
+      <li>Tập chân trần, biến bài tập thành trò chơi. Dừng khi bé mệt.</li>
+    </ul>
+  </div>
+</header>
+
+<div class="list">
+
+  <article class="card">
+    <div class="photos two">
+      <a href="images/bt1_1.png" target="_blank" rel="noopener"><img src="images/bt1_1.png" alt="BT1: trẻ ngồi trên ghế, hai chân chạm sàn, chuyên viên đặt quả bóng gai dưới bàn chân"></a>
+      <a href="images/bt1_2.png" target="_blank" rel="noopener"><img src="images/bt1_2.png" alt="BT1: bàn chân lăn quả bóng gai dọc theo vòm bàn chân"></a>
+    </div>
+    <div class="body">
+      <h3><span class="n">1</span>Lăn bóng gai dọc vòm bàn chân<span class="level">MYREHAB</span></h3>
+      <ol>
+        <li>Trẻ ngồi trên ghế ở tư thế thoải mái, 2 chân chạm sàn.</li>
+        <li>Đặt quả bóng gai dưới 1 bàn chân.</li>
+        <li>Dùng chân lăn bóng dưới sàn, theo vị trí dọc vòm bàn chân (từ gót lên mũi chân rồi ngược lại).</li>
+        <li>Đổi chân.</li>
+      </ol>
+      <p class="tip">Ấn vừa sức, bé không thấy đau là được.</p>
+      <div class="dose"><span>1–2 phút mỗi chân</span></div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="photos">
+      <a href="images/bt2_1.png" target="_blank" rel="noopener"><img src="images/bt2_1.png" alt="BT2: trẻ ngồi trên ghế, chuyên viên hướng dẫn dùng ngón chân quắp chiếc khăn trải trên sàn"></a>
+    </div>
+    <div class="body">
+      <h3><span class="n">2</span>Quắp khăn bằng ngón chân<span class="level">MYREHAB</span></h3>
+      <ol>
+        <li>Trẻ ngồi vững trên ghế cố định.</li>
+        <li>Trải 1 chiếc khăn dưới lòng bàn chân.</li>
+        <li>Giữ gót cố định, dùng ngón chân quắp và kéo khăn về phía mình.</li>
+        <li>Kéo hết khăn thì đổi chân.</li>
+      </ol>
+      <p class="tip">Đặt đồ chơi nhỏ ở đầu khăn để bé "kéo về".</p>
+      <div class="dose"><span>Kéo hết 1 khăn</span><span>3 lần mỗi chân</span></div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="photos">
+      <a href="images/bt3_1.png" target="_blank" rel="noopener"><img src="images/bt3_1.png" alt="BT3: các viên bi màu và một chiếc cốc nhỏ đặt trên thảm trước chân trẻ"></a>
+    </div>
+    <div class="body">
+      <h3><span class="n">3</span>Gắp bi bằng ngón chân<span class="level">MYREHAB</span></h3>
+      <ol>
+        <li>Trẻ ngồi trên ghế, chân trần.</li>
+        <li>Đặt ngay trước mặt khoảng 15–20 viên bi màu sắc và 1 chiếc cốc nhỏ.</li>
+        <li>Dùng ngón chân gắp từng viên bi bỏ vào cốc.</li>
+        <li>Đổi chân.</li>
+      </ol>
+      <p class="tip">Có người lớn trông để bé không cho bi vào miệng. Nếu chưa gắp được bi, dùng vật to hơn như pompom.</p>
+      <div class="dose"><span>15–20 viên mỗi chân</span></div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="fig-wrap">
+      <svg class="fig" viewBox="0 -24 240 204" role="img" aria-label="Trẻ đứng một chân, chân kia co lên, hai tay dang ngang">
+        <line class="floor" x1="10" y1="163" x2="230" y2="163"/>
+        <circle class="head" cx="120" cy="30" r="13"/>
+        <path class="fg" d="M120,43 L120,98 M120,60 L84,66 M120,60 L156,66 M120,98 L114,160 L102,160 M120,98 L146,118 L136,140"/>
+      </svg>
+      <span class="nophoto">Chưa có ảnh, đang dùng hình vẽ</span>
+    </div>
+    <div class="body">
+      <h3><span class="n">4</span>Thăng bằng trên 1 chân<span class="level">MYREHAB</span></h3>
+      <ol>
+        <li>Đứng chân trần, hai tay dang ngang.</li>
+        <li>Co một chân lên, giữ thăng bằng trên chân còn lại.</li>
+        <li>Đổi chân.</li>
+      </ol>
+      <p class="tip">Thi xem ai đứng lâu hơn. Khó hơn: nhắm mắt (có người lớn đỡ).</p>
+      <div class="dose"><span>Giữ 10–20 giây</span><span>3 lần mỗi chân</span></div>
+    </div>
+  </article>
+
+
+
+  <article class="card">
+    <svg class="fig" viewBox="0 0 240 180" role="img" aria-label="Bàn chân đặt trên sàn, vòm bàn chân nhô lên, ngón chân duỗi thẳng">
+      <line class="floor" x1="10" y1="163" x2="230" y2="163"/>
+      <use href="#foot" x="0" y="0" width="240" height="180"/>
+      <path class="mv" d="M122,178 L122,148"/>
+    </svg>
+    <div class="body">
+      <h3><span class="n">5</span>Khum bàn chân (short foot)<span class="level">Bổ sung</span></h3>
+      <ol>
+        <li>Ngồi ghế, bàn chân đặt phẳng trên sàn.</li>
+        <li>Kéo đầu ngón chân cái về phía gót để vòm bàn chân nhô lên. Ngón chân vẫn duỗi thẳng, không quắp ngón.</li>
+        <li>Giữ, rồi thả lỏng.</li>
+      </ol>
+      <p class="tip">Bài khó với trẻ nhỏ. Có thể nói với bé "làm cầu cho kiến chui qua".</p>
+      <div class="dose"><span>Giữ 5 giây</span><span>10 lần</span><span>2 hiệp</span></div>
+    </div>
+  </article>
+
+  <article class="card">
+    <svg class="fig" viewBox="0 0 240 180" role="img" aria-label="Trẻ đứng kiễng gót, nhìn nghiêng">
+      <line class="floor" x1="10" y1="163" x2="230" y2="163"/>
+      <circle class="head" cx="118" cy="30" r="13"/>
+      <path class="fg" d="M118,43 L118,98 M118,58 L104,86 M118,58 L132,86 M118,98 L120,140 L134,160"/>
+      <path class="fg" d="M118,98 L114,140 L128,160"/>
+      <path class="mv" d="M100,160 L100,130"/>
+      <path class="mv" d="M150,160 L150,130"/>
+    </svg>
+    <div class="body">
+      <h3><span class="n">6</span>Kiễng gót lên xuống<span class="level">Bổ sung</span></h3>
+      <ol>
+        <li>Đứng thẳng, tay vịn tường hoặc ghế.</li>
+        <li>Kiễng lên bằng mũi chân thật cao, giữ 2 giây.</li>
+        <li>Hạ gót xuống chậm.</li>
+      </ol>
+      <p class="tip">Khi đã quen: đi 10 bước bằng mũi chân như "chú mèo rón rén".</p>
+      <div class="dose"><span>10 lần</span><span>2–3 hiệp</span></div>
+    </div>
+  </article>
+
+  <article class="card">
+    <svg class="fig" viewBox="0 0 240 180" role="img" aria-label="Trẻ chống tay vào tường, chân sau duỗi thẳng, gót chạm sàn để kéo giãn bắp chân">
+      <line class="floor" x1="10" y1="163" x2="230" y2="163"/>
+      <line class="prop" x1="206" y1="18" x2="206" y2="163"/>
+      <circle class="head" cx="172" cy="44" r="13"/>
+      <path class="fg" d="M166,56 L132,104 M160,66 L204,62 M154,76 L204,80 M132,104 L160,128 L162,160 L176,160 M132,104 L76,160 L62,160"/>
+      <path class="mv" d="M70,128 L92,110"/>
+    </svg>
+    <div class="body">
+      <h3><span class="n">7</span>Kéo giãn bắp chân<span class="level">Bổ sung</span></h3>
+      <ol>
+        <li>Đứng đối diện tường, hai tay chống vào tường.</li>
+        <li>Một chân bước lên trước, hơi gập gối. Chân sau duỗi thẳng, gót chạm sàn.</li>
+        <li>Nghiêng người về phía tường đến khi thấy căng ở bắp chân sau.</li>
+      </ol>
+      <div class="dose"><span>Giữ 15–20 giây</span><span>3 lần mỗi chân</span></div>
+    </div>
+  </article>
+
+  <article class="card">
+    <svg class="fig" viewBox="0 0 240 180" role="img" aria-label="Trẻ nằm nghiêng, nâng chân trên lên cao">
+      <line class="floor" x1="10" y1="163" x2="230" y2="163"/>
+      <circle class="head" cx="34" cy="138" r="13"/>
+      <path class="fg" d="M48,142 L124,148 M60,136 L72,118 L84,128 M124,148 L212,156 M124,146 L204,104"/>
+      <path class="mv" d="M218,132 L214,100"/>
+    </svg>
+    <div class="body">
+      <h3><span class="n">8</span>Nằm nghiêng nâng chân (cơ mông)<span class="level">Bổ sung</span></h3>
+      <ol>
+        <li>Nằm nghiêng, hai chân duỗi thẳng chồng lên nhau.</li>
+        <li>Nâng chân trên lên cao, mũi chân hướng ra trước, không xoay hông.</li>
+        <li>Hạ xuống chậm. Đổi bên.</li>
+      </ol>
+      <p class="tip">Cơ mông khỏe giúp giữ thẳng trục chân, đỡ cho vòm bàn chân.</p>
+      <div class="dose"><span>10 lần mỗi bên</span><span>2 hiệp</span></div>
+    </div>
+  </article>
+
+  <article class="card">
+    <svg class="fig" viewBox="0 0 240 180" role="img" aria-label="Trẻ đi chân trần trên các bề mặt khác nhau: cỏ, cát, thảm gai">
+      <path class="floor" d="M10,163 L80,163"/>
+      <path d="M10,163 l6,-8 l4,8 l6,-9 l4,9 l6,-8 l4,8 l6,-9 l4,9 l6,-8 l4,8 l6,-9 l4,9" style="fill:none;stroke:var(--disc-edge);stroke-width:2.5;stroke-linejoin:round"/>
+      <path d="M84,163 Q120,152 156,163 Z" style="fill:color-mix(in srgb, var(--move) 25%, transparent)"/>
+      <rect x="160" y="155" width="70" height="8" rx="3" style="fill:var(--disc);stroke:var(--disc-edge);stroke-width:2"/>
+      <circle class="head" cx="120" cy="30" r="13"/>
+      <path class="fg" d="M120,43 L120,98 M120,58 L100,84 M120,58 L142,80 M120,98 L104,130 L96,156 M120,98 L136,128 L150,150"/>
+      <path class="mv" d="M160,100 L200,100"/>
+    </svg>
+    <div class="body">
+      <h3><span class="n">9</span>Đi chân trần trên nhiều mặt đất<span class="level">Bổ sung</span></h3>
+      <ol>
+        <li>Cho bé đi chân trần trên cỏ, cát, thảm gai massage.</li>
+        <li>Có thể làm "đường đi" ở nhà bằng gối, thảm, khăn xếp nối nhau.</li>
+      </ol>
+      <p class="tip">Mặt đất không bằng phẳng buộc các cơ bàn chân tự hoạt động.</p>
+      <div class="dose"><span>5–10 phút mỗi ngày</span></div>
+    </div>
+  </article>
+
+
+
+  <article class="card">
+    <svg class="fig" viewBox="0 0 240 180" role="img" aria-label="Trẻ ngồi ghế, hai chân đặt trên đĩa thăng bằng, lăn bàn chân trước sau">
+      <line class="floor" x1="10" y1="168" x2="230" y2="168"/>
+      <path class="prop" d="M52,30 L52,104 L108,104 M58,104 L58,168 M104,104 L104,168"/>
+      <circle class="head" cx="80" cy="30" r="13"/>
+      <path class="fg" d="M80,43 L80,100 M80,58 L104,82 M80,100 L140,102 L152,146"/>
+      <use href="#disc" x="102" y="140" width="124" height="32"/>
+      <path class="mv2" d="M134,124 L186,124"/>
+    </svg>
+    <div class="body">
+      <h3><span class="n">10</span>Ngồi lăn đĩa<span class="level">Đĩa thăng bằng, mức 1</span></h3>
+      <ol>
+        <li>Ngồi ghế vừa tầm, hai bàn chân đặt trên đĩa.</li>
+        <li>Lăn bàn chân trước – sau (mũi chân xuống, gót xuống), rồi nghiêng trái – phải.</li>
+        <li>Làm chậm, có kiểm soát.</li>
+      </ol>
+      <div class="dose"><span>10 lần mỗi hướng</span><span>2 hiệp</span></div>
+    </div>
+  </article>
+
+  <article class="card">
+    <svg class="fig" viewBox="0 0 240 180" role="img" aria-label="Bàn chân đặt trên đĩa thăng bằng, khum vòm bàn chân">
+      <use href="#disc" x="35" y="150" width="170" height="30"/>
+      <use href="#foot" x="0" y="-2" width="240" height="180"/>
+      <path class="mv" d="M122,176 L122,148"/>
+    </svg>
+    <div class="body">
+      <h3><span class="n">11</span>Khum bàn chân trên đĩa<span class="level">Đĩa thăng bằng, mức 1</span></h3>
+      <ol>
+        <li>Ngồi ghế, một bàn chân đặt trên đĩa.</li>
+        <li>Làm động tác khum bàn chân (bài 5) trên mặt đĩa.</li>
+        <li>Giữ đĩa không bị lệch trong lúc khum.</li>
+      </ol>
+      <div class="dose"><span>Giữ 5 giây</span><span>8–10 lần mỗi chân</span></div>
+    </div>
+  </article>
+
+  <article class="card">
+    <svg class="fig" viewBox="0 0 240 180" role="img" aria-label="Trẻ đứng hai chân trên đĩa thăng bằng, một tay vịn lưng ghế">
+      <line class="floor" x1="10" y1="168" x2="230" y2="168"/>
+      <path class="prop" d="M200,72 L222,72 M206,72 L206,168 M222,72 L222,168"/>
+      <circle class="head" cx="116" cy="34" r="13"/>
+      <path class="fg" d="M116,47 L116,100 M116,62 L92,88 M116,62 L162,70 L200,74 M116,100 L104,148 M116,100 L128,148"/>
+      <use href="#disc" x="54" y="144" width="124" height="32"/>
+    </svg>
+    <div class="body">
+      <h3><span class="n">12</span>Đứng hai chân trên đĩa<span class="level">Đĩa thăng bằng, mức 2</span></h3>
+      <ol>
+        <li>Người lớn giữ đĩa, bé bước lên, hai chân rộng bằng vai.</li>
+        <li>Vịn lưng ghế hoặc tay người lớn, đứng giữ thăng bằng.</li>
+        <li>Khi vững: chỉ vịn 1 ngón tay, rồi buông tay.</li>
+      </ol>
+      <div class="dose"><span>Giữ 15–30 giây</span><span>3–5 lần</span></div>
+    </div>
+  </article>
+
+  <article class="card">
+    <svg class="fig" viewBox="0 0 240 180" role="img" aria-label="Trẻ đứng trên đĩa, dồn trọng lượng sang trái rồi sang phải">
+      <line class="floor" x1="10" y1="168" x2="230" y2="168"/>
+      <circle class="head" cx="124" cy="34" r="13"/>
+      <path class="fg" d="M122,47 L118,100 M121,62 L86,70 M121,62 L156,70 M118,100 L104,148 M118,100 L130,148"/>
+      <use href="#disc" x="56" y="144" width="124" height="32"/>
+      <path class="mv2" d="M58,118 L178,118"/>
+    </svg>
+    <div class="body">
+      <h3><span class="n">13</span>Dồn trọng lượng trên đĩa<span class="level">Đĩa thăng bằng, mức 2</span></h3>
+      <ol>
+        <li>Đứng hai chân trên đĩa (có vịn nếu cần).</li>
+        <li>Dồn người sang trái rồi sang phải, sau đó ra trước rồi ra sau.</li>
+        <li>Làm chậm, mép đĩa không chạm sàn.</li>
+      </ol>
+      <p class="tip">Chơi "con thuyền lắc lư": người lớn đếm nhịp.</p>
+      <div class="dose"><span>10 lần mỗi hướng</span><span>2 hiệp</span></div>
+    </div>
+  </article>
+
+  <article class="card">
+    <svg class="fig" viewBox="0 0 240 180" role="img" aria-label="Trẻ đứng trên đĩa, kiễng gót, tay vịn ghế">
+      <line class="floor" x1="10" y1="168" x2="230" y2="168"/>
+      <path class="prop" d="M196,70 L218,70 M202,70 L202,168 M218,70 L218,168"/>
+      <circle class="head" cx="116" cy="26" r="13"/>
+      <path class="fg" d="M116,39 L116,94 M116,54 L160,64 L196,72 M116,54 L100,80 M116,94 L118,132 L132,146 M116,94 L112,132 L124,146"/>
+      <use href="#disc" x="58" y="142" width="124" height="32"/>
+      <path class="mv" d="M84,140 L84,110"/>
+    </svg>
+    <div class="body">
+      <h3><span class="n">14</span>Kiễng gót trên đĩa<span class="level">Đĩa thăng bằng, mức 2</span></h3>
+      <ol>
+        <li>Đứng hai chân trên đĩa, tay vịn ghế.</li>
+        <li>Kiễng gót lên chậm, giữ 2 giây, hạ xuống chậm.</li>
+        <li>Giữ đầu gối thẳng, không đổ người ra trước.</li>
+      </ol>
+      <div class="dose"><span>8–10 lần</span><span>2 hiệp</span></div>
+    </div>
+  </article>
+
+  <article class="card">
+    <svg class="fig" viewBox="0 0 240 180" role="img" aria-label="Trẻ đứng trên đĩa, gập gối ngồi xổm nhẹ, hai tay đưa ra trước">
+      <line class="floor" x1="10" y1="168" x2="230" y2="168"/>
+      <circle class="head" cx="104" cy="50" r="13"/>
+      <path class="fg" d="M102,63 L94,108 M100,74 L148,82 M98,86 L146,94 M94,108 L134,114 L120,148"/>
+      <use href="#disc" x="58" y="144" width="124" height="32"/>
+      <path class="mv2" d="M176,62 L176,118"/>
+    </svg>
+    <div class="body">
+      <h3><span class="n">15</span>Ngồi xổm nhẹ trên đĩa<span class="level">Đĩa thăng bằng, mức 3</span></h3>
+      <ol>
+        <li>Đứng hai chân trên đĩa, hai tay đưa thẳng ra trước.</li>
+        <li>Gập gối hạ người xuống như ngồi ghế (chỉ nửa chừng), rồi đứng lên.</li>
+        <li>Đầu gối hướng theo mũi chân, không chụm gối vào trong.</li>
+      </ol>
+      <div class="dose"><span>8 lần</span><span>2 hiệp</span></div>
+    </div>
+  </article>
+
+  <article class="card">
+    <svg class="fig" viewBox="0 0 240 180" role="img" aria-label="Trẻ đứng một chân trên đĩa, tay vịn ghế, chân kia co lên">
+      <line class="floor" x1="10" y1="168" x2="230" y2="168"/>
+      <path class="prop" d="M196,70 L218,70 M202,70 L202,168 M218,70 L218,168"/>
+      <circle class="head" cx="116" cy="34" r="13"/>
+      <path class="fg" d="M116,47 L116,100 M116,62 L160,68 L196,72 M116,62 L84,74 M116,100 L114,148 M116,100 L140,116 L132,136"/>
+      <use href="#disc" x="52" y="144" width="124" height="32"/>
+    </svg>
+    <div class="body">
+      <h3><span class="n">16</span>Đứng một chân trên đĩa<span class="level">Đĩa thăng bằng, mức 3</span></h3>
+      <ol>
+        <li>Đặt một chân vào giữa đĩa, tay vịn ghế.</li>
+        <li>Co chân kia lên, giữ thăng bằng.</li>
+        <li>Đổi chân. Khi vững: bớt vịn tay.</li>
+      </ol>
+      <div class="dose"><span>Giữ 5–15 giây</span><span>3 lần mỗi chân</span></div>
+    </div>
+  </article>
+
+  <article class="card">
+    <svg class="fig" viewBox="0 0 240 180" role="img" aria-label="Trẻ đứng trên đĩa, giơ tay bắt bóng người lớn ném sang">
+      <line class="floor" x1="10" y1="168" x2="230" y2="168"/>
+      <circle class="head" cx="100" cy="40" r="13"/>
+      <path class="fg" d="M100,53 L100,104 M100,66 L130,42 M100,66 L132,58 M100,104 L88,148 M100,104 L112,148"/>
+      <use href="#disc" x="38" y="144" width="124" height="32"/>
+      <circle cx="148" cy="38" r="11" style="fill:var(--move)"/>
+      <path class="mv" d="M222,90 C210,40 186,30 164,34" stroke-dasharray="6 6"/>
+    </svg>
+    <div class="body">
+      <h3><span class="n">17</span>Đứng trên đĩa bắt bóng<span class="level">Đĩa thăng bằng, mức 3</span></h3>
+      <ol>
+        <li>Bé đứng hai chân trên đĩa, người lớn đứng trước mặt cách 1–2 m.</li>
+        <li>Người lớn tung bóng nhẹ, bé bắt rồi ném lại mà không bước xuống đĩa.</li>
+        <li>Khó hơn: tung lệch sang trái, phải để bé phải nghiêng người.</li>
+      </ol>
+      <p class="tip">Dùng bóng mềm, to. Bài này chuyển sự chú ý của bé ra khỏi bàn chân, giúp phản xạ thăng bằng tự nhiên hơn.</p>
+      <div class="dose"><span>10–15 lần bắt</span><span>2 lượt</span></div>
+    </div>
+  </article>
+
+</div>
+
+<h2>Gợi ý lịch tập</h2>
+<p class="sec-lede">Mỗi buổi khoảng 15–20 phút, 4–5 buổi mỗi tuần. Không cần làm hết các bài trong một buổi.</p>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Giai đoạn</th><th>Bài tập</th></tr></thead>
+    <tbody>
+      <tr><td>Tuần 1–2</td><td>Bài 1, 2, 3. Thêm bài 5, 7. Đĩa thăng bằng: bài 10, 11 (ngồi)</td></tr>
+      <tr><td>Tuần 3–4</td><td>Bài 1–4. Thêm bài 5, 6, 7. Đĩa thăng bằng: bài 12, 13 (đứng, có vịn)</td></tr>
+      <tr><td>Tuần 5 trở đi</td><td>Bài 1–4. Thêm bài 6, 8, 9. Đĩa thăng bằng: bài 14–17 (tùy mức bé làm được)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<footer>Số lần và thời gian giữ chỉ là mức tham khảo cho trẻ khoảng 5 tuổi. Chuyên viên phục hồi chức năng sẽ điều chỉnh theo khả năng của bé.</footer>
+</div>
+</body>
+</html>
