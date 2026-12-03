@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chương 4 · Bài 11 — Tâm lý học về những phán đoán sai lầm của con người</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --ground:#E6E9E4; --surface:#EFF1ED; --frame:#C3CBC4; --frame-soft:#D6DCD6;
+  --ink:#1F2A2E; --ink-soft:#4C5A5E; --ink-faint:#78868A;
+  --accent:#2E6B5E; --accent-wash:#DCE6E0; --brass:#836D1C; --brass-wash:#E9E5D1;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ground:#141A1C; --surface:#1C2427; --frame:#33403F; --frame-soft:#26312F;
+  --ink:#DCE2DE; --ink-soft:#A3B0AD; --ink-faint:#78857F;
+  --accent:#63B29C; --accent-wash:#1E2E2B; --brass:#C9A94A; --brass-wash:#2A2718;
+}}
+:root[data-theme="dark"]{
+  --ground:#141A1C; --surface:#1C2427; --frame:#33403F; --frame-soft:#26312F;
+  --ink:#DCE2DE; --ink-soft:#A3B0AD; --ink-faint:#78857F;
+  --accent:#63B29C; --accent-wash:#1E2E2B; --brass:#C9A94A; --brass-wash:#2A2718;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);
+  font-family:"Be Vietnam Pro",system-ui,-apple-system,sans-serif;font-weight:300;
+  line-height:1.72;-webkit-font-smoothing:antialiased;}
+.wrap{max-width:52rem;margin:0 auto;padding:clamp(2rem,5vw,4rem) clamp(1.1rem,4vw,2.2rem) 5rem}
+
+.eyebrow{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.72rem;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--accent);
+  display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.1rem}
+.eyebrow i{color:var(--ink-faint);font-style:normal}
+h1{font-family:Spectral,Georgia,serif;font-weight:700;
+  font-size:clamp(2.1rem,6vw,3.4rem);line-height:1.06;letter-spacing:-.02em;
+  margin:0 0 1rem;text-wrap:balance}
+h1 em{font-style:italic;font-weight:400;color:var(--accent)}
+.lede{font-family:Spectral,Georgia,serif;font-size:clamp(1.08rem,2.3vw,1.3rem);
+  line-height:1.6;color:var(--ink-soft);margin:0;max-width:40ch}
+.lede b{color:var(--ink);font-weight:600}
+.hero{padding-bottom:2rem;border-bottom:1px solid var(--frame)}
+
+h2{font-family:Spectral,Georgia,serif;font-weight:600;font-size:clamp(1.5rem,3.4vw,1.9rem);
+  letter-spacing:-.01em;margin:3.4rem 0 .4rem;line-height:1.18}
+h2 .num{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--brass);
+  letter-spacing:.12em;display:block;margin-bottom:.35rem;font-weight:500}
+h3{font-family:Spectral,Georgia,serif;font-weight:600;font-size:1.18rem;
+  margin:2rem 0 .3rem;color:var(--ink)}
+.sub{font-size:.92rem;color:var(--ink-faint);font-style:italic;margin:.1rem 0 1.1rem}
+p{margin:0 0 1.05rem}
+strong{color:var(--ink);font-weight:600}
+em{font-style:italic}
+
+.quote{border-left:3px solid var(--accent);background:var(--surface);
+  padding:1.05rem 1.3rem;margin:1.6rem 0;border-radius:0 4px 4px 0}
+.quote p{font-family:Spectral,Georgia,serif;font-style:italic;font-size:1.08rem;
+  line-height:1.56;color:var(--ink);margin:0}
+.quote cite{display:block;margin-top:.6rem;font-family:"IBM Plex Mono",monospace;
+  font-style:normal;font-size:.72rem;letter-spacing:.1em;color:var(--ink-faint);text-transform:uppercase}
+
+.takeaway{background:var(--accent-wash);border:1px solid var(--frame-soft);
+  border-radius:6px;padding:1.2rem 1.35rem;margin:1.7rem 0}
+.takeaway .tag{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--accent);font-weight:500;display:block;margin-bottom:.5rem}
+.takeaway p:last-child{margin-bottom:0}
+.takeaway ul{margin:.3rem 0 0;padding-left:1.1rem}
+.takeaway li{margin-bottom:.4rem}
+
+ul.plain{padding-left:1.15rem;margin:0 0 1.1rem}
+ul.plain li{margin-bottom:.55rem}
+
+.divider{height:1px;background:var(--frame);margin:2.8rem 0;border:0}
+
+.foot{margin-top:4rem;padding-top:1.6rem;border-top:1px solid var(--frame);
+  font-size:.82rem;color:var(--ink-faint);line-height:1.6}
+.foot a{color:var(--accent)}
+
+.toggle{position:fixed;top:1rem;right:1rem;background:var(--surface);
+  border:1px solid var(--frame);color:var(--ink-soft);border-radius:999px;
+  padding:.4rem .85rem;font-family:"IBM Plex Mono",monospace;font-size:.68rem;
+  letter-spacing:.1em;cursor:pointer;text-transform:uppercase}
+.toggle:hover{color:var(--accent);border-color:var(--accent)}
+
+@media(max-width:600px){.toggle{top:.6rem;right:.6rem}}
+.nav{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-family:"IBM Plex Mono",monospace;font-size:.74rem;letter-spacing:.08em;margin:0 0 2rem}
+.nav a{color:var(--accent);text-decoration:none;border:1px solid var(--frame);border-radius:999px;padding:.35rem .8rem}
+.nav a:hover{border-color:var(--accent)}
+.toc{background:var(--surface);border:1px solid var(--frame);border-radius:6px;padding:1rem 1.3rem;margin:2rem 0}
+.toc ol{margin:.4rem 0 0;padding-left:1.2rem}.toc a{color:var(--ink-soft);text-decoration:none}.toc a:hover{color:var(--accent)}
+.sumtable{width:100%;border-collapse:collapse;font-size:.86rem;line-height:1.5;margin:1.2rem 0 2rem;background:var(--surface)}
+.sumtable th,.sumtable td{border:1px solid var(--frame);padding:.45rem .6rem;vertical-align:top;text-align:left}
+.sumtable th{font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:500;background:var(--accent-wash)}
+.sumtable td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--brass);white-space:nowrap}
+.sumtable a{color:var(--ink);text-decoration:none;font-weight:500}.sumtable a:hover{color:var(--accent)}
+</style>
+</head>
+<body>
+<button class="toggle" onclick="var r=document.documentElement;r.setAttribute('data-theme',r.getAttribute('data-theme')==='dark'?'light':'dark')">Sáng / Tối</button>
+<div class="wrap">
+
+  <nav class="nav">
+    <a href="Chuong-04-Bai-10.html">← Bài 10</a>
+    <a href="index.html">Mục lục</a>
+    <a href="Sach-Munger-de-xuat.html">Tiếp: Sách Munger đề xuất →</a>
+  </nav>
+
+  <header class="hero">
+    <div class="eyebrow">Trí Tuệ &amp; Minh Triết Của Charlie Munger <i>/</i> Chương 4 · Bài nói 11</div>
+    <h1>Tâm lý học về những <em>phán đoán sai lầm</em> của con người</h1>
+    <p class="lede">"The Psychology of Human Misjudgment" — bài nói nổi tiếng nhất của Munger: <b>25 khuynh hướng tâm lý</b> vốn hữu ích nhưng thường đánh lừa ta, các ví dụ sống động, cách đối phó, và sức mạnh khủng khiếp khi chúng <b>cộng hưởng</b> với nhau.</p>
+  </header>
+
+  <p style="margin-top:2.2rem;color:var(--ink-faint);font-size:.9rem;font-style:italic">
+    Đây là bản <strong style="color:var(--ink-soft)">diễn giải và tóm lược chi tiết bằng tiếng Việt</strong>, sắp xếp lại cho dễ học, kèm một số câu trích ngắn được dịch sát. Không phải bản dịch nguyên văn.
+  </p>
+
+  <nav class="toc">
+    <strong>Nội dung</strong>
+    <ol>
+      <li><a href="#boi-canh">Bối cảnh và lời tựa: vì sao một ông già 81 tuổi "liều" công bố bài này</a></li>
+      <li><a href="#hanh-trinh">Hành trình tự học tâm lý học và lời phê bình giới hàn lâm</a></li>
+      <li><a href="#bang-tom-tat">Bảng tóm tắt 25 khuynh hướng</a></li>
+      <li><a href="#nhom-1">Khuynh hướng 1–8: Phần thưởng, yêu ghét, nghi ngờ, nhất quán, tò mò, công bằng, đố kỵ</a></li>
+      <li><a href="#nhom-2">Khuynh hướng 9–16: Có qua có lại, liên tưởng, phủ nhận, tự đề cao, lạc quan, sợ mất, bầy đàn, tương phản</a></li>
+      <li><a href="#nhom-3">Khuynh hướng 17–25: Căng thẳng, sẵn có, kỹ năng, thuốc, tuổi già, quyền uy, nói nhảm, lý do và Lollapalooza</a></li>
+      <li><a href="#hoi-dap">Hỏi và đáp: dùng danh sách như một bảng kiểm</a></li>
+      <li><a href="#nhin-lai">Nhìn lại Bài 11: câu chuyện Judith Rich Harris</a></li>
+    </ol>
+  </nav>
+
+  <!-- ===================== BỐI CẢNH ===================== -->
+  <h2 id="boi-canh"><span class="num">Phần 1 · Bối cảnh</span>Bối cảnh và lời tựa</h2>
+  <p class="sub">Một bài nói "chưa từng được nói", ghép từ ba bài giảng và viết lại năm 2005</p>
+
+  <p><strong>Bối cảnh.</strong> Bài 11 ghép những đoạn chọn lọc từ ba bài nói: bài giảng Bray tại Caltech (1992) và hai bài do Trung tâm Nghiên cứu Hành vi Cambridge bảo trợ ở Harvard (1994) và Boston (1995). Năm 2005, ở tuổi 81, Munger viết lại toàn bộ chỉ bằng trí nhớ và bổ sung nhiều nội dung mới, vì tin mình có thể làm tốt hơn thời còn bận rộn và chỉ nói theo ghi chú sơ sài.</p>
+  <p>Trong lời tựa, ông tự kể bốn lý do <em>không nên</em> công bố: bài sẽ dài và khô như sách giáo khoa; ông là tay nghiệp dư chỉ đọc lướt ba cuốn giáo trình mà dám phê phán giới hàn lâm; người quý ông có thể thấy ông ngạo mạn (bạn ông gọi kiểu "phán về mọi chuyện" này là <em>"hội chứng cúc giày"</em>); và ông có thể tự biến mình thành trò cười. Ông vẫn làm, vì bản tính thích chỉ ra lỗi của hiểu biết thông thường, vì tán thành Diogenes ("triết gia không làm ai phật lòng thì có ích gì?"), và nhất là vì cách sắp xếp tâm lý học này đã giúp ông rất nhiều. Ông muốn để lại nó như một di sản, giống Ben Franklin hay Ernest Buffett.</p>
+  <div class="quote">
+    <p>"Thanh gươm của ta, ta để lại cho người nào có thể đeo được nó."</p>
+    <cite>Hiệp sĩ "Old Valiant for Truth" (Bunyan), Munger mượn lời</cite>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ===================== HÀNH TRÌNH ===================== -->
+  <h2 id="hanh-trinh"><span class="num">Phần 2 · Dẫn nhập</span>Hành trình tự học tâm lý học</h2>
+  <p class="sub">Từ một luật sư "mù tâm lý" đến hệ thống 25 khuynh hướng của riêng Munger</p>
+
+  <p><strong>Xuất phát điểm.</strong> Thời Munger đi học, tâm lý học (phần không chữa bệnh) bị giới tinh hoa xem nhẹ như một môn "mơ hồ". Caltech và Trường Luật Harvard không dạy nó, nên ông ra trường với vốn hiểu biết gần như bằng không. Khi hành nghề luật, ông bị vây quanh bởi sự phi lý lặp đi lặp lại theo khuôn mẫu, và hiểu rằng mình cần một khung lý thuyết để "treo" các quan sát lên. Từ thời đi học ông đã thấy lý thuyết tốt là một siêu năng lực, nên ông tự xây hệ thống của riêng mình.</p>
+  <p><strong>Hai nếp nghĩ giúp ông.</strong> Thứ nhất là <strong>đảo ngược (inversion)</strong> theo lời khuyên của Jacobi ("Đảo ngược, luôn luôn đảo ngược"): muốn có phán đoán tốt thì sưu tầm các ví dụ phán đoán tồi rồi tìm cách tránh. Thứ hai là <strong>không tôn trọng ranh giới chuyên ngành</strong>, vì vấn đề thực tế không bao giờ nằm gọn trong một ngành. Trí tò mò cũng dẫn đường: ông muốn hiểu vì sao giáo phái tẩy não được người bình thường chỉ trong một kỳ cuối tuần, và vì sao loài kiến thành công nhờ vài "thuật toán hành vi" đơn giản.</p>
+  <p><strong>Phê bình tâm lý học hàn lâm.</strong> Khi đọc giáo trình, ông thấy các tác giả <em>sưu tầm thí nghiệm như sưu tầm bươm bướm</em> mà ít tổng hợp, giống "chó săn nấm truffle" chỉ giỏi một việc hẹp. Họ né vấn đề cốt lõi là các khuynh hướng <strong>đan xen nhau</strong> trong đời thực, và gần như không bàn đến "thuốc giải", thứ ông quan tâm nhất. Ngoại lệ là cuốn <em>Influence</em> của <strong>Robert Cialdini</strong>. Munger gửi sách cho tất cả các con và tặng tác giả một cổ phiếu Berkshire hạng A. Ông cũng ghi lại một nghịch lý: rất nhiều người mua sách là nhân viên bán hàng muốn lừa khách giỏi hơn, một ví dụ của thiên kiến do động cơ.</p>
+  <p><strong>Bài học từ kiến và ảo thuật gia.</strong> Não kiến chỉ có khoảng 100.000 tế bào và phản ứng theo vài quy tắc cứng. Khi E. O. Wilson bôi mùi xác kiến lên một con còn sống, đồng loại vẫn lôi nó ra khỏi tổ dù nó giãy giụa. Não người cũng hay dùng các lối tắt giản lược như vậy sai chỗ. Tri giác của người bị lừa bởi <strong>ngưỡng cảm nhận</strong> và <strong>độ tương phản</strong>: ảo thuật gia lấy đồng hồ bằng cách ấn mạnh chỗ khác trên người bạn; một tay vừa ngâm nước nóng và một tay vừa ngâm nước lạnh sẽ cảm thấy cùng một xô nước ấm khác nhau. <strong>Nhận thức bắt chước tri giác</strong>, nên cũng bị đánh lừa theo cách tương tự.</p>
+  <div class="quote">
+    <p>"Nhận thức thường phụ thuộc vào hoàn cảnh, nên hoàn cảnh khác nhau thường dẫn tới kết luận khác nhau, ngay cả với cùng một người."</p>
+    <cite>Munger: "nguyên lý tổng quát lớn" của tâm lý học xã hội</cite>
+  </div>
+  <p>Từ đó ông liệt kê 25 khuynh hướng: nhìn chung có ích, nhưng thường dẫn ta đi lạc.</p>
+
+  <hr class="divider">
+
+  <!-- ===================== BẢNG TÓM TẮT ===================== -->
+  <h2 id="bang-tom-tat"><span class="num">Phần 3 · Tổng quan</span>Bảng tóm tắt 25 khuynh hướng</h2>
+  <p class="sub">Bấm vào tên để đến phần giải thích</p>
+
+  <table class="sumtable">
+    <thead><tr><th>#</th><th>Khuynh hướng</th><th>Ý chính</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><a href="#kh-1">Thưởng và Phạt</a></td><td>Động cơ là siêu năng lực, luôn bị đánh giá thấp.</td></tr>
+      <tr><td>2</td><td><a href="#kh-2">Thích / Yêu</a></td><td>Yêu khiến ta bỏ qua lỗi và bóp méo sự thật.</td></tr>
+      <tr><td>3</td><td><a href="#kh-3">Không thích / Ghét</a></td><td>Ghét khiến ta không thấy ưu điểm của đối phương.</td></tr>
+      <tr><td>4</td><td><a href="#kh-4">Né tránh nghi ngờ</a></td><td>Vội quyết định để thoát khỏi nghi ngờ.</td></tr>
+      <tr><td>5</td><td><a href="#kh-5">Né tránh bất nhất</a></td><td>Bám chặt thói quen và kết luận cũ.</td></tr>
+      <tr><td>6</td><td><a href="#kh-6">Tò mò</a></td><td>Có ích, giúp chống các khuynh hướng khác.</td></tr>
+      <tr><td>7</td><td><a href="#kh-7">Công bằng kiểu Kant</a></td><td>Mong đợi công bằng; thiếu nó sinh thù địch.</td></tr>
+      <tr><td>8</td><td><a href="#kh-8">Đố kỵ / Ghen tị</a></td><td>Rất mạnh nhưng là chủ đề cấm kỵ.</td></tr>
+      <tr><td>9</td><td><a href="#kh-9">Có qua có lại</a></td><td>Đáp trả ân và oán một cách vô thức.</td></tr>
+      <tr><td>10</td><td><a href="#kh-10">Liên tưởng đơn thuần</a></td><td>Thứ chỉ "đi kèm" cũng chi phối phán đoán.</td></tr>
+      <tr><td>11</td><td><a href="#kh-11">Phủ nhận để tránh đau</a></td><td>Bóp méo sự thật quá đau lòng.</td></tr>
+      <tr><td>12</td><td><a href="#kh-12">Tự đề cao quá mức</a></td><td>Đánh giá quá cao bản thân và đồ của mình.</td></tr>
+      <tr><td>13</td><td><a href="#kh-13">Lạc quan quá mức</a></td><td>Mong điều gì thì tin điều đó.</td></tr>
+      <tr><td>14</td><td><a href="#kh-14">Phản ứng thái quá khi mất</a></td><td>Mất (hay suýt được) đau hơn nhiều so với được.</td></tr>
+      <tr><td>15</td><td><a href="#kh-15">Bằng chứng xã hội</a></td><td>Làm theo đám đông, kể cả khi đám đông im lặng.</td></tr>
+      <tr><td>16</td><td><a href="#kh-16">Tương phản</a></td><td>Đo bằng độ chênh chứ không bằng giá trị thật.</td></tr>
+      <tr><td>17</td><td><a href="#kh-17">Căng thẳng</a></td><td>Căng thẳng nặng làm rối loạn tư duy.</td></tr>
+      <tr><td>18</td><td><a href="#kh-18">Tính sẵn có</a></td><td>Coi trọng quá mức điều dễ nhớ, dễ thấy.</td></tr>
+      <tr><td>19</td><td><a href="#kh-19">Không dùng thì mất</a></td><td>Kỹ năng mai một nếu không luyện.</td></tr>
+      <tr><td>20</td><td><a href="#kh-20">Chất gây nghiện</a></td><td>Tàn phá nhận thức, nên tránh xa.</td></tr>
+      <tr><td>21</td><td><a href="#kh-21">Tuổi già</a></td><td>Nhận thức suy giảm theo tuổi.</td></tr>
+      <tr><td>22</td><td><a href="#kh-22">Quyền uy</a></td><td>Làm theo người dẫn đầu kể cả khi họ sai.</td></tr>
+      <tr><td>23</td><td><a href="#kh-23">Nói nhảm</a></td><td>Ba hoa phá hỏng công việc nghiêm túc.</td></tr>
+      <tr><td>24</td><td><a href="#kh-24">Tôn trọng lý do</a></td><td>Có lý do thì dễ tuân theo, dù lý do vô nghĩa.</td></tr>
+      <tr><td>25</td><td><a href="#kh-25">Lollapalooza</a></td><td>Nhiều khuynh hướng cộng hưởng gây hệ quả cực đoan.</td></tr>
+    </tbody>
+  </table>
+
+  <hr class="divider">
+
+  <!-- ===================== NHÓM 1 ===================== -->
+  <h2 id="nhom-1"><span class="num">Phần 4 · Khuynh hướng 1–8</span>Động cơ, cảm xúc và những lối tắt để thôi suy nghĩ</h2>
+  <p class="sub">Phần thưởng, yêu và ghét, nghi ngờ, nhất quán, tò mò, công bằng, đố kỵ</p>
+
+  <h3 id="kh-1">1. Khuynh hướng phản ứng thái quá với Thưởng và Phạt (Reward and Punishment Superresponse Tendency)</h3>
+  <p>Munger xếp khuynh hướng này đầu tiên vì ai cũng tưởng mình hiểu sức mạnh của động cơ khuyến khích (incentives), nhưng thực ra ai cũng đánh giá thấp nó, kể cả ông. Khi được trả lương theo giờ, ca đêm của <strong>FedEx</strong> mãi không chuyển hàng kịp, dù công ty đã thử đủ cách thuyết phục. Họ đổi sang trả theo ca và cho mọi người về sớm khi xong việc, và vấn đề được giải quyết ngay. Ở <strong>Xerox</strong>, cơ chế hoa hồng khiến nhân viên đẩy máy cũ, kém hơn, cho khách thay vì bán máy mới. Quy tắc quản trị quan trọng nhất có lẽ là: <em>hãy đặt động cơ cho đúng</em>.</p>
+  <div class="quote">
+    <p>"Nếu muốn thuyết phục, hãy nhắm vào lợi ích, đừng nhắm vào lý lẽ."</p>
+    <cite>Benjamin Franklin, được Munger trích dẫn</cite>
+  </div>
+  <p>Hệ quả nguy hiểm nhất là <strong>thiên kiến do động cơ (incentive-caused bias)</strong>: người vốn tử tế trượt dần vào hành vi sai rồi tự hợp lý hóa nó. Ví dụ là một bác sĩ phẫu thuật đã cắt bỏ hàng loạt túi mật lành mà thực lòng tin mình đang giúp bệnh nhân. Báo cáo tư vấn nào cũng kết luận rằng "cần thêm dịch vụ tư vấn". Ở <strong>Westinghouse</strong>, cách kế toán cho phép ghi lãi lớn ngay từ đầu cho các khoản vay xây khách sạn rủi ro cao, và hậu quả là lỗ hàng tỷ đô. Munger đổ lỗi chủ yếu cho những người đã thiết kế hệ thống kế toán ấy. Ông cũng cảnh báo đừng thành <strong>"người cầm búa"</strong> như B. F. Skinner, người hiểu đúng sức mạnh của phần thưởng nhưng lại dùng nó để giải thích mọi thứ.</p>
+  <p>Thiên kiến này còn có những hệ quả rộng hơn. Các nhà kinh tế gọi nó là <strong>"chi phí đại diện" (agency cost)</strong>: chủ luôn bị thiệt vì nhân viên đặt mình lên trước, còn nhân viên thì bị chủ bóc lột, nên mỗi bên cần một liều thuốc giải riêng (kiểm toán nội bộ ở phía chủ, công đoàn và luật lao động ở phía người làm). Chủ nghĩa tư bản thành công phần lớn vì người chủ sống bằng chênh lệch giữa giá bán và chi phí, nên có động cơ diệt lãng phí, trong khi viên chức hưởng lương thì không. Con người luôn tìm cách <strong>"lách" mọi hệ thống</strong>, vì vậy thiết kế nào cũng phải tính đến chuyện chống lách. Người phát minh ra máy tính tiền, thứ khiến gian lận khó thực hiện, theo Munger là một "vị thánh" của văn minh.</p>
+  <p>Một vài điểm phụ. <strong>"Luật của Bà"</strong> (ăn cà rốt trước, tráng miệng sau) nghĩa là làm việc khó chịu trước rồi tự thưởng bằng việc dễ chịu. Hình phạt cũng hiệu quả: tình trạng ấn định giá bất hợp pháp giảm hẳn khi các lãnh đạo doanh nghiệp bắt đầu phải ngồi tù.</p>
+  <p><strong>Cách đối phó:</strong> luôn hỏi ai được lợi gì; đặc biệt dè chừng lời khuyên có lợi cho chính người khuyên; tự học những điều cơ bản trong nghề của người tư vấn; dùng máy tính tiền, kế toán và kiểm toán chặt chẽ; thiết kế hệ thống chống "lách" và đừng thưởng cho những gì dễ làm giả.</p>
+
+  <h3 id="kh-2">2. Khuynh hướng Thích / Yêu (Liking/Loving Tendency)</h3>
+  <p>Ngỗng con vừa nở sẽ "yêu" và đi theo sinh vật đầu tiên tử tế với nó. Con người cũng sinh ra đã sẵn sàng để yêu, và đặc biệt muốn <strong>được yêu mến</strong>. Tình yêu khiến ta (1) bỏ qua lỗi và chiều theo người mình yêu, (2) ưu ái cả những gì gắn với người đó, (3) bóp méo sự thật để giữ tình yêu. Sự ngưỡng mộ và tình yêu còn khuếch đại lẫn nhau. Mặt tích cực là ai mãnh liệt yêu những con người và ý tưởng đáng ngưỡng mộ sẽ có lợi thế lớn trong đời. Munger kể <strong>Fred Buffett</strong>, chú của Warren, là người đã khiến ông tốt lên. Vì vậy nên thu hút những người đáng mến vào nghề dạy học.</p>
+  <p><strong>Cách đối phó:</strong> nhớ rằng tình cảm làm méo phán đoán, và chọn yêu những người, những ý tưởng xứng đáng.</p>
+
+  <h3 id="kh-3">3. Khuynh hướng Không thích / Ghét (Disliking/Hating Tendency)</h3>
+  <p>Đây là mặt ngược của khuynh hướng 2, nên lịch sử loài người gần như là chiến tranh liên miên. Các nền dân chủ như Thụy Sĩ hay Mỹ "dẫn dòng" sự thù ghét vào những kênh không đổ máu như bầu cử, nhưng nó không bao giờ biến mất. Buffett nói đùa rằng người giàu khác người nghèo ở chỗ có thể dành cả đời kiện người thân. Sự ghét khiến ta không thấy ưu điểm của đối phương, ghét lây sang mọi thứ liên quan đến họ và bóp méo sự thật. Sau vụ 11/9, nhiều người Pakistan tin ngay rằng người Hindu gây ra. Chính vì mỗi bên có một "bộ sự thật" riêng mà hòa giải giữa Israel và Palestine rất khó.</p>
+  <p><strong>Cách đối phó:</strong> dùng thể chế để dẫn dòng thù ghét, và cảnh giác rằng sự ghét khiến ta đánh giá thấp đối thủ.</p>
+
+  <h3 id="kh-4">4. Khuynh hướng Né tránh nghi ngờ (Doubt-Avoidance Tendency)</h3>
+  <p>Não người muốn <strong>xóa nghi ngờ thật nhanh bằng một quyết định bất kỳ</strong>. Lý do tiến hóa rất dễ hiểu: con mồi mà chần chừ trước kẻ săn mồi thì chết. Khuynh hướng này bị kích hoạt chủ yếu bởi <strong>bối rối và căng thẳng</strong>. Munger cho rằng nó giải thích phần lớn các bước nhảy niềm tin tôn giáo, vì câu hỏi tôn giáo mang đủ cả hai yếu tố đó.</p>
+  <p><strong>Cách đối phó:</strong> làm như tòa án, nơi thẩm phán và bồi thẩm bị buộc phải trì hoãn kết luận và giữ "mặt nạ khách quan". Chiếc mặt nạ đó dần tạo ra sự khách quan thật.</p>
+
+  <h3 id="kh-5">5. Khuynh hướng Né tránh sự bất nhất (Inconsistency-Avoidance Tendency)</h3>
+  <p>Não tiết kiệm công sức bằng cách <strong>ngại thay đổi</strong>, vì thế ta giữ chặt thói quen, kết luận, lòng trung thành và cam kết cũ. Hồn ma Marley của Dickens đeo "những xiềng xích tự rèn khi còn sống": thói quen quá nhẹ để nhận ra cho tới khi quá chắc để phá. Theo Munger, tiến hóa tạo ra khuynh hướng này vì nó giúp quyết định nhanh và hợp tác nhóm dễ hơn. Ghép với khuynh hướng 4, ta có một cái bẫy kép: vội kết luận rồi không chịu sửa. Planck nhận xét rằng ngay trong vật lý, cái mới thường chỉ thắng khi thế hệ cũ qua đi.</p>
+  <p>Khuynh hướng này cũng có mặt tốt và mặt bị lợi dụng. Nghi lễ nhập môn khắc nghiệt làm tăng lòng trung thành, với cả nhóm tốt lẫn nhóm xấu như mafia. Franklin nhờ người khác cho mượn sách để họ quý mình hơn, và người Trung Quốc dùng cùng kỹ thuật "từng bước nhỏ" để tẩy não tù binh. Chiều ngược lại cũng đúng: người bị dẫn dắt làm hại ai đó sẽ dần ghét nạn nhân, nên phải chặn ngược đãi tù nhân ngay từ đầu. Ngay cả việc đóng vai cũng có tác dụng: thẩm phán giả vờ khách quan dần trở nên khách quan, và cách dạy y khoa "xem một lần, làm một lần, dạy một lần" khắc sâu kiến thức vào người dạy. Nhưng sức mạnh đó cũng gây hại: sinh viên được dạy những quan điểm chính trị đáng ngờ rồi đi rao giảng chúng ít khi thuyết phục được ai, mà chính các em lại bị "xích não" trước khi kịp trưởng thành về lý trí.</p>
+  <p><strong>Cách đối phó:</strong> "phòng bệnh hơn chữa bệnh" đối với thói xấu; buộc mình nghe phe phản biện giỏi; và như <strong>Darwin</strong>, đặc biệt săn tìm bằng chứng bác bỏ giả thuyết mình yêu thích, tức là làm ngược với thiên kiến xác nhận (confirmation bias).</p>
+
+  <h3 id="kh-6">6. Khuynh hướng Tò mò (Curiosity Tendency)</h3>
+  <p>Con người tò mò hơn mọi loài linh trưởng. Người Athens phát triển toán học và khoa học từ trí tò mò thuần túy, còn người La Mã chỉ chú trọng kỹ thuật thực dụng. Khi được giáo dục tốt nuôi dưỡng, tò mò giúp hạn chế tác hại của các khuynh hướng khác và mang lại niềm vui suốt đời.</p>
+  <p><strong>Cách đối phó:</strong> đây là khuynh hướng có lợi, nên hãy nuôi dưỡng nó.</p>
+
+  <h3 id="kh-7">7. Khuynh hướng Công bằng kiểu Kant (Kantian Fairness Tendency)</h3>
+  <p>Con người hiện đại thực hành và mong đợi kiểu công bằng theo "mệnh lệnh tuyệt đối" của Kant: nhường nhau qua cầu hẹp, xếp hàng, chia đều những may rủi bất ngờ. Khi mong được đối xử công bằng mà không được, người ta phản ứng thù địch. Munger đoán khuynh hướng này góp phần lớn vào việc xóa bỏ chế độ nô lệ.</p>
+  <p><strong>Cách đối phó:</strong> khi phân chia lợi ích, hãy tính đến kỳ vọng công bằng của mọi người.</p>
+
+  <h3 id="kh-8">8. Khuynh hướng Đố kỵ / Ghen tị (Envy/Jealousy Tendency)</h3>
+  <p>Khuynh hướng này có lẽ bắt nguồn từ việc tranh giành thức ăn khan hiếm, và mạnh nhất giữa anh chị em ruột. Luật Moses cấm thèm muốn cả con lừa của hàng xóm. Ngày nay, đại học "phát điên" khi một giáo sư phẫu thuật được trả lương gấp nhiều lần đồng nghiệp, và nhiều hãng luật chia lương đều cho các đối tác để tránh đố kỵ. Vậy mà giáo trình tâm lý học gần như không nhắc đến đố kỵ. Munger cho rằng đó là vì gọi lập luận của ai đó là "do đố kỵ" bị xem là xúc phạm nặng, và ông phản đối việc điều cấm kỵ đó lan vào khoa học.</p>
+  <div class="quote">
+    <p>"Không phải lòng tham chi phối thế giới, mà là lòng đố kỵ."</p>
+    <cite>Warren Buffett, theo lời Munger</cite>
+  </div>
+  <p><strong>Cách đối phó:</strong> nguồn không nêu thuốc giải riêng. Bài học là dám gọi tên đố kỵ và tính đến nó khi thiết kế chế độ đãi ngộ.</p>
+
+  <div class="takeaway">
+    <span class="tag">Bài học cốt lõi — Khuynh hướng 1–8</span>
+    <ul>
+      <li><strong>Động cơ là siêu năng lực:</strong> hãy hỏi ai được lợi, thiết kế động cơ cho đúng, nhưng đừng thành "người cầm búa".</li>
+      <li><strong>Yêu và ghét</strong> làm méo phán đoán theo cùng một kiểu.</li>
+      <li><strong>Nghi ngờ cộng với nhất quán</strong> khiến ta vội kết luận rồi bám chặt; thuốc giải là trì hoãn và tìm bằng chứng bác bỏ.</li>
+      <li><strong>Tò mò và công bằng</strong> là đồng minh; <strong>đố kỵ</strong> mạnh nhưng thường bị lờ đi.</li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ===================== NHÓM 2 ===================== -->
+  <h2 id="nhom-2"><span class="num">Phần 5 · Khuynh hướng 9–16</span>Ảnh hưởng xã hội, cái tôi và những cú lừa của sự so sánh</h2>
+  <p class="sub">Có qua có lại, liên tưởng, phủ nhận, tự đề cao, lạc quan, sợ mất, bầy đàn, tương phản</p>
+
+  <h3 id="kh-9">9. Khuynh hướng Có qua có lại (Reciprocation Tendency)</h3>
+  <p>Con người, giống nhiều loài động vật, tự động <strong>đáp trả cả ân lẫn oán</strong>, phần lớn ở tầng vô thức. Mặt xấu là các vòng trả thù leo thang trong chiến tranh hay cơn giận trên đường. Mặt tốt là thương mại và hôn nhân dựa trên nó. Có những lần lính hai bên chiến hào trong Thế chiến I tự ngừng bắn chỉ vì đáp lại các cử chỉ thiện chí của nhau.</p>
+  <p>Vì vận hành vô thức nên nó rất dễ bị khai thác. Một ly cà phê của người bán xe có thể khiến bạn trả thêm 500 đô. Trong thí nghiệm của <strong>Cialdini</strong>, khi người ta bị từ chối một yêu cầu vô lý rồi "lùi" về một yêu cầu nhỏ hơn, tỷ lệ đồng ý tăng gấp ba, từ 1/6 lên 1/2, vì người được hỏi vô thức đáp lại sự nhượng bộ. Theo Cialdini và Munger, cơ chế tương tự đã góp phần dẫn đến quyết định cho đột nhập trong vụ <strong>Watergate</strong>. Munger gọi việc trường luật không dạy điều này cho người sắp đi đàm phán là "sơ suất nghề nghiệp trong giáo dục".</p>
+  <p>Nhìn chung, ông cho rằng khuynh hướng này mang lại nhiều điều tốt hơn xấu. Phần đẹp nhất của đời người có lẽ là những mối quan hệ mà hai bên muốn làm vui lòng nhau hơn là được làm vui lòng. Ông còn cho rằng cảm giác tội lỗi bắt nguồn từ xung đột giữa mong muốn đáp ơn và mong muốn hưởng trọn phần tốt về mình, và tính trung bình thì cảm giác này có lợi nhiều hơn có hại.</p>
+  <p><strong>Cách đối phó:</strong> với cơn giận, hãy trì hoãn phản ứng. Như Tom Murphy nói, nếu mắng người ta thực sự là ý hay thì ngày mai vẫn mắng được. Với mua hàng, hãy làm như <strong>Sam Walton</strong>: cấm nhân viên thu mua nhận dù chỉ một cái hot dog từ nhà cung cấp.</p>
+
+  <h3 id="kh-10">10. Khuynh hướng Ảnh hưởng từ sự liên tưởng đơn thuần (Influence-from-Mere-Association Tendency)</h3>
+  <p>Ngoài phản xạ hình thành nhờ phần thưởng trực tiếp, ta còn phản ứng với những thứ chỉ tình cờ <strong>đi kèm</strong> nhau. Người bán tăng giá để người mua liên tưởng "đắt nghĩa là tốt", còn quảng cáo Coca-Cola chỉ vẽ ra cuộc sống vui vẻ. Nguy hiểm hơn là những liên tưởng sau:</p>
+  <ul class="plain">
+    <li><strong>Thành công quá khứ:</strong> Napoleon và Hitler đánh Nga sau khi thắng ở những nơi khác; một người gặp may ở sòng bạc rồi quay lại cho tới khi thua sạch. Thuốc giải là tìm những yếu tố may rủi trong thành công cũ và những rủi ro mới mà lần trước không có.</li>
+    <li><strong>Tình yêu:</strong> những bà mẹ khẳng định đứa con rõ ràng có tội của mình là vô tội. Munger khuyên: <em>"Hãy nhìn đúng như nó là, và vẫn yêu."</em></li>
+    <li><strong>Sự ghét và "hội chứng người đưa tin Ba Tư":</strong> người ta ghét luôn người mang tin xấu. Chủ tịch Paley của CBS sống trong "kén" vì không ai dám báo tin xấu cho ông.</li>
+    <li><strong>Khuôn mẫu:</strong> giá trị trung bình của một nhóm không cho biết gì chắc chắn về một cá nhân. Đừng như người chết đuối ở con sông "trung bình chỉ sâu 45 cm".</li>
+  </ul>
+  <p>Liên tưởng đôi khi còn lấn át cả lòng biết ơn. Một người đang nghèo khổ hay bệnh tật có thể ghét chính người đã giúp mình, vì người đó gợi lại nỗi đau và lòng đố kỵ. Một người thuê nhà nợ tiền lâu ngày của "Glotz", bạn Munger, đứng lên công kích ông tại phiên điều trần dù trước đó từng học đại học bằng học bổng Glotz.</p>
+  <p><strong>Cách đối phó:</strong> rèn thói quen hoan nghênh tin xấu. Berkshire có nguyên tắc: <em>"Hãy báo tin xấu ngay; chỉ tin tốt mới có thể chờ."</em></p>
+
+  <h3 id="kh-11">11. Khuynh hướng Phủ nhận tâm lý đơn giản để tránh đau (Simple, Pain-Avoiding Psychological Denial)</h3>
+  <p>Khi sự thật quá đau, ta <strong>bóp méo nó cho tới khi chịu đựng được</strong>. Một người mẹ tỉnh táo vẫn không tin con trai đã tử nạn trên Đại Tây Dương. Phủ nhận giúp người sắp chết thanh thản hơn thì vô hại, nhưng trong <strong>nghiện ngập</strong> nó cực kỳ nguy hiểm: người nghiện tin mình vẫn ổn trong khi ngày càng lún sâu. Alcoholics Anonymous chữa khỏi khoảng 50% bằng cách cho nhiều khuynh hướng tâm lý cùng chống lại cơn nghiện, nhưng điều đó cũng có nghĩa là 50% thất bại.</p>
+  <p><strong>Cách đối phó:</strong> tránh xa mọi hành vi có thể dẫn tới nghiện, dù xác suất nhỏ.</p>
+
+  <h3 id="kh-12">12. Khuynh hướng Tự đề cao quá mức (Excessive Self-Regard Tendency)</h3>
+  <p>90% tài xế Thụy Điển tự cho mình lái xe giỏi hơn trung bình. Ta đánh giá cao quá mức cả vợ con, đồ đạc của mình (đây là <strong>hiệu ứng sở hữu</strong>, endowment effect) và quyết định mình vừa đưa ra. Ta cũng ưa những người giống mình, nên những nhóm đã hư hỏng thường tuyển thêm người giống họ và càng khó sửa. Người dám "dọn nhà" vì thế rất quý. Hệ quả cụ thể: người ta mua xổ số nhiều hơn khi được tự chọn số; người ta cá cược golf hay poker với người giỏi hơn mình; và khi tuyển dụng, người ta tin vào ấn tượng phỏng vấn. Munger cho rằng Hewlett-Packard đã chọn sai khi chọn Carly Fiorina, một người trình bày rất cuốn hút.</p>
+  <p>"Hiệu ứng Tolstoy" là việc tự bào chữa cho thành tích kém mà lẽ ra mình sửa được. Munger coi đó là tính cách xấu, và nó sẽ tự sinh sôi; ở những nơi đòi hỏi cao như General Electric, người hay bào chữa sớm muộn sẽ bị loại. Tổ chức nên có văn hóa trọng năng lực và loại bỏ những người vi phạm tệ nhất. Với con cái, vốn không thể "loại bỏ", thì phải sửa: một người cha bắt gặp con lấy kẹo của chủ rồi nói sẽ trả sau, và bảo con rằng thà cứ lấy rồi tự gọi mình là kẻ trộm. Mặt tích cực là <strong>niềm tự hào chính đáng</strong>, nhất là niềm tự hào vì mình đáng tin cậy, một động lực lớn để làm việc tốt.</p>
+  <p><strong>Cách đối phó:</strong> buộc mình khách quan khi nhìn bản thân, gia đình và tài sản; khi tuyển người, coi nhẹ ấn tượng phỏng vấn và coi trọng thành tích quá khứ; xây văn hóa đòi hỏi cao, không dung thứ cho bao biện.</p>
+
+  <h3 id="kh-13">13. Khuynh hướng Lạc quan quá mức (Overoptimism Tendency)</h3>
+  <p>Demosthenes nói: "Điều người ta mong, người ta cũng sẽ tin." Khác với khuynh hướng 11, sự lạc quan thái quá xuất hiện cả khi mọi việc đang suôn sẻ và không có nỗi đau nào cần né. Những người vui vẻ mua vé số là một ví dụ.</p>
+  <p><strong>Cách đối phó:</strong> tập thói quen dùng toán xác suất đơn giản của Fermat và Pascal. Trực giác về rủi ro mà tiến hóa trao cho ta sai giống như cách cầm gậy golf theo bản năng.</p>
+
+  <h3 id="kh-14">14. Khuynh hướng Phản ứng thái quá khi bị tước đoạt (Deprival-Superreaction Tendency)</h3>
+  <p>Mất 10 đô đau hơn nhiều so với niềm vui khi được 10 đô, và suýt có được rồi bị giật mất cũng đau như mất thứ đã có. Con chó hiền của nhà Munger chỉ cắn khi có người lấy thức ăn khỏi miệng nó. Khuynh hướng này gây ra đấu đá quan liêu để giữ "lãnh địa", sự thù ghét với người bỏ đạo hay người bất đồng, những cuộc cãi vã hàng xóm vì một cái cây, và chứng nghiện cờ bạc: người chơi muốn gỡ, còn máy đánh bạc cố tình tạo ra nhiều lần "suýt trúng".</p>
+  <p>Chính Munger từng trả giá đắt. Ông từ chối mua thêm 1.500 cổ phiếu Belridge Oil vì không muốn bán thứ khác hay vay tiền. Hai năm sau, giá cổ phiếu tăng từ 115 lên khoảng 3.700 đô, và ông mất khoảng 5,4 triệu đô lợi nhuận.</p>
+  <p>Munger cho rằng khuynh hướng này còn rộng hơn định nghĩa của ông. Nhiều cổ đông Berkshire không bao giờ bán hay tặng đi một cổ phiếu nào, chủ yếu vì sợ lỡ mất lợi nhuận tương lai. Trong quan hệ lao động, người làm công thường chống lại việc cắt giảm quyền lợi đến mức cả công ty phá sản, kể cả khi chấp nhận cắt giảm mới có lợi cho họ. Ý thức hệ cực đoan được duy trì nhờ khuynh hướng này cộng với khuynh hướng 5.</p>
+  <p><strong>Cách đối phó:</strong> làm theo quy tắc của Buffett là <strong>đừng đến các cuộc đấu giá công khai</strong>. Học poker từ nhỏ để biết cắt lỗ thay vì đốt tài sản cứu một dự án đang hỏng. Chống tư duy bầy nhóm bằng một văn hóa lịch sự và bằng cách mời người phản biện giỏi.</p>
+
+  <h3 id="kh-15">15. Khuynh hướng Bằng chứng xã hội (Social-Proof Tendency)</h3>
+  <p>Làm theo đám đông giúp đời sống đơn giản hơn, chẳng hạn đi theo dòng người là tới sân bóng. Nhưng trong thí nghiệm, người ta quay mặt vào vách thang máy chỉ vì mọi người khác đều làm thế. Các công ty dầu đua nhau mua mỏ khoáng sản chỉ vì một công ty đã mua. Khuynh hướng này mạnh nhất khi ta <strong>bối rối và căng thẳng</strong>, nên những kẻ lừa đảo và giáo phái cố ý cô lập nạn nhân và gây căng thẳng cho họ. Sự <strong>không hành động</strong> của đám đông cũng là một "bằng chứng": rất nhiều người chứng kiến mà không ai giúp, và Kitty Genovese đã bị giết. Các thành viên hội đồng quản trị cũng im lặng như vậy. Cha Munger kể rằng trong một chuyến đi săn, cả đoàn lần lượt khai địa chỉ giả để mua giấy phép rẻ hơn, và ông suýt làm theo. Khi bằng chứng xã hội cộng với động cơ, ta có "hội chứng Serpico": cả một đơn vị cảnh sát tham nhũng và người không chịu theo bị bắn. Judith Rich Harris chỉ ra rằng trẻ vị thành niên chịu ảnh hưởng của bạn bè nhiều hơn của cha mẹ, nên cha mẹ cần quan tâm con chơi với ai.</p>
+  <div class="quote">
+    <p>"Hãy học cách phớt lờ tấm gương của người khác khi họ sai, vì ít kỹ năng nào đáng có hơn thế."</p>
+    <cite>Charlie Munger</cite>
+  </div>
+  <p><strong>Cách đối phó:</strong> chặn hành vi xấu trước khi nó lan rộng, khuyến khích hành vi tốt, và cảnh giác cao độ khi vừa bối rối vừa căng thẳng.</p>
+
+  <h3 id="kh-16">16. Khuynh hướng Phản ứng sai do tương phản (Contrast-Misreaction Tendency)</h3>
+  <p>Giác quan và nhận thức đo bằng <strong>độ chênh</strong> chứ không bằng giá trị tuyệt đối. Vì vậy người ta mua nội thất da 1.000 đô cho chiếc xe 65.000 đô; cô gái có cha mẹ tệ lấy một người chồng chỉ "tạm được" so với họ; môi giới nhà đất cho khách xem ba căn tồi trước rồi mới đến căn họ muốn bán; người bán dựng lên giá gốc ảo để "giảm giá". Biết mình đang bị thao túng cũng không phải lúc nào cũng đủ để chống lại. Nguy hiểm nhất là những bước trượt nhỏ dần: chuyện con ếch trong nồi nước ấm có thể sai về sinh học, nhưng nhiều doanh nghiệp đã chết đúng theo cách đó.</p>
+  <p><strong>Cách đối phó:</strong> đánh giá theo giá trị thật, không theo mốc so sánh trước mắt, và nhớ lời Franklin: "Một lỗ rò nhỏ làm chìm con tàu lớn."</p>
+
+  <div class="takeaway">
+    <span class="tag">Bài học cốt lõi — Khuynh hướng 9–16</span>
+    <ul>
+      <li><strong>Có qua có lại</strong> bị khai thác ở tầng vô thức, nên cần cấm nhận quà và nhận ra chiêu "lùi một bước".</li>
+      <li><strong>Liên tưởng, phủ nhận, tự đề cao, lạc quan</strong> khiến ta nhìn đời đẹp hơn thực tế. Hãy hoan nghênh tin xấu, tin vào thành tích và dùng xác suất.</li>
+      <li><strong>Mất đau hơn được:</strong> tránh đấu giá công khai và biết cắt lỗ.</li>
+      <li><strong>Đám đông và tương phản</strong> định hình cách ta nhìn; hãy học cách đi ngược đám đông và nhìn vào giá trị tuyệt đối.</li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ===================== NHÓM 3 ===================== -->
+  <h2 id="nhom-3"><span class="num">Phần 6 · Khuynh hướng 17–25</span>Giới hạn của bộ não, quyền uy và sức mạnh cộng hưởng</h2>
+  <p class="sub">Căng thẳng, sẵn có, kỹ năng, thuốc, tuổi già, quyền uy, nói nhảm, lý do và Lollapalooza</p>
+
+  <h3 id="kh-17">17. Khuynh hướng Ảnh hưởng của căng thẳng (Stress-Influence Tendency)</h3>
+  <p>Căng thẳng đột ngột làm tiết adrenaline, khiến phản ứng nhanh và cực đoan hơn, đồng thời làm bằng chứng xã hội mạnh lên. Căng thẳng nhẹ có thể giúp làm bài thi tốt hơn, còn căng thẳng nặng gây rối loạn. "Trầm cảm do căng thẳng cấp tính" khiến người ta bi quan cực độ, nhưng đây là bệnh có thể hồi phục: Churchill và Samuel Johnson đều từng bị mà vẫn làm nên sự nghiệp lớn.</p>
+  <p>Munger dành nhiều chỗ cho công trình cuối đời ít người biết của <strong>Pavlov</strong>. Trong trận lụt Leningrad thập niên 1920, những con chó nhốt trong chuồng suýt chết đuối, và sau đó nhiều con thay đổi hẳn hành vi, chẳng hạn từ quý người huấn luyện chuyển sang ghét. Pavlov dành phần đời còn lại gây suy sụp thần kinh cho chó rồi tìm cách đảo ngược. Ông thấy rằng có thể dự đoán con nào dễ suy sụp; con khó suy sụp nhất cũng khó hồi phục nhất; con nào rồi cũng suy sụp được; và chỉ có thể đảo ngược bằng cách gây căng thẳng lần nữa. Munger liên hệ điều này với cách giáo phái "đánh cắp tâm trí" con người, và với câu hỏi pháp lý về việc giải tẩy não, dù ông không muốn đứng về phía nào trong tranh cãi đó.</p>
+  <p><strong>Cách đối phó:</strong> nguồn không nêu thuốc giải riêng. Bài học là nhận ra rằng dưới căng thẳng nặng, tư duy, và cả chính bản sắc của ta, có thể bị bẻ cong.</p>
+
+  <h3 id="kh-18">18. Khuynh hướng Cân nhắc sai do tính sẵn có (Availability-Misweighing Tendency)</h3>
+  <p>Một câu hát nói: "Khi không ở gần cô gái tôi yêu, tôi yêu cô gái ở gần tôi." Bộ não dung lượng hạn chế dùng những gì <strong>dễ nhớ, dễ thấy</strong>, và bỏ qua những gì nó không nhớ ra hoặc bị khuynh hướng khác che khuất. Bằng chứng sống động vì thế bị coi trọng quá mức. Mặt khác, hình ảnh sống động có thể được dùng có chủ đích để thuyết phục người khác hoặc để ghi nhớ, như các nhà hùng biện cổ đại vẫn làm.</p>
+  <p><strong>Cách đối phó:</strong> dùng <strong>checklist</strong> và quy trình; như Darwin, chú trọng những yếu tố không cho ra sẵn các con số; thuê người hoài nghi, có tài ăn nói để bênh vực quan điểm ngược lại; giảm trọng số cho bằng chứng sống động. Quy tắc gốc là một ý tưởng không quý hơn chỉ vì nó dễ nghĩ tới.</p>
+
+  <h3 id="kh-19">19. Khuynh hướng Không dùng thì mất (Use-It-or-Lose-It Tendency)</h3>
+  <p>Mọi kỹ năng đều mai một nếu không dùng. Munger từng giỏi giải tích đến năm 20 tuổi rồi quên sạch. Paderewski nói nếu bỏ tập một ngày, ông nhận ra mình đàn kém đi, còn bỏ một tuần thì khán giả cũng nhận ra. Người chỉ giữ ít kỹ năng sẽ trở thành "người cầm búa", và những lỗ hổng trong mạng lưới lý thuyết khiến họ học cái mới khó hơn.</p>
+  <p><strong>Cách đối phó:</strong> làm như phi công tập trên máy mô phỏng, tức là thường xuyên luyện những kỹ năng quan trọng nhưng ít dùng, kể cả ngoài chuyên môn; gom kỹ năng thành checklist; và học đến mức <strong>thành thạo</strong> chứ không học nhồi để thi, vì kỹ năng thành thạo mất chậm hơn và lấy lại nhanh hơn.</p>
+
+  <h3 id="kh-20">20. Khuynh hướng Ảnh hưởng sai lệch của chất gây nghiện (Drug-Misinfluence Tendency)</h3>
+  <p>Sức tàn phá của nó ai cũng biết, nên Munger không bàn thêm ngoài phần đã nói ở khuynh hướng 11.</p>
+  <p><strong>Cách đối phó:</strong> tránh xa ngay từ đầu.</p>
+
+  <h3 id="kh-21">21. Khuynh hướng Ảnh hưởng sai lệch của tuổi già (Senescence-Misinfluence Tendency)</h3>
+  <p>Tuổi càng cao thì nhận thức càng suy giảm, sớm muộn và nhanh chậm tùy người. Gần như không ai học tốt kỹ năng phức tạp mới khi đã rất già, nhưng nhiều người giữ được những kỹ năng cũ luyện tập kỹ, như ta thấy ở các giải bridge. Người già cũng giỏi che giấu sự sa sút nhờ các quy ước xã hội.</p>
+  <p><strong>Cách đối phó:</strong> suy nghĩ và học hỏi liên tục, một cách vui vẻ, có thể làm chậm điều không tránh khỏi.</p>
+
+  <h3 id="kh-22">22. Khuynh hướng Ảnh hưởng sai lệch của quyền uy (Authority-Misinfluence Tendency)</h3>
+  <p>Con người sống trong hệ thứ bậc nên phần lớn sinh ra để <strong>đi theo người dẫn đầu</strong>. Rủi ro xảy ra khi người dẫn đầu sai, hoặc khi lệnh của họ bị hiểu sai. Một y tá nhỏ thuốc tai vào hậu môn bệnh nhân vì y lệnh viết tắt "rear". Một phi công mới cố làm vừa lòng vị tướng ngồi ghế phụ, hiểu sai một cử động của ông và làm rơi máy bay. Trong mô phỏng, phi công phụ vẫn thường để máy bay rơi vì không dám phản đối lỗi hiển nhiên của cơ trưởng. Còn trong <strong>thí nghiệm Milgram</strong>, người tham gia làm theo một "giáo sư" và bấm cái mà họ tin là điện giật mạnh vào người vô tội. Munger cho rằng ai có trong tay danh sách khuynh hướng này sẽ thấy ngay khoảng sáu khuynh hướng cùng tác động trong thí nghiệm đó, chẳng hạn sự im lặng của người đứng xem là một bằng chứng xã hội, trong khi giới học thuật mất hơn nghìn bài báo mới hiểu ra.</p>
+  <p>Hai ví dụ khác. Một người câu cá ở Costa Rica nghe hướng dẫn viên nói tiếng Anh bập bẹ "Give him the rod" (ý là cong cần thêm) và ném luôn chiếc cần đắt tiền xuống sông. Một tiến sĩ tâm lý học làm CEO xây trụ sở xa hoa, và khi cạn tiền thì bảo cấp dưới "lấy tiền từ quỹ khấu hao", một khoản vốn là nợ phải trả. Ông ta vẫn ngồi ghế rất lâu vì không ai dám gỡ.</p>
+  <p><strong>Cách đối phó:</strong> cẩn trọng khi trao quyền cho ai, vì người có quyền lực rất khó bị gỡ xuống. Buffett luôn hiền như chuột trước phi công của mình.</p>
+
+  <h3 id="kh-23">23. Khuynh hướng Nói nhảm (Twaddle Tendency)</h3>
+  <p>Là sinh vật có ngôn ngữ, con người sinh ra để ba hoa, và việc này gây hại cho công việc nghiêm túc. Trong một thí nghiệm, nhà khoa học đặt mật hoa thẳng phía trên cao, một vị trí không bao giờ có trong tự nhiên. Con ong không có "chương trình" để báo vị trí đó, nhưng nó không im lặng mà về tổ múa một điệu lộn xộn. Munger nói cả đời ông đã làm việc với phiên bản người của con ong ấy.</p>
+  <p><strong>Cách đối phó:</strong> trong quản trị, giữ người nói nhảm thật xa khỏi việc quan trọng.</p>
+
+  <h3 id="kh-24">24. Khuynh hướng Tôn trọng lý do (Reason-Respecting Tendency)</h3>
+  <p>Con người yêu sự hiểu biết chính xác, vì thế trò chơi ô chữ, cờ và bridge mới phổ biến. Ta học tốt hơn khi được giải thích <strong>tại sao</strong>. <strong>Carl Braun</strong>, người thiết kế nhà máy lọc dầu, yêu cầu mọi chỉ thị phải nêu đủ Ai, Làm gì, Ở đâu, Khi nào và <em>Tại sao</em>, và có thể đuổi việc người quên nêu lý do. Theo Munger, câu hỏi "Tại sao?" là chìa khóa mở ra phần lớn tiềm năng của trí óc. Mặt trái là ngay cả lý do vô nghĩa cũng làm tăng sự tuân thủ: trong thí nghiệm, người ta được cho chen lên đầu hàng máy photocopy chỉ vì nói "tôi cần photo vài bản".</p>
+  <p><strong>Cách đối phó:</strong> khi ra lệnh, hãy luôn nêu lý do thật. Khi nghe lý do của người khác, kiểm tra xem lý do ấy có thực chất không.</p>
+
+  <h3 id="kh-25">25. Khuynh hướng Lollapalooza: hệ quả cực đoan khi nhiều khuynh hướng cùng hướng về một kết quả (Lollapalooza Tendency)</h3>
+  <p>Giáo trình không bàn khuynh hướng này một cách mạch lạc, vậy mà theo Munger nó <strong>chi phối cuộc sống</strong>. Nó giải thích kết quả cực đoan của thí nghiệm Milgram và sự thành công của các giáo phái, nơi nhiều áp lực tâm lý dồn cùng lúc khiến người ta "bật" thành thây ma; một giáo phái thậm chí gọi hiện tượng đó là "snapping". Munger hỏi: người từng học vật lý hay hóa học năm nhất sao lại không xét đến hiệu ứng kết hợp trước tiên? Ông đoán các giáo sư tâm lý thời trước chỉ muốn làm những thí nghiệm dễ kiểm soát, mỗi lần một khuynh hướng, tức là chính họ mắc khuynh hướng 18 và thành "người cầm búa", có khi còn vì ghen tị với vật lý.</p>
+  <p><strong>Cách đối phó:</strong> dùng danh sách này như một <strong>checklist</strong> và đặc biệt chú ý khi thấy nhiều khuynh hướng cùng đẩy về một hướng.</p>
+
+  <div class="takeaway">
+    <span class="tag">Bài học cốt lõi — Khuynh hướng 17–25</span>
+    <ul>
+      <li><strong>Căng thẳng nặng</strong> có thể bẻ gãy tâm trí, và giáo phái lợi dụng điều này.</li>
+      <li><strong>Dùng checklist</strong> để chống tính sẵn có; luyện kỹ năng hiếm dùng như phi công luyện mô phỏng.</li>
+      <li><strong>Quyền uy</strong> có thể khiến người bình thường làm điều khủng khiếp, nên phải cẩn trọng khi trao quyền.</li>
+      <li><strong>Luôn nói "Tại sao"</strong> và tránh xa người nói nhảm.</li>
+      <li><strong>Lollapalooza:</strong> nhiều khuynh hướng cộng hưởng tạo ra kết quả cực đoan nhất.</li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ===================== HỎI ĐÁP ===================== -->
+  <h2 id="hoi-dap"><span class="num">Phần 7 · Kết luận</span>Hỏi và đáp</h2>
+  <p class="sub">Munger tự hỏi và tự trả lời về giá trị của hệ thống</p>
+
+  <p><strong>1. Danh sách này có trùng lặp và có thể sắp xếp khác đi không?</strong> Có, có và có. Nhưng điều đó không quan trọng lắm, vì trong một ngành khoa học "mềm" như tâm lý học, một mức lộn xộn nhất định là không thể sửa.</p>
+
+  <p><strong>2. Có ví dụ đời thực nào cho thấy nhiều khuynh hướng cùng tác động không?</strong> Có: <strong>bài thử sơ tán máy bay của McDonnell Douglas</strong>. Chính phủ yêu cầu một bài thử "thực tế", nên công ty dùng nhiều người già, trong nhà chứa máy bay tối, sơ tán qua máng trượt cao khoảng 6 mét xuống nền bê tông. Buổi sáng có khoảng 20 người bị thương nặng và không đạt thời gian quy định. Buổi chiều họ làm lại, thêm khoảng 20 người bị thương nặng, một người liệt vĩnh viễn. Dò theo checklist, Munger chỉ ra:</p>
+  <ul class="plain">
+    <li><strong>Phần thưởng</strong>: không qua bài thử thì không bán được máy bay. <strong>Né tránh nghi ngờ</strong>: muốn chốt kế hoạch cho nhanh.</li>
+    <li><strong>Quyền uy</strong>: yêu cầu "thực tế" của chính phủ bị hiểu thái quá. <strong>Nhất quán</strong>: kế hoạch đã chốt thì giữ.</li>
+    <li><strong>Bằng chứng xã hội</strong>: nhân viên thấy bất an nhưng thấy người khác không phản đối nên cũng im.</li>
+    <li><strong>Thiên kiến xác nhận</strong> và <strong>sợ mất</strong>: sau thất bại buổi sáng, họ vẫn "đặt cược lần cuối" như con bạc muốn gỡ.</li>
+  </ul>
+
+  <p><strong>3. Các khuynh hướng đã ăn sâu vào gen và văn hóa, vậy biết chúng thì có ích gì?</strong> Phần lớn chúng có lợi nhiều hơn hại, nên không thể và không nên xóa bỏ. Nhưng <strong>khuynh hướng không phải là số phận</strong>, và hiểu chúng cùng các thuốc giải giúp tránh nhiều rắc rối. Munger đưa ra mười ví dụ thực tế:</p>
+  <ul class="plain">
+    <li>Cách giao tiếp nêu "Tại sao" của Carl Braun; máy mô phỏng trong đào tạo phi công; Alcoholics Anonymous; phương pháp đào tạo lâm sàng ở trường y.</li>
+    <li>Quy tắc của <strong>Hội nghị Lập hiến Mỹ</strong>: họp kín, không ghi tên người bỏ phiếu cho tới phiếu cuối, được đổi phiếu bất cứ lúc nào, và chỉ bỏ một phiếu cho toàn bộ Hiến pháp. Nhờ vậy không ai bị khóa vào lập trường cứng nhắc, và Hiến pháp được thông qua trong gang tấc.</li>
+    <li>"Luật của Bà"; việc dạy cây quyết định ở Harvard Business School, điều Munger từng chế giễu rồi mới hiểu giá trị.</li>
+    <li>Johnson &amp; Johnson buộc phải "khám nghiệm tử thi" các thương vụ mua lại cũ, so sánh dự báo với kết quả thực tế.</li>
+    <li>Thói quen chống thiên kiến xác nhận của Darwin, nay trở thành thử nghiệm mù đôi bắt buộc của FDA; và quy tắc của Buffett: đừng đến đấu giá công khai.</li>
+  </ul>
+
+  <p><strong>4. Hệ thống này có nghịch lý gì?</strong> Càng nhiều người hiểu nó, nó càng kém đúng, và đó chính là giá trị của nó trong việc ngăn kết cục xấu. Còn một nghịch lý nữa: sự thao túng vẫn có tác dụng khi người bị thao túng biết rõ. Munger kể có lần một phụ nữ xinh đẹp ngồi cạnh trong bữa tối hỏi ông thành công nhờ một chữ gì. Ông biết đó là một chiêu quen thuộc mà vẫn thích thú, và trả lời: "duy lý".</p>
+
+  <p><strong>5. Có cần dung hòa tâm lý học với kinh tế học không?</strong> Có. Colin Camerer (Caltech) cho thấy những sinh viên rất thông minh, chơi bằng tiền thật, vẫn trả giá A+B cho một "chứng khoán" mà họ biết chắc cuối ngày chỉ đáng A, vì hy vọng bán lại cho người khác giá cao hơn. Munger đoán các giáo sư tin vào thị trường hiệu quả dạng mạnh vẫn sẽ giữ niềm tin của mình, thêm một bằng chứng về sự phi lý của người thông minh.</p>
+
+  <p><strong>6. Hiểu biết này có đặt ra vấn đề đạo đức không?</strong> Có. Nó làm tăng sức thuyết phục, và sức thuyết phục có thể dùng vào việc tốt hoặc xấu. Thuyền trưởng Cook dùng mẹo tâm lý để thủy thủ ăn dưa cải bắp phòng bệnh scorbut, một việc vừa có đạo đức vừa khôn ngoan. Nhưng thường thì thao túng người mà mình cần họ tin là sai về đạo đức, và cũng dại dột, vì người thông minh sẽ nhận ra và oán giận.</p>
+
+  <p><strong>7. Bài nói có sai sót không?</strong> Gần như chắc chắn có, vì nó được một người 81 tuổi, chưa từng học tâm lý học, viết lại theo trí nhớ trong khoảng 50 giờ. Dù vậy ông tin tổng thể vẫn đứng vững, và mong giới tâm lý học sẽ (1) dùng nhiều tư duy đảo ngược, (2) hoàn thiện hệ thống để làm checklist tốt hơn, và (3) đặc biệt chú trọng hiệu ứng kết hợp.</p>
+
+  <div class="takeaway">
+    <span class="tag">Bài học cốt lõi — Hỏi và đáp</span>
+    <ul>
+      <li>Giá trị thực của danh sách nằm ở việc dùng nó <strong>như một checklist</strong> để chẩn đoán các tình huống phức tạp.</li>
+      <li>Khuynh hướng không phải là số phận: quy trình tốt (đổi phiếu tự do, "khám nghiệm" thương vụ, thử nghiệm mù đôi) có thể vô hiệu hóa chúng.</li>
+      <li>Dùng hiểu biết tâm lý để thao túng người tin mình thường vừa sai về đạo đức vừa dại dột.</li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ===================== NHÌN LẠI ===================== -->
+  <h2 id="nhin-lai"><span class="num">Phần 8 · Phụ lục</span>Nhìn lại Bài 11: Judith Rich Harris</h2>
+  <p class="sub">Câu chuyện về người bị Harvard loại rồi được chính giới tâm lý học vinh danh</p>
+  <p>Munger kể thêm về <strong>Judith Rich Harris</strong>, tác giả cuốn <em>The Nurture Assumption</em>. Cuốn sách cho thấy áp lực bạn bè đồng trang lứa quan trọng hơn nhiều, còn sự nuôi dạy của cha mẹ ít quan trọng hơn nhiều, so với điều người ta vẫn nghĩ. Bà từng bị đuổi khỏi chương trình tiến sĩ tâm lý học của Harvard. Về sau, dù gần như phải ở nhà suốt đời vì bệnh tự miễn, bà đã nhận một giải thưởng mang tên chính người ký quyết định đuổi bà. Munger viết thư đề nghị Harvard trao bằng tiến sĩ cho bà, như Oxford từng trao bằng cho Samuel Johnson, nhưng không thành. Ông khen cuốn sách thứ hai của bà, <em>No Two Alike</em>, về lý do các cặp song sinh cùng trứng lại khác nhau, và cho rằng thành công của bà đến từ sự hoài nghi, kiên trì và sẵn lòng phá bỏ chính ý tưởng cũ của mình.</p>
+
+  <nav class="nav" style="margin-top:3rem">
+    <a href="Chuong-04-Bai-10.html">← Bài 10</a>
+    <a href="index.html">Mục lục</a>
+    <a href="Sach-Munger-de-xuat.html">Tiếp: Sách Munger đề xuất →</a>
+  </nav>
+
+  <footer class="foot">
+    <p><strong>Nguồn:</strong> Poor Charlie's Almanack — The Wit and Wisdom of Charles T. Munger, Chương 4, Bài nói 11 "The Psychology of Human Misjudgment" (trang 481–612).</p>
+    <p>Bản tiếng Việt này là <strong>tóm lược và diễn giải chi tiết</strong>, phục vụ mục đích đọc hiểu nội bộ; không phải bản dịch nguyên văn toàn bộ. Các câu trong khung trích dẫn là những đoạn ngắn được dịch sát từ nguyên tác.</p>
+  </footer>
+
+</div>
+</body>
+</html>

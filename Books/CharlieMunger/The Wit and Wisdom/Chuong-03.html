@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chương 4 · Bài 3 — Minh triết thế gian sơ đẳng, nhìn lại (Stanford Law School, 1996)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --ground:#E6E9E4; --surface:#EFF1ED; --frame:#C3CBC4; --frame-soft:#D6DCD6;
+  --ink:#1F2A2E; --ink-soft:#4C5A5E; --ink-faint:#78868A;
+  --accent:#2E6B5E; --accent-wash:#DCE6E0; --brass:#836D1C; --brass-wash:#E9E5D1;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ground:#141A1C; --surface:#1C2427; --frame:#33403F; --frame-soft:#26312F;
+  --ink:#DCE2DE; --ink-soft:#A3B0AD; --ink-faint:#78857F;
+  --accent:#63B29C; --accent-wash:#1E2E2B; --brass:#C9A94A; --brass-wash:#2A2718;
+}}
+:root[data-theme="dark"]{
+  --ground:#141A1C; --surface:#1C2427; --frame:#33403F; --frame-soft:#26312F;
+  --ink:#DCE2DE; --ink-soft:#A3B0AD; --ink-faint:#78857F;
+  --accent:#63B29C; --accent-wash:#1E2E2B; --brass:#C9A94A; --brass-wash:#2A2718;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);
+  font-family:"Be Vietnam Pro",system-ui,-apple-system,sans-serif;font-weight:300;
+  line-height:1.72;-webkit-font-smoothing:antialiased;}
+.wrap{max-width:52rem;margin:0 auto;padding:clamp(2rem,5vw,4rem) clamp(1.1rem,4vw,2.2rem) 5rem}
+
+.eyebrow{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.72rem;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--accent);
+  display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.1rem}
+.eyebrow i{color:var(--ink-faint);font-style:normal}
+h1{font-family:Spectral,Georgia,serif;font-weight:700;
+  font-size:clamp(2.1rem,6vw,3.4rem);line-height:1.06;letter-spacing:-.02em;
+  margin:0 0 1rem;text-wrap:balance}
+h1 em{font-style:italic;font-weight:400;color:var(--accent)}
+.lede{font-family:Spectral,Georgia,serif;font-size:clamp(1.08rem,2.3vw,1.3rem);
+  line-height:1.6;color:var(--ink-soft);margin:0;max-width:40ch}
+.lede b{color:var(--ink);font-weight:600}
+.hero{padding-bottom:2rem;border-bottom:1px solid var(--frame)}
+
+h2{font-family:Spectral,Georgia,serif;font-weight:600;font-size:clamp(1.5rem,3.4vw,1.9rem);
+  letter-spacing:-.01em;margin:3.4rem 0 .4rem;line-height:1.18}
+h2 .num{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--brass);
+  letter-spacing:.12em;display:block;margin-bottom:.35rem;font-weight:500}
+h3{font-family:Spectral,Georgia,serif;font-weight:600;font-size:1.18rem;
+  margin:2rem 0 .3rem;color:var(--ink)}
+.sub{font-size:.92rem;color:var(--ink-faint);font-style:italic;margin:.1rem 0 1.1rem}
+p{margin:0 0 1.05rem}
+strong{color:var(--ink);font-weight:600}
+em{font-style:italic}
+
+.quote{border-left:3px solid var(--accent);background:var(--surface);
+  padding:1.05rem 1.3rem;margin:1.6rem 0;border-radius:0 4px 4px 0}
+.quote p{font-family:Spectral,Georgia,serif;font-style:italic;font-size:1.08rem;
+  line-height:1.56;color:var(--ink);margin:0}
+.quote cite{display:block;margin-top:.6rem;font-family:"IBM Plex Mono",monospace;
+  font-style:normal;font-size:.72rem;letter-spacing:.1em;color:var(--ink-faint);text-transform:uppercase}
+
+.takeaway{background:var(--accent-wash);border:1px solid var(--frame-soft);
+  border-radius:6px;padding:1.2rem 1.35rem;margin:1.7rem 0}
+.takeaway .tag{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--accent);font-weight:500;display:block;margin-bottom:.5rem}
+.takeaway p:last-child{margin-bottom:0}
+.takeaway ul{margin:.3rem 0 0;padding-left:1.1rem}
+.takeaway li{margin-bottom:.4rem}
+
+ul.plain{padding-left:1.15rem;margin:0 0 1.1rem}
+ul.plain li{margin-bottom:.55rem}
+
+.divider{height:1px;background:var(--frame);margin:2.8rem 0;border:0}
+
+.foot{margin-top:4rem;padding-top:1.6rem;border-top:1px solid var(--frame);
+  font-size:.82rem;color:var(--ink-faint);line-height:1.6}
+.foot a{color:var(--accent)}
+
+.toggle{position:fixed;top:1rem;right:1rem;background:var(--surface);
+  border:1px solid var(--frame);color:var(--ink-soft);border-radius:999px;
+  padding:.4rem .85rem;font-family:"IBM Plex Mono",monospace;font-size:.68rem;
+  letter-spacing:.1em;cursor:pointer;text-transform:uppercase}
+.toggle:hover{color:var(--accent);border-color:var(--accent)}
+
+@media(max-width:600px){.toggle{top:.6rem;right:.6rem}}
+.nav{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-family:"IBM Plex Mono",monospace;font-size:.74rem;letter-spacing:.08em;margin:0 0 2rem}
+.nav a{color:var(--accent);text-decoration:none;border:1px solid var(--frame);border-radius:999px;padding:.35rem .8rem}
+.nav a:hover{border-color:var(--accent)}
+.toc{background:var(--surface);border:1px solid var(--frame);border-radius:6px;padding:1rem 1.3rem;margin:2rem 0}
+.toc ol{margin:.4rem 0 0;padding-left:1.2rem}.toc a{color:var(--ink-soft);text-decoration:none}.toc a:hover{color:var(--accent)}
+</style>
+</head>
+<body>
+<button class="toggle" onclick="var r=document.documentElement;r.setAttribute('data-theme',r.getAttribute('data-theme')==='dark'?'light':'dark')">Sáng / Tối</button>
+<div class="wrap">
+
+  <nav class="nav">
+    <a href="Chuong-02.html">← Chương 2</a>
+    <a href="index.html">Mục lục</a>
+    <a href="Chuong-04-Bai-01.html">Tiếp: Chương 4 · Bài 1 →</a>
+  </nav>
+
+  <header class="hero">
+    <div class="eyebrow">Trí Tuệ &amp; Minh Triết Của Charlie Munger <i>/</i> Poor Charlie's Almanack</div>
+    <h1>Chương 3 — <em>Mungerisms:</em> Charlie không kịch bản</h1>
+    <p class="lede">Những nhận xét ứng khẩu của Munger tại đại hội cổ đông Berkshire và Wesco, do <b>Whitney Tilson</b> ghi lại và xếp theo chủ đề: Berkshire, đầu tư, thị trường, kế toán, phái sinh, luật pháp, tư duy và cách sống.</p>
+  </header>
+
+  <p style="margin-top:2.2rem;color:var(--ink-faint);font-size:.9rem;font-style:italic">
+    Đây là bản <strong style="color:var(--ink-soft)">tóm lược và diễn giải tiếng Việt</strong> theo chủ đề, kèm một số câu trích ngắn được dịch sát. Không phải bản dịch nguyên văn.
+  </p>
+
+  <div class="toc">
+    <strong>Nội dung chương</strong>
+    <ol>
+      <li><a href="#loi-dan">Lời dẫn: vì sao nên nghe Charlie</a></li>
+      <li><a href="#chia-khoa">Chìa khóa thành công</a></li>
+      <li><a href="#berkshire">Bàn về Berkshire Hathaway</a></li>
+      <li><a href="#buffett">Buffett, kế nhiệm và "ông Không"</a></li>
+      <li><a href="#dau-tu">Lời khuyên đầu tư</a></li>
+      <li><a href="#thi-truong">Bàn về thị trường</a></li>
+      <li><a href="#quan-tri">Quản trị doanh nghiệp và ngành quản lý tiền</a></li>
+      <li><a href="#wall-street">Phố Wall, kế toán và quyền chọn cổ phiếu</a></li>
+      <li><a href="#phai-sinh">Định chế tài chính và phái sinh</a></li>
+      <li><a href="#luat">Luật sư và hệ thống kiện tụng</a></li>
+      <li><a href="#mo-hinh">Mô hình tư duy và giới học thuật</a></li>
+      <li><a href="#hanh-phuc">Hạnh phúc, làm giàu và cách sống</a></li>
+      <li><a href="#hai-huoc">Charlie hài hước</a></li>
+      <li><a href="#ban-be">Bạn bè nói về Munger</a></li>
+    </ol>
+  </div>
+
+  <!-- 1 -->
+  <h2 id="loi-dan"><span class="num">Mở đầu · Whitney Tilson</span>Lời dẫn: vì sao nên nghe Charlie</h2>
+
+  <p>Tilson cho rằng học từ Buffett và Munger không chỉ giúp làm giàu mà còn giúp hiểu bản chất con người, cách tư duy duy lý và cách sống <strong>chính trực, hạnh phúc, tử tế</strong>. Buffett viết và nói nhiều; Charlie kín tiếng hơn, nên ít người thấy ông là một thiên tài độc lập đã định hình triết lý của Buffett.</p>
+  <p>Ở đại hội Berkshire, Charlie thường chỉ đáp gọn <em>"I have nothing to add"</em> (tôi không có gì để bổ sung) — câu cửa miệng đến mức có lần Buffett mang theo hình cắt bìa của ông kèm băng ghi âm câu ấy. Nhưng khi thực sự lên tiếng, ông nói thẳng, sắc và không màng "đúng đắn chính trị". Vì vậy Tilson luôn sang Pasadena dự đại hội Wesco, nơi Charlie làm chủ tịch và nói kỹ hơn. Chương này gom ghi chép năm năm của ông.</p>
+
+  <div class="quote">
+    <p>"Tôi không bao giờ hết ngạc nhiên khi thấy người ta nắm được bao nhiêu thứ chỉ bằng cách làm chủ và dùng nhất quán những nguyên tắc hiển nhiên, dễ học."</p>
+    <cite>Charlie Munger</cite>
+  </div>
+
+  <hr class="divider">
+
+  <!-- 2 -->
+  <h2 id="chia-khoa"><span class="num">Phần 1 · Nền tảng</span>Chìa khóa thành công</h2>
+
+  <p><strong>Con rùa thắng thỏ.</strong> Người chịu tiếp thu những hiểu biết đã được kiểm chứng của tiền nhân có thể vượt kẻ chạy theo sự độc đáo hay theo cơn điên của đám đông — đơn giản vì họ tránh được những tai họa thông thường. Berkshire kiếm lời nhờ nhớ điều hiển nhiên, không phải nhờ điều cao siêu.</p>
+  <div class="quote">
+    <p>"Những người như chúng tôi đã có được lợi thế dài hạn đáng kinh ngạc chỉ nhờ cố gắng nhất quán để không ngu, thay vì cố để thật thông minh."</p>
+    <cite>Charlie Munger</cite>
+  </div>
+  <p><strong>Vùng đệm đạo đức.</strong> Munger phản đối thói quen coi mọi thứ không dẫn tới nhà tù là chấp nhận được. Berkshire có một vùng rất rộng những việc hợp pháp nhưng "dưới tầm", không làm. Ông thừa nhận điều này chẳng đáng khen vì nó còn giúp kiếm thêm tiền. Kèm theo là quy tắc giản dị: nói thật thì khỏi phải nhớ mình đã dối gì.</p>
+
+  <div class="takeaway">
+    <span class="tag">Bài học cốt lõi</span>
+    <ul>
+      <li>Tránh ngu quan trọng hơn cố tỏ ra thông minh.</li>
+      <li>Học từ người giỏi nhất đi trước thay vì săn sự độc đáo.</li>
+      <li>Đứng thật xa lằn ranh pháp lý; "hợp pháp" chưa đủ.</li>
+      <li>Làm điều đúng thường cũng là kinh doanh tốt.</li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <!-- 3 -->
+  <h2 id="berkshire"><span class="num">Phần 2 · Berkshire</span>Bàn về Berkshire Hathaway</h2>
+
+  <h3>Cỗ máy và tương lai</h3>
+  <p>Cốt lõi mô hình rất đơn giản: tạo ra <strong>tiền thả nổi (float)</strong> từ phí bảo hiểm với chi phí khoảng 3%, rồi đầu tư vào doanh nghiệp sinh lời khoảng 13%. Thành tích quá khứ "gần như lố bịch", và Berkshire đạt được mà không dùng đòn bẩy kiểu Rupert Murdoch.</p>
+  <p>Nhưng Munger luôn khuyên <strong>hạ kỳ vọng</strong>. Quy mô khổng lồ đẩy Berkshire vào những sân chơi cạnh tranh nhất, và triển vọng cổ phiếu chung cũng kém xa giai đoạn trước. Giá trị tuyệt đối sẽ còn tăng, tốc độ thì chắc chắn giảm — điều xảy ra với mọi khối vốn lớn, "chỉ khác là chúng tôi nói ra". Bù lại, Berkshire tích lũy tiền mặt đều đặn, cấu trúc linh hoạt và được chào bán nguyên cả doanh nghiệp.</p>
+  <div class="quote">
+    <p>"Điều duy nhất chúng tôi luôn bảo đảm là tương lai sẽ tệ hơn quá khứ rất nhiều."</p>
+    <cite>Charlie Munger — về lợi suất của Berkshire</cite>
+  </div>
+
+  <h3>Văn hóa, giá cổ phiếu và cổ đông</h3>
+  <p>Văn hóa Berkshire cổ điển kiểu Franklin hay Carnegie (không thuê tư vấn), rất bảo thủ, vì với nhiều cổ đông đây là toàn bộ tài sản. Munger để khoảng 90% gia sản trong Berkshire và không chịu rủi ro đòn bẩy vô lý, vì như ông nói, đã từng ở "ô xuất phát" thì không muốn quay lại. Ban lãnh đạo muốn giá cổ phiếu sát giá trị nội tại và còn chủ động "nói cho giá xuống" khi nó chạy quá xa. Ông chê quan niệm CEO phải đẩy giá lên, vì nó sinh ra đủ hành vi dại dột.</p>
+
+  <h3>Thâu tóm và quản trị công ty con</h3>
+  <ul class="plain">
+    <li><strong>Chờ thương vụ hiển nhiên.</strong> Hai phần ba thương vụ thâu tóm thất bại. Berkshire thành công vì chỉ chờ những cơ hội "khỏi cần nghĩ", dù vẫn phải tự lục lọi. Còn ngồi chờ thương vụ tự tìm đến là một vị trí nguy hiểm.</li>
+    <li><strong>Mua người mình ngưỡng mộ.</strong> Đam mê với chính doanh nghiệp của mình quan trọng hơn trí tuệ bẩm sinh. Berkshire không tạo ra phẩm chất cho công ty con; họ chọn công ty đã có sẵn rồi "đừng làm hỏng". Phân quyền ở mức chỉ cách buông bỏ hoàn toàn một bước, và các CEO được dành trọn thời gian cho kinh doanh.</li>
+    <li><strong>Cộng hưởng có thật, lời hứa cộng hưởng thì không.</strong> Chọn người kỹ nên hiếm khi phải sa thải — nhờ khôn ngoan và may mắn, chứ không phải vì dễ dãi.</li>
+  </ul>
+
+  <h3>Bảo hiểm, mua lại cổ phiếu và thanh khoản</h3>
+  <p>Tái bảo hiểm không hẳn là hàng hóa đại trà: khách hàng phải tin vào khả năng chi trả của nhà bảo hiểm sau nhiều năm, nên uy tín là lợi thế. Dù vậy, Munger cảnh báo dựa vào "tài năng đặc biệt" là nguy hiểm; sở hữu doanh nghiệp độc quyền vẫn tốt hơn. Lợi thế thật của Berkshire là <strong>chấp nhận kết quả lồi lõm</strong>, sẵn sàng thu hẹp khi giá bảo hiểm xấu thay vì chiều Phố Wall. Điều đó chỉ làm được vì họ là cổ đông kiểm soát, không phải một ủy ban.</p>
+  <p>Khi cổ phiếu Berkshire rẻ, họ thường tìm được thứ còn rẻ hơn để mua, thay vì kiếm lời cho nhóm cổ đông này bằng cách mua lại phần của nhóm kia. Ông cũng cho rằng ca ngợi thanh khoản phần lớn là "nhảm nhí", vì chính thanh khoản nuôi các cơn bùng nổ điên rồ.</p>
+  <p><strong>Vì sao ít ai bắt chước?</strong> Cách làm của Berkshire không khó, nhưng trông khó vì khác thường: chi phí thấp, không chỉ tiêu quý, không hệ thống nhân sự chuẩn, đầu tư tập trung. Người dạy theo trường phái này ở Stanford thấy mình cô đơn như anh thợ sửa máy giặt Maytag.</p>
+
+  <div class="takeaway">
+    <span class="tag">Bài học cốt lõi</span>
+    <ul>
+      <li>Vốn rẻ cộng doanh nghiệp tốt là công thức gốc.</li>
+      <li>Nói thật với cổ đông; quy mô lớn tất yếu kéo tăng trưởng xuống.</li>
+      <li>Chờ thương vụ hiển nhiên; chọn người giỏi rồi phân quyền.</li>
+      <li>Bảo thủ, tránh đòn bẩy, mặc kệ kết quả ngắn hạn lồi lõm.</li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <!-- 4 -->
+  <h2 id="buffett"><span class="num">Phần 3 · Bộ đôi</span>Buffett, kế nhiệm và "ông Không"</h2>
+
+  <p>Munger ngạc nhiên vì Buffett vẫn tiến bộ ở tuổi 72. Ông gạt đi huyền thoại mình là "người khai sáng" Buffett: Buffett từng hơi bị kẹt trong lối nghĩ của Graham, nhưng <em>"nếu Charlie Munger chưa từng sống, thành tích của Buffett vẫn gần như vậy."</em></p>
+  <p><strong>Chuyện kế nhiệm.</strong> Người kế nhiệm sẽ không giỏi bằng Buffett về phân bổ vốn, nhưng các doanh nghiệp tốt và dòng tiền dồi dào tạo đà rất lớn. Munger chế giễu kiểu than phiền: được hưởng Buffett suốt bốn mươi năm rồi kêu ca vì người kế nhiệm kém hơn. Còn nếu chính ông mất? "Chúng tôi đang lên kế hoạch bất tử."</p>
+  <p><strong>Nghệ thuật nói "không".</strong> Buffett đùa rằng cần "hiệu chỉnh" câu trả lời của Charlie: ông nói "không" là đáng dồn hết tiền. Bạn bè kể thêm hai chi tiết. Thứ nhất, giá trị thật của Charlie không phải liệt kê rủi ro, mà là biết lúc nào nên hỏi "cho tôi một phần được không?". Thứ hai, vì thứ thật tốt rất hiếm, nói "không" 90% thời gian cũng chẳng bỏ lỡ bao nhiêu.</p>
+
+  <div class="takeaway">
+    <span class="tag">Bài học cốt lõi</span>
+    <ul>
+      <li>Khiêm tốn về đóng góp của mình.</li>
+      <li>Doanh nghiệp tốt tạo đà vượt qua cả việc mất người giỏi nhất.</li>
+      <li>Nói "không" là mặc định; giá trị nằm ở việc nhận ra lúc nên nói "có".</li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <!-- 5 -->
+  <h2 id="dau-tu"><span class="num">Phần 4 · Đầu tư</span>Lời khuyên đầu tư</h2>
+
+  <h3>Tính khí và tò mò</h3>
+  <p>Phần lớn người ta quá bồn chồn. Thành công đòi hỏi <strong>rất kiên nhẫn nhưng quyết liệt khi đến thời</strong>, và nên học càng nhiều bài học đắt giá càng tốt qua trải nghiệm của người khác. Tính khí thôi chưa đủ: cần sự tò mò say mê, kéo dài, về <em>vì sao</em> mọi thứ xảy ra. Thiếu nếp nghĩ ấy thì IQ cao cũng thất bại.</p>
+
+  <h3>Tập trung, kiên nhẫn, "ngồi im"</h3>
+  <p>Cơ hội tốt hiếm nên hãy dồn vào khoảng mười khoản. Ý tưởng hiển nhiên này lại bị 98% giới đầu tư bỏ qua; họ thuê cả đội phân tích mọi mã trong S&amp;P 500 với hy vọng thắng thị trường. Berkshire có kỷ luật chờ <strong>"cú ném ngon" (fat pitch)</strong>, và Munger coi việc bị đo theo chỉ số chuẩn hay bị buộc giải ngân hết vốn là xiềng xích. Bỏ đi 15 quyết định hàng đầu, thành tích Berkshire chỉ còn trung bình. Thành công đến từ kiên nhẫn và việc vồ lấy cơ hội bằng toàn lực.</p>
+  <p>Mua đồ rẻ thì phải tính lúc bán khi giá chạm giá trị nội tại. Mua vài công ty tuyệt vời thì có thể "ngồi im", và họ thích bỏ khoản tiền lớn mà không phải quyết định gì thêm. Với cổ phiếu mình đã hiểu chắc, giá giảm là dịp <strong>mua thêm</strong>, trừ khi phát hiện ra mình sai. Cơ hội tốt chóng tàn, nên phải có "trí óc đã chuẩn bị".</p>
+
+  <h3>Doanh nghiệp tốt hơn và bài học See's</h3>
+  <p>Hai doanh nghiệp cùng lãi 12%, nhưng doanh nghiệp tốt là cái cho rút tiền ra, còn cái kia phải tái đầu tư tất cả, như anh bán máy xây dựng nhìn "lợi nhuận đang gỉ sét ngoài bãi". Với See's Candy, hai ông suýt bỏ đi chỉ vì chênh giá nhỏ. Lời chê của Ira Marshall rằng họ đánh giá thấp chất lượng đã khiến họ đổi ý: <strong>Berkshire được xây trên phê bình mang tính xây dựng</strong>.</p>
+
+  <h3>Sai lầm do bỏ lỡ</h3>
+  <p>Sai lầm đắt nhất là <strong>không hành động</strong> ("mút ngón tay") hoặc mua nhỏ giọt thứ đáng mua thật nhiều. Ví dụ là Walmart: chỉ vì giá nhích lên mà không mua, thiệt khoảng 10 tỷ đô. Chi phí cơ hội không hiện trên báo cáo nên ít ai để ý, nhưng hai ông cố tình "dí mũi" mình vào chúng.</p>
+
+  <h3>Vòng tròn năng lực và học suốt đời</h3>
+  <p>Không ai thành nhà đầu tư giỏi thật nhanh. Buffett và Munger giỏi lên nhờ học liên tục, đủ để mở rộng vòng tròn năng lực tới những khoản như PetroChina. Bí quyết là kỷ luật, chăm chỉ, luyện tập như chơi golf; ngừng học là bị người khác vượt mặt. Mỗi cơ hội được xếp vào ba giỏ: <strong>vào, ra, quá khó</strong>. Không có hiểu biết đặc biệt thì vào giỏ "quá khó". Có năng lực thật thì tự biết ranh giới của nó.</p>
+
+  <h3>Lý thuyết sai, dự báo và vài chủ đề lẻ</h3>
+  <ul class="plain">
+    <li><strong>Beta và lý thuyết danh mục hiện đại</strong> vô nghĩa với ông. Coi biến động giá là rủi ro là "cơn điên" của giới học thuật; thứ cần tìm là lợi thế cạnh tranh bền vững với giá hợp lý.</li>
+    <li><strong>Chi phí vốn:</strong> hai ông không dùng. Quyết định nào cũng so với <strong>chi phí cơ hội</strong>, tức lựa chọn tốt nhất còn lại. "Chi phí vốn cổ phần" là một trục trặc tư duy.</li>
+    <li><strong>Dự báo:</strong> nghe chuyên gia dự báo cũng như vua chúa ngày xưa thuê người xem ruột cừu.</li>
+    <li><strong>IPO:</strong> giỏi thì có thể tìm ra vài cái tốt, nhưng người bình thường sẽ bị "nghiền nát".</li>
+    <li><strong>Người trẻ ít vốn:</strong> cơ hội ít hơn thời hậu Đại Khủng hoảng, nên sẽ cần lâu hơn. Hãy tìm cổ phiếu rất nhỏ bị định giá sai.</li>
+    <li><strong>Bán khống</strong> gây quá nhiều bực bội, không đáng. <strong>Hào kinh tế</strong> cũ đang bị lấp, hào mới khó đoán.</li>
+  </ul>
+
+  <div class="takeaway">
+    <span class="tag">Bài học cốt lõi</span>
+    <ul>
+      <li>Kiên nhẫn, tò mò, và quyết liệt khi có cơ hội lớn.</li>
+      <li>Tập trung vào ít cơ hội tốt; giữ lâu doanh nghiệp tuyệt vời.</li>
+      <li>Doanh nghiệp tốt nhả tiền mặt; chất lượng đáng để trả thêm.</li>
+      <li>Bỏ lỡ là sai lầm đắt nhất.</li>
+      <li>Biết ranh giới năng lực; nghĩ bằng chi phí cơ hội, không tin dự báo.</li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <!-- 6 -->
+  <h2 id="thi-truong"><span class="num">Phần 5 · Thị trường</span>Bàn về thị trường</h2>
+
+  <p>Munger cho rằng cổ phiếu được định giá nửa như trái phiếu, tức dựa trên dòng tiền tương lai, và nửa như <strong>tranh Rembrandt</strong>: người ta mua chỉ vì giá đã tăng. Cộng thêm "hiệu ứng tài sản", điều này dễ gây tai họa. Năm 2000 ông gọi đó là đỉnh thái quá của chủ nghĩa tư bản hiện đại, đối xứng với Đại Khủng hoảng. Ông đoán lợi suất về sau quanh 6%/năm, khuyên nhà đầu tư Mỹ hạ kỳ vọng, và lấy Nhật Bản làm ví dụ: giá cổ phiếu 50–60 lần lợi nhuận đã dẫn tới mười năm suy thoái.</p>
+  <p>Ông nghi rằng cả mình và Buffett sẽ không còn thấy giá rẻ như 1973–74, nhưng "cứ cặm cụi tiếp". Năm 2004, khi Berkshire và Wesco ngập tiền mặt, ông nói: "tiền mặt của chúng tôi tự lên tiếng" — có ý tưởng hay thì đã chẳng giữ nhiều tiền đến thế. Hỏi ông theo dõi chỉ số vĩ mô nào, câu trả lời là <strong>"không chỉ số nào"</strong>: theo sát doanh nghiệp và đọc báo kinh doanh đủ để hiểu bức tranh lớn.</p>
+
+  <div class="takeaway">
+    <span class="tag">Bài học cốt lõi</span>
+    <ul>
+      <li>Giá tăng chỉ vì đã tăng thì không có điểm neo.</li>
+      <li>Sau bùng nổ, hãy hạ kỳ vọng.</li>
+      <li>Không có ý tưởng tốt thì giữ tiền mặt.</li>
+      <li>Hiểu vĩ mô qua quan sát vi mô.</li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <!-- 7 -->
+  <h2 id="quan-tri"><span class="num">Phần 6 · Quản trị</span>Quản trị doanh nghiệp và ngành quản lý tiền</h2>
+
+  <p><strong>Thao túng số liệu.</strong> Khi nhiều tiền gắn vào con số báo cáo, người ta sẽ bẻ cong chúng và tự biện minh rằng "ai cũng làm" (hiệu ứng Serpico). Trộn gian lận kiểu thư dây chuyền với hoạt động chính đáng chỉ giúp nó trông đáng kính hơn.</p>
+  <div class="quote">
+    <p>"Trộn nho khô với phân thì thứ bạn có vẫn là phân."</p>
+    <cite>Charlie Munger</cite>
+  </div>
+  <p>Kẻ gian lộ liễu như Ebbers hay Ken Lay thì dễ nhận ra; khó là những trường hợp ở các tập đoàn danh tiếng. Về thói quen ghi nhận "chi phí bất thường", ông hỏi: năm nào cũng đều như đồng hồ thì bất thường ở chỗ nào? Ông cũng nhắc rằng nhà hoạt động cải cách đưa đề xuất ngớ ngẩn (như cho rằng Buffett ngồi ghế hội đồng Coca-Cola là có hại) chỉ làm hại chính mục tiêu của họ.</p>
+  <p><strong>Ngành quản lý tiền.</strong> Hệ thống này buộc người ta giả vờ làm được điều mình không làm được, đổi lại là lương rất cao. Phí quỹ cộng phí chuyển đổi do môi giới gây ra ăn mòn lợi nhuận, nên người dân nhận một sản phẩm tồi. Xét tổng thể, cả ngành <strong>không tạo thêm giá trị ròng</strong>, và quỹ chỉ số sẽ thắng giới môi giới nói chung. Vụ các nhà quản lý quỹ nhận hối lộ để phản bội cổ đông khiến ông ví như được rủ "giết mẹ anh rồi chia tiền bảo hiểm" mà nhiều người nhận lời.</p>
+
+  <div class="takeaway">
+    <span class="tag">Bài học cốt lõi</span>
+    <ul>
+      <li>Con số gắn với tiền sẽ bị bóp méo; "ai cũng làm" là cái bẫy.</li>
+      <li>Trộn tốt với xấu không làm cái xấu tốt lên.</li>
+      <li>"Bất thường" lặp lại hằng năm là chi phí thường xuyên.</li>
+      <li>Với đa số, quỹ chỉ số tốt hơn trả phí cho người "giả vờ".</li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <!-- 8 -->
+  <h2 id="wall-street"><span class="num">Phần 7 · Phố Wall &amp; kế toán</span>Phố Wall, kế toán và quyền chọn cổ phiếu</h2>
+
+  <h3>Đạo đức Phố Wall và bài học Salomon</h3>
+  <p>Đạo đức Phố Wall tính trung bình chỉ "tầm thường là cùng". Người tử tế ở đó phải đấu tranh với chính công ty mình. Ngân hàng đầu tư từng sàng lọc khách kỹ để bảo vệ nhà đầu tư; giờ cái gì bán được có lãi là bán.</p>
+  <div class="quote">
+    <p>"'Bán được không?' đã thành phép thử đạo đức — và đó không phải phép thử đủ."</p>
+    <cite>Charlie Munger</cite>
+  </div>
+  <p>Hai vụ ở Salomon minh họa điều này. Ngân hàng đi chiều chuộng Robert Maxwell, kẻ có biệt danh "gã Séc nảy". Họ cũng bảo lãnh IPO cho Normandy America dù cả ba thành viên hội đồng là cổ đông lớn nhất đã phản đối; đợt IPO phải hủy ngay sau một ngày vì lý lịch người sáng lập là bịa. Bài học: nếu banker kiếm được tiền nhờ đưa thứ đáng ngờ vào cửa, <strong>phải kiểm soát động cơ đó</strong>.</p>
+
+  <h3>Kiểm toán sa đọa và kế toán "sáng tạo"</h3>
+  <p>Các hãng kiểm toán lớn từng đạo đức, rồi trong 25 năm sa đọa <strong>từng bước nhỏ</strong>: bước xấu đầu tiên khiến bước sau dễ dàng, cho tới khi thành "cống rãnh đạo đức", kể cả bán các cơ chế tránh thuế gian lận. Munger coi kế toán sáng tạo là lời nguyền cho văn minh, vì kế toán kép vốn là một tiến bộ lớn của nhân loại. Berkshire chọn cách hạch toán bảo thủ để tự bảo vệ. Còn EBITDA thì nên đọc là "lợi nhuận nhảm nhí".</p>
+  <p>Ông thấy bất công cho nhân viên vô tội của Arthur Andersen, nhưng vẫn ủng hộ việc hãng phải sụp đổ:</p>
+  <div class="quote">
+    <p>"Chủ nghĩa tư bản không có thất bại thì như tôn giáo không có địa ngục."</p>
+    <cite>Charlie Munger</cite>
+  </div>
+  <p><strong>Quỹ hưu trí.</strong> Các công ty giả định lợi suất 9–10% trong khi 6% mới thực tế. Lãnh đạo tin vì <em>muốn tin</em>, còn kiểm toán im lặng vì "ăn bánh của ai hát bài người đó". Kế toán lỏng lẻo giống như xách giỏ tiền qua khu ổ chuột: nó mời gọi và lan truyền hành vi xấu, nên đó là một tội thật sự.</p>
+
+  <h3>Quyền chọn cổ phiếu</h3>
+  <p>Tặng nhiều quyền chọn cho một nhà sáng lập ngoài 60 tuổi để "giữ chân" là vô lý; bác sĩ Mayo Clinic đâu cần quyền chọn mới làm việc chăm. Hệ thống này thưởng tùy tiện, có khi cho người không làm gì. Mô hình Black-Scholes là công cụ "không-biết-gì", tạm dùng được cho kỳ hạn ngắn nhưng vô lý ở kỳ hạn dài. Ở Costco, nó từng định giá quyền chọn giá thực hiện 60 đô cao hơn loại 30 đô. Quyền chọn vừa là chi phí vừa là pha loãng; không hạch toán nó thì như tính sai kết cấu khi xây cầu. Ông gọi các thượng nghị sĩ bỏ phiếu giữ nguyên hiện trạng là "ngu ngốc và thiếu danh dự".</p>
+
+  <div class="takeaway">
+    <span class="tag">Bài học cốt lõi</span>
+    <ul>
+      <li>"Bán được" không có nghĩa là "nên bán".</li>
+      <li>Sa đọa đi từng bước nhỏ; chặn từ bước đầu.</li>
+      <li>Kế toán trung thực là hạ tầng của văn minh.</li>
+      <li>Hoài nghi EBITDA và mọi giả định người ta "muốn tin".</li>
+      <li>Quyền chọn là chi phí thật.</li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <!-- 9 -->
+  <h2 id="phai-sinh"><span class="num">Phần 8 · Rủi ro tài chính</span>Định chế tài chính và phái sinh</h2>
+
+  <p>Định chế tài chính có vô số đường xuống địa ngục: tín dụng quá tay, thâu tóm dại dột, đòn bẩy quá mức. Berkshire lo sớm hơn người khác và chấp nhận bỏ lỡ tiền vì thế. Định chế dùng đòn bẩy mà khoe quản trị rủi ro giỏi càng khiến họ lo.</p>
+  <p><strong>Phái sinh</strong> là hệ thống "gần như vô trách nhiệm đến điên rồ": quy mô hàng nghìn tỷ, phức tạp, khó hạch toán, và đầy động cơ để mơ tưởng về giá trị. Người ta không nghĩ tới <strong>hệ quả của hệ quả</strong>. Phòng ngừa lãi suất làm lợi nhuận lồi lõm, thế là dùng thêm phái sinh để làm mượt, và rốt cuộc trượt sang nói dối. Munger gọi đó là "bữa tiệc trà của gã Thợ Mũ Điên" trong <em>Alice ở xứ sở thần tiên</em>.</p>
+  <div class="quote">
+    <p>"Hỏi họ: 'Anh có thực sự hiểu sổ phái sinh của mình không?' Ai nói 'có' thì hoặc điên, hoặc nói dối."</p>
+    <cite>Charlie Munger</cite>
+  </div>
+  <p>Các điều khoản buộc ký quỹ thêm khi bị hạ tín nhiệm tạo ra bất ổn dây chuyền. Kỹ sư luôn chừa biên an toàn, còn giới tài chính thì không. Kế toán GAAP cho phái sinh cho phép ghi nhận lợi nhuận chưa từng tồn tại, thứ "tan biến khi bạn với tới". Kinh nghiệm thanh lý mảng phái sinh của Gen Re, với những khoản ghi giảm lớn, khiến ông tin sổ phái sinh của các ngân hàng lớn không thể bán gần giá trị ghi sổ. Ông dự đoán một vụ nổ đáng kể trong 5–10 năm và giới thiệu cuốn <em>F.I.A.S.C.O.</em> của Frank Partnoy để thấy sự đồi bại bên trong.</p>
+
+  <div class="takeaway">
+    <span class="tag">Bài học cốt lõi</span>
+    <ul>
+      <li>Luôn nghĩ tới hệ quả của hệ quả.</li>
+      <li>Phức tạp, động cơ mơ tưởng và kế toán sai là công thức thảm họa.</li>
+      <li>Áp dụng biên an toàn của kỹ sư vào tài chính.</li>
+      <li>Thứ không hiểu nổi thì đừng làm; rút lui sớm.</li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <!-- 10 -->
+  <h2 id="luat"><span class="num">Phần 9 · Luật pháp</span>Luật sư và hệ thống kiện tụng</h2>
+
+  <p>Munger chưa bao giờ muốn giúp kẻ sai trái tiếp tục làm sai, và ông ngán ngẩm khi xã hội tán dương các vụ gỡ tội kiểu O.J. Simpson. Vụ <strong>Martha Stewart</strong> cho thấy lời nói dối che đậy tệ hơn lỗi gốc. Bà hoảng sợ bán cổ phiếu, rồi bịa chuyện với điều tra viên ngay cả khi đã thuê luật sư đắt tiền. Một luật sư giỏi lẽ ra phải nói thẳng rằng câu chuyện ấy không ai tin, và từ chối kể nó thay bà.</p>
+  <p><strong>Hệ thống bồi thường dân sự</strong> bị giới luật sư nguyên đơn chi phối về chính trị, khiến thẩm phán dung túng "khoa học rác". Doanh nghiệp tốt né cả một số ngành, chẳng hạn chiếc mũ bảo hiểm cảnh sát an toàn hơn phải bán qua một công ty không có tài sản để bị kiện. Vụ <strong>amiăng</strong> thành gian lận đại trà: bác sĩ được thuê khẳng định mọi đốm phổi đều do amiăng, chỉ khoảng 25% tiền tới tay nguyên đơn, còn người bệnh thật lại nhận thiếu. Mua chuộc cho êm chuyện giống như dập lửa bằng xăng.</p>
+  <div class="quote">
+    <p>"Một khi kẻ làm sai đã giàu, chúng có quyền lực chính trị khổng lồ — nên phải bóp chết từ trong trứng."</p>
+    <cite>Charlie Munger</cite>
+  </div>
+  <p>Về vụ chính phủ kiện Microsoft, ông thấy vô lý khi đi làm suy yếu nơi nước Mỹ đang thắng lớn. Biến thành công năm nay thành thành công lớn hơn năm sau là điều mọi doanh nghiệp đều làm.</p>
+
+  <div class="takeaway">
+    <span class="tag">Bài học cốt lõi</span>
+    <ul>
+      <li>Nói thật ngay từ đầu; che đậy là tội nặng hơn.</li>
+      <li>Cố vấn giỏi dám nói "không" với thân chủ.</li>
+      <li>Động cơ lệch lạc đẩy người tốt ra khỏi cuộc chơi.</li>
+      <li>Diệt cái sai khi nó còn nhỏ.</li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <!-- 11 -->
+  <h2 id="mo-hinh"><span class="num">Phần 10 · Tư duy</span>Mô hình tư duy và giới học thuật</h2>
+
+  <p>Hãy nắm <strong>những ý tưởng lớn của mọi ngành lớn</strong> và dùng chúng thường xuyên. Người chỉ có một mô hình sẽ thấy mọi vấn đề là cái đinh. Không có công thức ba bước: phải tự suy ra để mô hình khắc sâu suốt đời. Học kiểu trả bài rồi "xả bồn tắm" thì chỉ là kẻ chạy theo. Học muộn thêm mô hình vẫn được, và ai đã sống trong thế giới tư duy đa mô hình thì không muốn quay lại.</p>
+  <p>Cái khó không phải là đón ý tưởng mới mà là <strong>gột bỏ ý tưởng cũ</strong> (ý của Keynes). Không tự lừa mình là một đạo lý quý chính vì hiếm. <strong>Lẽ thường có tổ chức</strong> là công cụ cực mạnh. Ông lo rằng thời máy tính, người ta tính nhiều mà nghĩ ít, trong khi gạt bỏ điều ngu ngốc cũng quan trọng như nhận ra điều khôn. Đọc nhiều là cần nhưng chưa đủ, phải có tính khí để hành động. Kiến thức nền càng vững thì càng ít phải học mới, như kỳ thủ đánh cờ bịt mắt nhờ hiểu bàn cờ.</p>
+  <p>Sách nêu <strong>Henry Singleton</strong> (Teledyne) làm mẫu mực: lợi suất 20,4%/năm giai đoạn 1963–1990 so với 8% của S&amp;P 500, mua lại khoảng 90% cổ phiếu đúng thời điểm. Munger cho rằng thành tích gộp của 100 sinh viên kinh doanh giỏi nhất cũng không bằng ông.</p>
+  <p><strong>Đại học</strong> mắc bệnh mà Whitehead gọi là sự tách rời giữa các ngành: mỗi giáo sư không biết mô hình của ngành khác. Munger nói đùa sẽ bỏ ba phần tư giảng viên, trừ khoa học tự nhiên.</p>
+
+  <div class="takeaway">
+    <span class="tag">Bài học cốt lõi</span>
+    <ul>
+      <li>Xây mạng lưới mô hình đa ngành; học để dùng, không để thi.</li>
+      <li>Gột bỏ ý tưởng sai; không tự lừa mình.</li>
+      <li>Nghĩ nhiều hơn tính.</li>
+      <li>Kiến thức nền vững giúp học mọi thứ nhanh hơn.</li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <!-- 12 -->
+  <h2 id="hanh-phuc"><span class="num">Phần 11 · Sống</span>Hạnh phúc, làm giàu và cách sống</h2>
+
+  <p>Chỉ làm giàu bằng cách mua "mẩu giấy" thì là một đời thất bại. Phần lớn thành công đến từ việc <strong>biết cần tránh gì</strong>: chết sớm, hôn nhân tồi, ma túy, những rủi ro dại dột, và cái xấu mang vẻ hấp dẫn. Làm đúng mà mất lòng bạn bè một thời gian thì kệ họ.</p>
+  <p><strong>Đố kỵ.</strong> Luôn có người giàu nhanh hơn, và điều đó chẳng phải bi kịch. Druckenmiller và Soros không chịu nổi cảnh người khác kiếm tiền từ cổ phiếu công nghệ, nên đã lao vào và thua lỗ nặng.</p>
+  <div class="quote">
+    <p>"Đố kỵ là tội ngu ngốc, vì đó là tội duy nhất mà bạn chẳng bao giờ thấy vui."</p>
+    <cite>Charlie Munger</cite>
+  </div>
+  <p><strong>Cách làm giàu.</strong> Một cổ đông trẻ hỏi làm sao để giống ông "nhưng nhanh hơn". Ông đáp:</p>
+  <div class="quote">
+    <p>"Mỗi ngày hãy cố khôn hơn một chút so với lúc thức dậy. Làm tròn bổn phận một cách tận tụy."</p>
+    <cite>Charlie Munger</cite>
+  </div>
+  <p>Tiến từng chút, chuẩn bị cho những cú bứt phá; sống đủ lâu thì phần lớn người ta nhận được điều mình xứng đáng. Cũng vậy với hôn nhân: cách tốt nhất để có người bạn đời tốt là <strong>xứng đáng với họ</strong>.</p>
+  <ul class="plain">
+    <li><strong>Đọc.</strong> Ông chưa gặp người khôn ngoan nào không đọc liên tục; con cái gọi ông là "cuốn sách thò ra hai chân". Gắn ý tưởng với tiểu sử người tạo ra nó, chẳng hạn "kết bạn với Adam Smith", để học sâu hơn.</li>
+    <li><strong>Sống giản dị.</strong> Cách phòng thủ tốt nhất trước lạm phát là không có nhu cầu ngớ ngẩn.</li>
+    <li><strong>Cho đi.</strong> Người may mắn có bổn phận đền đáp, cho dần như Munger hay cho dồn về sau như Buffett.</li>
+    <li><strong>Tránh nợ.</strong> Trả lãi thẻ tín dụng 18% thì không thể tiến lên.</li>
+    <li><strong>Nhìn đa ngành.</strong> Sự sa sút của trường công là một thảm họa lớn. Suy thoái Nhật dù lãi suất dưới 1%, cùng lúc với bong bóng ở Hồng Kông, chỉ giải thích được khi xét khác biệt văn hóa, điều mà công cụ kinh tế học bỏ sót.</li>
+  </ul>
+
+  <div class="takeaway">
+    <span class="tag">Bài học cốt lõi</span>
+    <ul>
+      <li>Tư duy ngược: biết cần tránh gì.</li>
+      <li>Đố kỵ chỉ có đau, không có vui.</li>
+      <li>Mỗi ngày khôn hơn một chút; kiên trì lâu dài.</li>
+      <li>Muốn điều tốt thì hãy xứng đáng với nó.</li>
+      <li>Đọc nhiều, sống giản dị, không nợ, biết cho đi.</li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <!-- 13 -->
+  <h2 id="hai-huoc"><span class="num">Phần 12 · Hài hước</span>Charlie hài hước</h2>
+
+  <p>Những câu đùa khô khốc của ông luôn chứa một quan điểm nghiêm túc:</p>
+  <ul class="plain">
+    <li>Ông thà ném rắn lục vào áo còn hơn thuê <strong>tư vấn lương thưởng</strong>.</li>
+    <li>Được hỏi có chơi piano không, ông đáp chưa thử nên không biết.</li>
+    <li>Có phân tích viên, có thẩm định mà thiếu óc phán đoán thực tế thì đó chính là "địa ngục".</li>
+    <li>Ai cũng tự đánh giá mình cao hơn người khác đánh giá; ông đùa đó có lẽ là lý do mình được mời làm diễn giả.</li>
+    <li>Hỏi về tác động giao dịch của Berkshire chẳng khác gì hỏi Rip Van Winkle, vì đã lâu họ không mua gì.</li>
+    <li>Sách khó hiểu quá thì cứ tặng cho người bạn thông minh hơn.</li>
+    <li>Địa vị càng cao, chuẩn mực hành xử càng phải cao: giám mục thì không nên vào câu lạc bộ thoát y.</li>
+    <li>Đừng sống để người ta dự đám tang mình chỉ nhằm chắc chắn mình đã chết.</li>
+    <li>Về sự cố Y2K: việc năm 2000 sẽ đến vốn hoàn toàn đoán trước được.</li>
+  </ul>
+
+  <div class="takeaway">
+    <span class="tag">Bài học cốt lõi</span>
+    <ul>
+      <li>Hài hước là cách đóng gói sự thật để người nghe nhớ lâu.</li>
+      <li>Sống sao cho người khác thực lòng tiếc thương.</li>
+      <li>Địa vị đi kèm chuẩn mực.</li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <!-- 14 -->
+  <h2 id="ban-be"><span class="num">Phần 13 · Lời người trong cuộc</span>Bạn bè nói về Munger</h2>
+
+  <p><strong>Lou Simpson</strong>, người quen Munger 25 năm, kể cả thời khủng hoảng Salomon, thấy ở ông một tổ hợp hiếm có: trí tuệ rộng và sâu, trí nhớ gần như không quên, chính trực tuyệt đối (không bao giờ "giành phần" cho mình), cùng tính khí đầu tư lý tưởng — kiên nhẫn, kỷ luật, không thỏa hiệp dưới áp lực.</p>
+  <p>Đáp lại, Munger khen Simpson vượt S&amp;P 500 trung bình <strong>6,8 điểm phần trăm mỗi năm suốt 25 năm</strong>, và đứng ngoài bong bóng dot-com bất chấp áp lực năm này qua năm khác.</p>
+  <p><strong>Jim Sinegal</strong> (Costco) kể bữa trưa mời Munger vào hội đồng quản trị: ông khen Costco ngay từ đầu, rồi gọi đúng tên gần như từng người trong hàng trăm thực khách ghé chào (đoạn trích trong nguồn dừng ở đây).</p>
+
+  <div class="takeaway">
+    <span class="tag">Bài học cốt lõi</span>
+    <ul>
+      <li>Trí tuệ phải đi cùng chính trực thì mới tạo được lòng tin tuyệt đối.</li>
+      <li>Trung thành với nguyên tắc dưới áp lực tạo nên thành tích dài hạn.</li>
+    </ul>
+  </div>
+
+  <nav class="nav" style="margin-top:3rem">
+    <a href="Chuong-02.html">← Chương 2</a>
+    <a href="index.html">Mục lục</a>
+    <a href="Chuong-04-Bai-01.html">Tiếp: Chương 4 · Bài 1 →</a>
+  </nav>
+
+  <footer class="foot">
+    <p><strong>Nguồn:</strong> Poor Charlie's Almanack — The Wit and Wisdom of Charles T. Munger, Chương 3 "Mungerisms: Charlie Unscripted" (Whitney Tilson tuyển chọn), trang 91–147.</p>
+    <p>Bản tiếng Việt này là <strong>tóm lược và diễn giải</strong> nội dung chương, phục vụ đọc hiểu nội bộ; không phải bản dịch nguyên văn toàn bộ. Các câu trong ngoặc kép là trích dẫn ngắn được dịch sát từ nguyên tác.</p>
+  </footer>
+
+</div>
+</body>
+</html>
