@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Những cuốn sách Charlie Munger đề xuất</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --ground:#E6E9E4; --surface:#EFF1ED; --frame:#C3CBC4; --frame-soft:#D6DCD6;
+  --ink:#1F2A2E; --ink-soft:#4C5A5E; --ink-faint:#78868A;
+  --accent:#2E6B5E; --accent-wash:#DCE6E0; --brass:#836D1C; --brass-wash:#E9E5D1;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ground:#141A1C; --surface:#1C2427; --frame:#33403F; --frame-soft:#26312F;
+  --ink:#DCE2DE; --ink-soft:#A3B0AD; --ink-faint:#78857F;
+  --accent:#63B29C; --accent-wash:#1E2E2B; --brass:#C9A94A; --brass-wash:#2A2718;
+}}
+:root[data-theme="dark"]{
+  --ground:#141A1C; --surface:#1C2427; --frame:#33403F; --frame-soft:#26312F;
+  --ink:#DCE2DE; --ink-soft:#A3B0AD; --ink-faint:#78857F;
+  --accent:#63B29C; --accent-wash:#1E2E2B; --brass:#C9A94A; --brass-wash:#2A2718;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);
+  font-family:"Be Vietnam Pro",system-ui,-apple-system,sans-serif;font-weight:300;
+  line-height:1.72;-webkit-font-smoothing:antialiased;}
+.wrap{max-width:52rem;margin:0 auto;padding:clamp(2rem,5vw,4rem) clamp(1.1rem,4vw,2.2rem) 5rem}
+
+.eyebrow{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.72rem;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--accent);
+  display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.1rem}
+.eyebrow i{color:var(--ink-faint);font-style:normal}
+h1{font-family:Spectral,Georgia,serif;font-weight:700;
+  font-size:clamp(2.1rem,6vw,3.4rem);line-height:1.06;letter-spacing:-.02em;
+  margin:0 0 1rem;text-wrap:balance}
+h1 em{font-style:italic;font-weight:400;color:var(--accent)}
+.lede{font-family:Spectral,Georgia,serif;font-size:clamp(1.08rem,2.3vw,1.3rem);
+  line-height:1.6;color:var(--ink-soft);margin:0;max-width:40ch}
+.lede b{color:var(--ink);font-weight:600}
+.hero{padding-bottom:2rem;border-bottom:1px solid var(--frame)}
+
+h2{font-family:Spectral,Georgia,serif;font-weight:600;font-size:clamp(1.5rem,3.4vw,1.9rem);
+  letter-spacing:-.01em;margin:3.4rem 0 .4rem;line-height:1.18}
+h2 .num{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--brass);
+  letter-spacing:.12em;display:block;margin-bottom:.35rem;font-weight:500}
+h3{font-family:Spectral,Georgia,serif;font-weight:600;font-size:1.18rem;
+  margin:2rem 0 .3rem;color:var(--ink)}
+.sub{font-size:.92rem;color:var(--ink-faint);font-style:italic;margin:.1rem 0 1.1rem}
+p{margin:0 0 1.05rem}
+strong{color:var(--ink);font-weight:600}
+em{font-style:italic}
+
+.quote{border-left:3px solid var(--accent);background:var(--surface);
+  padding:1.05rem 1.3rem;margin:1.6rem 0;border-radius:0 4px 4px 0}
+.quote p{font-family:Spectral,Georgia,serif;font-style:italic;font-size:1.08rem;
+  line-height:1.56;color:var(--ink);margin:0}
+.quote cite{display:block;margin-top:.6rem;font-family:"IBM Plex Mono",monospace;
+  font-style:normal;font-size:.72rem;letter-spacing:.1em;color:var(--ink-faint);text-transform:uppercase}
+
+.takeaway{background:var(--accent-wash);border:1px solid var(--frame-soft);
+  border-radius:6px;padding:1.2rem 1.35rem;margin:1.7rem 0}
+.takeaway .tag{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--accent);font-weight:500;display:block;margin-bottom:.5rem}
+.takeaway p:last-child{margin-bottom:0}
+.takeaway ul{margin:.3rem 0 0;padding-left:1.1rem}
+.takeaway li{margin-bottom:.4rem}
+
+ul.plain{padding-left:1.15rem;margin:0 0 1.1rem}
+ul.plain li{margin-bottom:.55rem}
+
+.divider{height:1px;background:var(--frame);margin:2.8rem 0;border:0}
+
+.foot{margin-top:4rem;padding-top:1.6rem;border-top:1px solid var(--frame);
+  font-size:.82rem;color:var(--ink-faint);line-height:1.6}
+.foot a{color:var(--accent)}
+
+.toggle{position:fixed;top:1rem;right:1rem;background:var(--surface);
+  border:1px solid var(--frame);color:var(--ink-soft);border-radius:999px;
+  padding:.4rem .85rem;font-family:"IBM Plex Mono",monospace;font-size:.68rem;
+  letter-spacing:.1em;cursor:pointer;text-transform:uppercase}
+.toggle:hover{color:var(--accent);border-color:var(--accent)}
+
+@media(max-width:600px){.toggle{top:.6rem;right:.6rem}}
+.nav{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-family:"IBM Plex Mono",monospace;font-size:.74rem;letter-spacing:.08em;margin:0 0 2rem}
+.nav a{color:var(--accent);text-decoration:none;border:1px solid var(--frame);border-radius:999px;padding:.35rem .8rem}
+.nav a:hover{border-color:var(--accent)}
+.toc{background:var(--surface);border:1px solid var(--frame);border-radius:6px;padding:1rem 1.3rem;margin:2rem 0}
+.toc ol{margin:.4rem 0 0;padding-left:1.2rem}.toc a{color:var(--ink-soft);text-decoration:none}.toc a:hover{color:var(--accent)}
+</style>
+</head>
+<body>
+<button class="toggle" onclick="var r=document.documentElement;r.setAttribute('data-theme',r.getAttribute('data-theme')==='dark'?'light':'dark')">Sáng / Tối</button>
+<div class="wrap">
+
+  <nav class="nav">
+    <a href="Chuong-04-Bai-11.html">← Bài 11</a>
+    <a href="index.html">Mục lục</a>
+  </nav>
+
+  <header class="hero">
+    <div class="eyebrow">Phụ lục <i>/</i> Poor Charlie's Almanack</div>
+    <h1>Những cuốn sách <em>Charlie Munger</em> đề xuất</h1>
+    <p class="lede">Danh sách sách Munger giới thiệu ở cuối cuốn Almanack — <b>khoa học, tiến hóa, tâm lý, lịch sử, tiểu sử và kinh doanh</b> — đúng tinh thần "mạng lưới mô hình tư duy" đa ngành của ông.</p>
+  </header>
+
+  <p style="margin-top:2.2rem;color:var(--ink-faint);font-size:.9rem;font-style:italic">
+    Nguyên tác chỉ liệt kê tên sách, tác giả và nhà xuất bản, không chia nhóm. Các nhóm chủ đề và phần mô tả ngắn dưới đây do người biên soạn bổ sung để tiện tra cứu.
+  </p>
+
+  <div class="quote">
+    <p>"Cả đời tôi chưa từng biết một người khôn ngoan nào (trên một phạm vi rộng) mà lại không đọc sách liên tục — không một ai. Các con tôi cười tôi: chúng nghĩ tôi là một cuốn sách thò ra hai cái chân."</p>
+    <cite>Charlie Munger</cite>
+  </div>
+
+  <!-- ===================== 1 ===================== -->
+  <h2><span class="num">Nhóm 1</span>Khoa học, hệ phức hợp và khí hậu</h2>
+  <p class="sub">Những mô hình nền tảng từ vật lý và khoa học Trái Đất</p>
+
+  <h3>Deep Simplicity: Bringing Order to Chaos and Complexity</h3>
+  <p><strong>John Gribbin</strong> — Random House (2005). Giải thích bằng ngôn ngữ phổ thông lý thuyết hỗn loạn và hệ phức hợp: các quy luật đơn giản có thể sinh ra trật tự và sự phức tạp như thế nào. Hợp với mối quan tâm của Munger đến "các hệ thống thích nghi phức tạp" và các ý tưởng lớn của vật lý.</p>
+
+  <h3>Ice Age</h3>
+  <p><strong>John &amp; Mary Gribbin</strong> — Barnes &amp; Noble (2002). Câu chuyện khoa học về các kỷ băng hà: cách con người phát hiện ra chúng và các chu kỳ thiên văn chi phối khí hậu Trái Đất. Một ví dụ về cách khoa học xây dựng lý thuyết từ bằng chứng qua nhiều thế hệ.</p>
+
+  <h3>A Matter of Degrees: What Temperature Reveals About the Past and Future of Our Species, Planet, and Universe</h3>
+  <p><strong>Gino Segre</strong> — Viking Books (2002). Nhà vật lý dùng khái niệm nhiệt độ làm sợi chỉ xuyên suốt, nối nhiệt động lực học, sinh học, khí hậu và vũ trụ học. Đúng kiểu tư duy liên ngành Munger đề cao: một ý tưởng lớn soi sáng nhiều lĩnh vực.</p>
+
+  <h3>Three Scientists and Their Gods: Looking for Meaning in an Age of Information</h3>
+  <p><strong>Robert Wright</strong> — Harper Collins Publishers (1989). Chân dung ba nhà khoa học (Edward Fredkin, E. O. Wilson, Kenneth Boulding) và các ý tưởng về thông tin, tiến hóa, hệ thống mà họ theo đuổi. Cho thấy những bộ óc lớn kết nối các ngành để tìm ý nghĩa — điều Munger luôn khuyến khích.</p>
+
+  <div class="takeaway">
+    <span class="tag">Vì sao nhóm này quan trọng</span>
+    <p>Munger luôn nói các ý tưởng lớn của khoa học "gánh 95% trọng tải". Nhóm sách này cung cấp những mô hình nền như hệ phức hợp, nhiệt động lực học và phương pháp khoa học.</p>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ===================== 2 ===================== -->
+  <h2><span class="num">Nhóm 2</span>Tiến hóa, sinh học và bản chất con người</h2>
+  <p class="sub">Hiểu con người như một sinh vật được tiến hóa định hình</p>
+
+  <h3>The Selfish Gene</h3>
+  <p><strong>Richard Dawkins</strong> — Oxford University Press (1990). Trình bày tiến hóa từ góc nhìn của gen: hành vi của sinh vật, kể cả lòng vị tha, có thể hiểu như chiến lược giúp gen tồn tại. Một mô hình mạnh để hiểu động cơ và hành vi, hợp với lối nhìn Darwin mà Munger đề cao.</p>
+
+  <h3>Genome: The Autobiography of a Species in 23 Chapters</h3>
+  <p><strong>Matt Ridley</strong> — Harper Collins Publishers (2000). Mỗi chương ứng với một cặp nhiễm sắc thể, kể những điều gen tiết lộ về lịch sử, bệnh tật, trí tuệ và hành vi con người. Một nhập môn di truyền học dễ đọc, bổ sung kiến thức sinh học nền tảng.</p>
+
+  <h3>The Third Chimpanzee: The Evolution and Future of the Human Animal</h3>
+  <p><strong>Jared M. Diamond</strong> — Perennial (1992). Xem con người như "loài tinh tinh thứ ba", lý giải ngôn ngữ, nghệ thuật, nông nghiệp, cả xu hướng chiến tranh và hủy hoại môi trường từ góc độ tiến hóa. Hợp với niềm tin của Munger rằng muốn hiểu hành vi phải hiểu gốc rễ sinh học.</p>
+
+  <h3>Guns, Germs, and Steel: The Fates of Human Societies</h3>
+  <p><strong>Jared M. Diamond</strong> — W. W. Norton &amp; Company. Lý giải vì sao một số xã hội chinh phục được xã hội khác bằng địa lý, cây trồng, vật nuôi và dịch bệnh thay vì khác biệt chủng tộc. Một ví dụ mẫu mực về việc phối hợp sinh học, địa lý và lịch sử để trả lời câu hỏi lớn.</p>
+
+  <div class="takeaway">
+    <span class="tag">Vì sao nhóm này quan trọng</span>
+    <p>Munger xem sinh học tiến hóa là nền của tâm lý học; nhiều "khuynh hướng" trong bài nói về tâm lý lệch lạc của ông bắt nguồn từ đây.</p>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ===================== 3 ===================== -->
+  <h2><span class="num">Nhóm 3</span>Tâm lý học, thuyết phục và đàm phán</h2>
+  <p class="sub">Công cụ để hiểu và tác động đến hành vi con người</p>
+
+  <h3>Influence: The Psychology of Persuasion</h3>
+  <p><strong>Robert B. Cialdini</strong> — Perennial Currents (1998). Phân tích sáu nguyên tắc tâm lý khiến người ta nói "có": đáp lễ, cam kết và nhất quán, bằng chứng xã hội, thiện cảm, uy quyền, khan hiếm. Munger đánh giá rất cao cuốn này; nó là một nguồn chính cho bài "Tâm lý học về sự phán đoán sai lầm của con người".</p>
+
+  <h3>Getting to Yes: Negotiating Agreement Without Giving In</h3>
+  <p><strong>Roger Fisher, William Ury và Bruce Patton</strong> — Penguin Books. Phương pháp đàm phán dựa trên lợi ích thay vì lập trường, tìm phương án đôi bên cùng có lợi và dùng tiêu chí khách quan. Gần với lời khuyên "hãy viện đến lợi ích" và tinh thần "xứng đáng với điều mình muốn" của Munger.</p>
+
+  <hr class="divider">
+
+  <!-- ===================== 4 ===================== -->
+  <h2><span class="num">Nhóm 4</span>Lịch sử, kinh tế và xã hội</h2>
+  <p class="sub">Vì sao các quốc gia giàu lên, và giới hạn của tăng trưởng</p>
+
+  <h3>The Wealth and Poverty of Nations: Why Some Are So Rich and Some So Poor</h3>
+  <p><strong>David S. Landes</strong> — W. W. Norton &amp; Company (1998). Nhà sử học kinh tế lý giải sự giàu nghèo của các quốc gia, nhấn mạnh vai trò của văn hóa, thể chế và tri thức. Phù hợp với hứng thú của Munger về những yếu tố phi kinh tế đứng sau thịnh vượng.</p>
+
+  <h3>How the Scots Invented the Modern World: The True Story of How Western Europe's Poorest Nation Created Our World &amp; Everything in It</h3>
+  <p><strong>Arthur Herman</strong> — Three Rivers Press (2002). Kể về thời Khai sáng Scotland và những nhân vật như Adam Smith, David Hume, James Watt đã góp phần định hình kinh tế, khoa học và tư tưởng hiện đại. Một minh chứng cho sức mạnh của giáo dục và văn hóa coi trọng tri thức.</p>
+
+  <h3>Living Within Limits: Ecology, Economics, and Population Taboos</h3>
+  <p><strong>Garrett Hardin</strong> — Oxford University Press (1995). Tác giả của khái niệm "bi kịch của mảnh đất công" bàn về dân số, sinh thái và những giới hạn mà kinh tế học thường bỏ qua. Munger quý Hardin vì lối tư duy tỉnh táo, kết hợp sinh thái học với kinh tế và hỏi "rồi sau đó thì sao?".</p>
+
+  <hr class="divider">
+
+  <!-- ===================== 5 ===================== -->
+  <h2><span class="num">Nhóm 5</span>Tiểu sử và tự truyện</h2>
+  <p class="sub">"Kết bạn với những người vĩ đại đã khuất"</p>
+
+  <h3>The Autobiography of Benjamin Franklin</h3>
+  <p><strong>Benjamin Franklin</strong> — Yale Nota Bene (2003). Tự truyện của người mà Munger ngưỡng mộ nhất: từ thợ in tự học thành nhà khoa học, nhà ngoại giao, kèm phương pháp rèn luyện đức tính của ông. Chính cuốn Almanack này lấy cảm hứng từ <em>Poor Richard's Almanack</em> của Franklin.</p>
+
+  <h3>Titan: The Life of John D. Rockefeller Sr.</h3>
+  <p><strong>Ron Chernow</strong> — Vintage (2004). Tiểu sử đồ sộ của nhà sáng lập Standard Oil, với cả tài kinh doanh lẫn những mặt tối trong phương pháp và cuộc đời ông. Một bài học về chiến lược, quy mô và đạo đức kinh doanh.</p>
+
+  <h3>Andrew Carnegie</h3>
+  <p><strong>Joseph Frazier Wall</strong> — Oxford University Press (1970). Tiểu sử chi tiết của vua thép từ cậu bé nhập cư nghèo đến nhà từ thiện lớn. Hợp với niềm say mê tiểu sử của Munger và quan niệm dùng của cải để phục vụ xã hội.</p>
+
+  <h3>Models of My Life</h3>
+  <p><strong>Herbert A. Simon</strong> — The MIT Press (1996). Tự truyện của nhà khoa học đoạt giải Nobel kinh tế, người đi qua kinh tế học, tâm lý học nhận thức, khoa học máy tính và trí tuệ nhân tạo. Một hình mẫu sống của tư duy đa ngành.</p>
+
+  <hr class="divider">
+
+  <!-- ===================== 6 ===================== -->
+  <h2><span class="num">Nhóm 6</span>Kinh doanh, đầu tư và tài chính</h2>
+  <p class="sub">Từ triết lý đầu tư tập trung đến mặt tối của Phố Wall</p>
+
+  <h3>The Warren Buffett Portfolio: Mastering the Power of the Focus Investment Strategy</h3>
+  <p><strong>Robert G. Hagstrom</strong> — Wiley (2000). Giải thích chiến lược "đầu tư tập trung" — nắm ít cổ phiếu, hiểu sâu, giữ lâu — kèm cơ sở toán học và xác suất. Phản ánh trực tiếp cách Munger và Buffett đầu tư.</p>
+
+  <h3>F.I.A.S.C.O.: The Inside Story of a Wall Street Trader</h3>
+  <p><strong>Frank Partnoy</strong> — Penguin Books (1999). Hồi ký của một người bán sản phẩm phái sinh ở Morgan Stanley, phơi bày văn hóa và động cơ khuyến khích lệch lạc ở Phố Wall. Minh họa sinh động những gì Munger cảnh báo về "perverse incentives".</p>
+
+  <h3>Only the Paranoid Survive</h3>
+  <p><strong>Andy Grove</strong> — Currency (1996). Cựu CEO Intel bàn về "điểm uốn chiến lược" — những thay đổi có thể giết chết một doanh nghiệp — và cách nhận ra để ứng phó kịp thời. Gần với tinh thần "luôn dự liệu rắc rối" của Munger.</p>
+
+  <hr class="divider">
+
+  <!-- ===================== 7 ===================== -->
+  <h2><span class="num">Nhóm 7</span>Thêm vài cuốn do người biên tập đề xuất</h2>
+  <p class="sub">Không phải danh sách của Munger, mà là lựa chọn của biên tập viên cuốn Almanack</p>
+
+  <h3>Les Schwab: Pride in Performance</h3>
+  <p><strong>Les Schwab</strong> — Pacific Northwest Books (1986). Tự truyện của người sáng lập chuỗi cửa hàng lốp xe Les Schwab, nổi tiếng với dịch vụ khách hàng và chế độ chia lợi nhuận cho nhân viên. Một ví dụ về động cơ khuyến khích được thiết kế đúng.</p>
+
+  <h3>Men and Rubber: The Story of Business</h3>
+  <p><strong>Harvey S. Firestone</strong> — Kessinger Publishing (2003). Người sáng lập hãng lốp Firestone kể lại hành trình xây dựng doanh nghiệp và những nguyên tắc kinh doanh của mình.</p>
+
+  <h3>Men to Match My Mountains: The Opening of the Far West, 1840–1900</h3>
+  <p><strong>Irving Stone</strong> — Book Sales (2001). Lịch sử khai phá miền Viễn Tây nước Mỹ qua những con người can đảm và tháo vát đã chinh phục nó.</p>
+
+  <hr class="divider">
+
+  <!-- ===================== 8 ===================== -->
+  <h2><span class="num">Khép lại</span>Lời cuối của cuốn Almanack</h2>
+
+  <p>Quanh danh sách sách, cuốn Almanack khép lại bằng vài ghi chú ngắn: Munger nhắc lại niềm tin rằng cách ông trình bày tâm lý học hữu ích hơn giáo trình thông thường; một câu hỏi cuối mà ông vui vẻ từ chối trả lời chi tiết; và lời tri ân hình mẫu của cuốn sách, <em>Poor Richard's Almanack</em> của Benjamin Franklin.</p>
+
+  <nav class="nav" style="margin-top:3rem">
+    <a href="Chuong-04-Bai-11.html">← Bài 11</a>
+    <a href="index.html">Mục lục</a>
+  </nav>
+
+  <footer class="foot">
+    <p><strong>Nguồn:</strong> Poor Charlie's Almanack — The Wit and Wisdom of Charles T. Munger, phần "Charlie Munger's Recommended Books" (trang 613–618).</p>
+    <p>Bản tiếng Việt này là <strong>tóm lược và diễn giải</strong>, phục vụ mục đích đọc hiểu nội bộ; không phải bản dịch nguyên văn. Tên sách, tác giả và nhà xuất bản lấy theo nguyên tác; phần mô tả nội dung dựa trên hiểu biết chung về từng cuốn sách. Các câu trong khung trích dẫn là những đoạn trích ngắn được dịch sát từ nguyên tác.</p>
+  </footer>
+
+</div>
+</body>
+</html>

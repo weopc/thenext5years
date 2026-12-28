@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chương 4 · Bài 3 — Minh triết thế gian sơ đẳng, nhìn lại (Stanford Law School, 1996)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --ground:#E6E9E4; --surface:#EFF1ED; --frame:#C3CBC4; --frame-soft:#D6DCD6;
+  --ink:#1F2A2E; --ink-soft:#4C5A5E; --ink-faint:#78868A;
+  --accent:#2E6B5E; --accent-wash:#DCE6E0; --brass:#836D1C; --brass-wash:#E9E5D1;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ground:#141A1C; --surface:#1C2427; --frame:#33403F; --frame-soft:#26312F;
+  --ink:#DCE2DE; --ink-soft:#A3B0AD; --ink-faint:#78857F;
+  --accent:#63B29C; --accent-wash:#1E2E2B; --brass:#C9A94A; --brass-wash:#2A2718;
+}}
+:root[data-theme="dark"]{
+  --ground:#141A1C; --surface:#1C2427; --frame:#33403F; --frame-soft:#26312F;
+  --ink:#DCE2DE; --ink-soft:#A3B0AD; --ink-faint:#78857F;
+  --accent:#63B29C; --accent-wash:#1E2E2B; --brass:#C9A94A; --brass-wash:#2A2718;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);
+  font-family:"Be Vietnam Pro",system-ui,-apple-system,sans-serif;font-weight:300;
+  line-height:1.72;-webkit-font-smoothing:antialiased;}
+.wrap{max-width:52rem;margin:0 auto;padding:clamp(2rem,5vw,4rem) clamp(1.1rem,4vw,2.2rem) 5rem}
+
+.eyebrow{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.72rem;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--accent);
+  display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.1rem}
+.eyebrow i{color:var(--ink-faint);font-style:normal}
+h1{font-family:Spectral,Georgia,serif;font-weight:700;
+  font-size:clamp(2.1rem,6vw,3.4rem);line-height:1.06;letter-spacing:-.02em;
+  margin:0 0 1rem;text-wrap:balance}
+h1 em{font-style:italic;font-weight:400;color:var(--accent)}
+.lede{font-family:Spectral,Georgia,serif;font-size:clamp(1.08rem,2.3vw,1.3rem);
+  line-height:1.6;color:var(--ink-soft);margin:0;max-width:40ch}
+.lede b{color:var(--ink);font-weight:600}
+.hero{padding-bottom:2rem;border-bottom:1px solid var(--frame)}
+
+h2{font-family:Spectral,Georgia,serif;font-weight:600;font-size:clamp(1.5rem,3.4vw,1.9rem);
+  letter-spacing:-.01em;margin:3.4rem 0 .4rem;line-height:1.18}
+h2 .num{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--brass);
+  letter-spacing:.12em;display:block;margin-bottom:.35rem;font-weight:500}
+h3{font-family:Spectral,Georgia,serif;font-weight:600;font-size:1.18rem;
+  margin:2rem 0 .3rem;color:var(--ink)}
+.sub{font-size:.92rem;color:var(--ink-faint);font-style:italic;margin:.1rem 0 1.1rem}
+p{margin:0 0 1.05rem}
+strong{color:var(--ink);font-weight:600}
+em{font-style:italic}
+
+.quote{border-left:3px solid var(--accent);background:var(--surface);
+  padding:1.05rem 1.3rem;margin:1.6rem 0;border-radius:0 4px 4px 0}
+.quote p{font-family:Spectral,Georgia,serif;font-style:italic;font-size:1.08rem;
+  line-height:1.56;color:var(--ink);margin:0}
+.quote cite{display:block;margin-top:.6rem;font-family:"IBM Plex Mono",monospace;
+  font-style:normal;font-size:.72rem;letter-spacing:.1em;color:var(--ink-faint);text-transform:uppercase}
+
+.takeaway{background:var(--accent-wash);border:1px solid var(--frame-soft);
+  border-radius:6px;padding:1.2rem 1.35rem;margin:1.7rem 0}
+.takeaway .tag{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--accent);font-weight:500;display:block;margin-bottom:.5rem}
+.takeaway p:last-child{margin-bottom:0}
+.takeaway ul{margin:.3rem 0 0;padding-left:1.1rem}
+.takeaway li{margin-bottom:.4rem}
+
+ul.plain{padding-left:1.15rem;margin:0 0 1.1rem}
+ul.plain li{margin-bottom:.55rem}
+
+.divider{height:1px;background:var(--frame);margin:2.8rem 0;border:0}
+
+.foot{margin-top:4rem;padding-top:1.6rem;border-top:1px solid var(--frame);
+  font-size:.82rem;color:var(--ink-faint);line-height:1.6}
+.foot a{color:var(--accent)}
+
+.toggle{position:fixed;top:1rem;right:1rem;background:var(--surface);
+  border:1px solid var(--frame);color:var(--ink-soft);border-radius:999px;
+  padding:.4rem .85rem;font-family:"IBM Plex Mono",monospace;font-size:.68rem;
+  letter-spacing:.1em;cursor:pointer;text-transform:uppercase}
+.toggle:hover{color:var(--accent);border-color:var(--accent)}
+
+@media(max-width:600px){.toggle{top:.6rem;right:.6rem}}
+.nav{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-family:"IBM Plex Mono",monospace;font-size:.74rem;letter-spacing:.08em;margin:0 0 2rem}
+.nav a{color:var(--accent);text-decoration:none;border:1px solid var(--frame);border-radius:999px;padding:.35rem .8rem}
+.nav a:hover{border-color:var(--accent)}
+.toc{background:var(--surface);border:1px solid var(--frame);border-radius:6px;padding:1rem 1.3rem;margin:2rem 0}
+.toc ol{margin:.4rem 0 0;padding-left:1.2rem}.toc a{color:var(--ink-soft);text-decoration:none}.toc a:hover{color:var(--accent)}
+</style>
+</head>
+
+  <nav class="nav">
+    <a href="Chuong-01.html">← Chương 1</a>
+    <a href="index.html">Mục lục</a>
+    <a href="Chuong-03.html">Tiếp: Chương 3 →</a>
+  </nav>
+
+  <header class="hero">
+    <div class="eyebrow">Trí Tuệ &amp; Minh Triết Của Charlie Munger <i>/</i> Poor Charlie's Almanack</div>
+    <h1>Chương 2 — Cách Munger <em>tiếp cận</em> cuộc sống, học tập và ra quyết định</h1>
+    <p class="lede">"Hãy lấy một ý tưởng đơn giản và <b>nghiêm túc với nó</b>." Mạng lưới mô hình tư duy, kỷ luật chờ cơ hội, quy trình thẩm định và sự chính trực.</p>
+  </header>
+
+  <p style="margin-top:2.2rem;color:var(--ink-faint);font-size:.9rem;font-style:italic">
+    Bản <strong style="color:var(--ink-soft)">tóm lược và diễn giải tiếng Việt</strong>, kèm vài câu trích ngắn; không phải bản dịch nguyên văn.
+  </p>
+
+  <div class="toc">
+    <strong>Nội dung chương</strong>
+    <ol>
+      <li><a href="#mo-dau">Người thầy Franklin và mục đích của chương</a></li>
+      <li><a href="#mo-hinh">Phương pháp "đa mô hình tư duy"</a></li>
+      <li><a href="#ky-luat">Kỷ luật và kiên nhẫn: vùng đánh 77 ô của Ted Williams</a></li>
+      <li><a href="#tranh-sai">Biết tránh trước khi hành động: tư duy ngược và tâm lý học</a></li>
+      <li><a href="#quy-trinh">Quy trình thẩm định đầu tư của Munger</a></li>
+      <li><a href="#gia-tri">Giá là thứ bạn trả, giá trị là thứ bạn nhận</a></li>
+      <li><a href="#checklist">Danh mục kiểm tra các nguyên tắc đầu tư</a></li>
+      <li><a href="#tong-ket">Charlie tự tổng kết</a></li>
+      <li><a href="#trung-thuc">Trung thực là chính sách tốt nhất</a></li>
+      <li><a href="#khong-them">"Tôi không có gì để nói thêm…"</a></li>
+    </ol>
+  </div>
+
+  <h2 id="mo-dau"><span class="num">Phần 1 · Dẫn nhập</span>Người thầy Franklin và mục đích của chương</h2>
+  <p>Benjamin Franklin, người hùng của Munger, tự học mà thành công ở báo chí, khoa học, ngoại giao, phát minh. Munger cũng tự học và rèn bốn phẩm chất: <strong>chuẩn bị, kiên nhẫn, kỷ luật, khách quan</strong>. Đầu tư giỏi chỉ là sản phẩm phụ của lối sống ấy. Buffett nói Charlie "nhìn ra mọi điểm yếu thực sự trong sáu mươi giây".</p>
+  <p>Chương này không phải cẩm nang "làm thế nào", mà là phác thảo "ông có vẻ làm thế nào"; lời khuyên cụ thể nằm ở các phần Mungerisms và Mười một bài nói.</p>
+  <div class="takeaway">
+    <span class="tag">Bài học cốt lõi — Phần 1</span>
+    <ul>
+      <li>Thành công đầu tư là hệ quả của cách sống có tổ chức.</li>
+      <li>Tự học suốt đời có thể đưa một người tới trình độ bậc thầy ở nhiều lĩnh vực.</li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <h2 id="mo-hinh"><span class="num">Phần 2 · Phân tích kinh doanh</span>Phương pháp "đa mô hình tư duy"</h2>
+  <div class="quote">
+    <p>"Với người cầm búa, cả thế giới trông như cái đinh. Đó là cách xử lý vấn đề ngu ngốc."</p>
+    <cite>Charlie Munger</cite>
+  </div>
+
+  <h3>Phân tích cả "hệ sinh thái"</h3>
+  <p>Munger không chỉ đọc số liệu tài chính mà xét cả doanh nghiệp lẫn môi trường quanh nó. Công cụ là <strong>đa mô hình tư duy (multiple mental models)</strong>, chừng một trăm mô hình lấy từ lịch sử, tâm lý, toán, kỹ thuật, sinh học, vật lý, hóa học, thống kê, kinh tế, đan thành một <strong>mạng lưới (latticework)</strong>. Lý do: hệ thống nào cũng do nhiều yếu tố chi phối, nên phải dùng nhiều lăng kính mới hiểu được. Các mô hình then chốt:</p>
+  <ul class="plain">
+    <li><strong>Dự phòng (redundancy/backup)</strong> — kỹ thuật: luôn có lớp an toàn thứ hai.</li>
+    <li><strong>Lãi kép (compound interest)</strong> — toán: tăng trưởng tích lũy theo thời gian.</li>
+    <li><strong>Điểm gãy, điểm bùng phát, tự xúc tác (breakpoint, tipping point, autocatalysis)</strong> — vật lý, hóa học: thay đổi nhỏ vượt ngưỡng gây biến đổi lớn.</li>
+    <li><strong>Tổng hợp Darwin hiện đại</strong> — sinh học: cạnh tranh, thích nghi, sinh tồn.</li>
+    <li><strong>Sai lệch nhận thức (cognitive misjudgment)</strong> — tâm lý học: những cách bộ não phán đoán sai.</li>
+  </ul>
+  <p>Nhìn đa chiều giúp phát hiện <strong>hiệu ứng bậc hai</strong> (lan tỏa, gợn sóng) mà phân tích đơn ngành bỏ sót.</p>
+
+  <h3>Hiệu ứng Lollapalooza và sự đánh đổi</h3>
+  <p>Khi nhiều lực cùng chiều, kết quả không còn là phép cộng mà như <strong>khối lượng tới hạn</strong>: vượt ngưỡng thì bùng nổ, chưa tới thì chẳng có gì. Munger gọi đó là <strong>hiệu ứng Lollapalooza</strong>. Nhưng thường các lực lại xung đột, nên phải biết tư duy theo <strong>đánh đổi (trade-offs)</strong>; ai không làm được điều đó, theo ông, là mối nguy khi cần suy nghĩ nghiêm túc.</p>
+
+  <h3>Tự xây hệ thống, ít giao dịch</h3>
+  <p>Trường lớp không dạy về sự phi lý tràn lan trong kinh doanh, nên Munger tự học, như cô Gà Mái Đỏ: "Vậy tôi sẽ tự làm." (Bill Gross của PIMCO cũng xem sách sử giá trị hơn sách đầu tư.) Ông chưa từng học khóa nào về kinh tế, tâm lý hay kinh doanh, vậy mà tâm lý học là nền móng hệ thống của ông. Vẻ "đơn giản" trong nhận định của ông chỉ có được sau cả đời tích lũy khả năng <strong>nhận diện khuôn mẫu</strong>.</p>
+  <p>Hệ quả là ông rất ít mua bán: cả sự nghiệp chỉ cần vài quyết định đúng, cược lớn rồi giữ lâu. Kiểu <strong>"đầu tư ngồi yên"</strong> này tốn ít phí môi giới, ít phải nghe chuyện nhảm, lại được lợi thuế. Ông coi ba công ty là đủ đa dạng hóa. Ít ai bắt chước được vì cách này quá khó, và vì phải chịu trông như kẻ ngốc khi đi ngược đám đông. Munger không cố tình ngược đời, ông chỉ tin vào phán đoán của mình. Tính khí "sói đơn độc" này có lẽ một phần là bẩm sinh.</p>
+  <div class="takeaway">
+    <span class="tag">Bài học cốt lõi — Phần 2</span>
+    <ul>
+      <li>Học ý tưởng lớn của nhiều ngành và dùng chúng thường xuyên.</li>
+      <li>Tìm hiệu ứng bậc hai, Lollapalooza; luôn cân nhắc đánh đổi.</li>
+      <li>Trường không dạy thì tự học.</li>
+      <li>Ít quyết định, cược lớn, giữ lâu, tin phán đoán của mình.</li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <h2 id="ky-luat"><span class="num">Phần 3 · Kỷ luật</span>Kỷ luật và kiên nhẫn: vùng đánh 77 ô của Ted Williams</h2>
+  <div class="quote">
+    <p>"Phải có bản lĩnh mới ngồi yên với cả đống tiền mặt mà không làm gì."</p>
+    <cite>Charlie Munger</cite>
+  </div>
+  <p>Ted Williams, cầu thủ bóng chày duy nhất đạt tỷ lệ đánh .400 trong bảy thập kỷ, chia vùng đánh thành 77 ô và chỉ vung gậy với bóng rơi vào ô tốt nhất. Đầu tư cũng vậy: cơ hội được ném tới liên tục và bạn không bắt buộc phải đánh. Hãy đợi <strong>"cú ném béo bở" (fat pitch)</strong> rồi vung hết sức. Có hai lỗi: <strong>vung quá thường xuyên</strong>, và gặp cơ hội lớn mà <strong>không dám dồn vốn</strong>.</p>
+  <p>Buffett gợi ý hãy tưởng tượng mình có một <strong>tấm thẻ chỉ 20 lỗ đục</strong> cho cả đời đầu tư. Khi đó ai cũng sẽ cân nhắc kỹ và dồn tiền vào điều đã nghiền ngẫm.</p>
+  <div class="takeaway">
+    <span class="tag">Bài học cốt lõi — Phần 3</span>
+    <ul>
+      <li>Bỏ qua hầu hết cơ hội là bình thường.</li>
+      <li>Chỉ hành động khi cơ hội rơi đúng sở trường, và khi đó hãy cược lớn.</li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <h2 id="tranh-sai"><span class="num">Phần 4 · Tránh sai lầm</span>Biết tránh trước khi hành động: tư duy ngược và tâm lý học</h2>
+  <p>Được hỏi bí quyết sống, Munger đùa: đừng dùng cocaine, đừng đua với tàu hỏa. Câu đùa phản ánh đúng phương pháp của ông: <strong>xác định điều cần tránh trước</strong>, loại bỏ phần "bàn cờ" vô vọng để dồn sức cho phần đáng giá.</p>
+  <div class="quote">
+    <p>"Tôi chỉ muốn biết mình sẽ chết ở đâu, để không bao giờ đến đó."</p>
+    <cite>Charlie Munger</cite>
+  </div>
+  <p>Đơn giản hóa nhưng tránh <strong>"ganh tị với vật lý" (physics envy)</strong>, tức là ép hệ phức tạp như kinh tế vào công thức kiểu Newton. Theo Einstein, hãy đơn giản nhất có thể, nhưng không hơn. Ông cũng cảnh giác với việc tin chắc hành động của mình lợi nhiều hơn hại trong một hệ mà mọi thứ tương tác nhau.</p>
+  <p>Từ Benjamin Graham, ông học hình ảnh <strong>Ông Thị Trường (Mr. Market)</strong>, khi tỉnh khi điên, nên phải tự định giá. Vì người giỏi cũng ra quyết định phi lý, Munger dùng <strong>phân tích hai lớp</strong>: (1) lợi ích và xác suất thực, xét thuần lý trí như chơi bridge; (2) những thiên kiến tiềm thức có thể dẫn tới kết luận sai.</p>
+  <div class="takeaway">
+    <span class="tag">Bài học cốt lõi — Phần 4</span>
+    <ul>
+      <li>Đảo ngược: tìm điều cần tránh trước.</li>
+      <li>Đừng ép hệ phức tạp vào công thức giả tạo.</li>
+      <li>Luôn phân tích cả lý trí lẫn tâm lý.</li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <h2 id="quy-trinh"><span class="num">Phần 5 · Thẩm định</span>Quy trình thẩm định đầu tư của Munger</h2>
+  <p>Ý tưởng số một của ông: xem cổ phiếu là <strong>quyền sở hữu doanh nghiệp</strong>, đánh giá độ bền qua lợi thế cạnh tranh, mua khi dòng tiền chiết khấu lớn hơn giá trả, và chỉ cược khi tỷ lệ cược nghiêng về mình.</p>
+
+  <h3>Sàng lọc: ba giỏ</h3>
+  <p>Như lời Thomas Watson (IBM), "tôi không phải thiên tài, tôi giỏi vài chỗ và ở quanh đó", Munger ở trong <strong>vòng tròn năng lực (circle of competence)</strong>. Mọi ứng viên rơi vào một trong ba giỏ: <strong>Có</strong> (doanh nghiệp dễ hiểu, vị thế thống trị, bền trong mọi điều kiện), <strong>Không</strong> (như IPO được quảng bá rầm rộ), và <strong>Quá khó</strong> (như dược phẩm, công nghệ). Thay vì "đãi cát tìm vàng", ông tìm những thỏi vàng lớn nằm ngay trước mắt. Ông xét cả yếu tố khó đo, và nhớ rằng đôi khi một yếu tố được đẩy tới cực điểm có thể quyết định tất cả, như sự chuyên môn hóa của Costco.</p>
+
+  <h3>Xác định vòng tròn năng lực của bạn</h3>
+  <p>Giai thoại tài xế của Max Planck thuộc lòng bài giảng nhưng bí khi bị hỏi khó cho thấy: nếu không trả lời được câu hỏi tiếp theo, bạn chưa thật sự hiểu và đang ở ngoài vòng tròn năng lực.</p>
+
+  <h3>Warren và Charlie về "con hào"</h3>
+  <p>Tiêu chí hàng đầu là <strong>con hào (moat)</strong>, tức lợi thế khó vượt qua và được nới rộng mỗi năm. Hào mong manh thì bỏ qua. Munger tán thành ngắn gọn: "Làm sao nói hay hơn được?"</p>
+
+  <h3>Vượt khỏi báo cáo tài chính</h3>
+  <p>Báo cáo chỉ là điểm xuất phát để tính <strong>giá trị nội tại</strong>. Ông xét thêm:</p>
+  <ul class="plain">
+    <li>Pháp lý, quan hệ lao động, nhà cung cấp, khách hàng; tác động công nghệ; môi trường.</li>
+    <li>Sức mạnh định giá, khả năng mở rộng, điểm mạnh yếu cạnh tranh.</li>
+    <li>Rủi ro ẩn: tìm doanh nghiệp ít rủi ro và rủi ro dễ hiểu.</li>
+    <li>Tự điều chỉnh số liệu: dòng tiền thực của chủ sở hữu, tồn kho, tài sản cố định, goodwill hay bị thổi phồng; chi phí quyền chọn cổ phiếu, hưu trí, y tế hưu trí; cả bên nợ, khi tiền <strong>thả nổi bảo hiểm (float)</strong> có thể coi là tài sản.</li>
+    <li>Ban lãnh đạo có năng lực, đáng tin và vì cổ đông không, hay tăng trưởng vì cái tôi.</li>
+    <li>Độ bền lợi thế trước <strong>sự hủy diệt cạnh tranh</strong>, vì ít doanh nghiệp sống qua nhiều thế hệ.</li>
+  </ul>
+  <div class="quote">
+    <p>"Một doanh nghiệp tuyệt vời ở giá hợp lý tốt hơn một doanh nghiệp bình thường ở giá tuyệt vời."</p>
+    <cite>Charlie Munger</cite>
+  </div>
+  <p>Chính ý này đưa Buffett từ lối Graham thuần túy sang các doanh nghiệp như Washington Post, Coca-Cola, Gillette. Sau phân tích, những chi tiết vụn bị gạt đi; quyết định cuối mang tính triết học hơn toán học, là một <strong>"cảm giác"</strong> dựa trên kinh nghiệm.</p>
+
+  <h3>Trước khi bóp cò</h3>
+  <p>Với trường hợp sát nút, Munger rà thêm một danh mục: giá và thanh khoản lúc này ra sao, thời điểm công bố thông tin có nhạy cảm không, có đường thoát không, có cách dùng vốn tốt hơn không, vốn sẵn có hay phải vay, và chi phí cơ hội là bao nhiêu. Phần lớn thời gian là học và nghĩ chứ không giao dịch.</p>
+
+  <h3>Chơi ván bài cho đúng</h3>
+  <p>Như kỳ thủ bridge Richard Zeckhauser, ông chấm điểm mình theo <strong>chất lượng quyết định</strong>, không theo kết quả. Kết quả xấu do ngoại cảnh thì tha thứ được, còn chuẩn bị cẩu thả thì không. Hãy nhìn sân đấu, đừng nhìn bảng tỷ số. Khi hành động, ông cược lớn và dứt khoát, không mở "vị thế thăm dò": <strong>kiên nhẫn tột độ, quyết đoán tột độ</strong>, dựa trên khả năng tự đánh giá khách quan. Câu hỏi tự vấn: giá đủ thấp chưa, ban lãnh đạo có đáng tin, rẻ vì lý do gì, điều gì có thể hỏng?</p>
+
+  <h3>Doanh nghiệp tuyệt vời theo Munger</h3>
+  <p>Những cuốn sách ông giới thiệu (<em>Guns, Germs, and Steel</em>, <em>The Selfish Gene</em>, <em>Ice Age</em>, <em>Darwin's Blind Spot</em>) đều bàn vì sao có thực thể sống sót trước cạnh tranh: hoặc <strong>cạnh tranh giỏi hơn</strong>, hoặc <strong>hợp tác giỏi hơn</strong>. Ông còn xét những yếu tố ít ai để ý: <strong>chuyển hóa</strong> (nhiệt động học gặp kinh tế, như giấy và dầu thành tờ báo trước cửa), <strong>động cơ khuyến khích</strong> cùng áp lực hành vi chúng tạo ra, và <strong>tính bền vững</strong>, tức cuộc giằng co giữa con hào và lực tàn phá.</p>
+  <div class="takeaway">
+    <span class="tag">Bài học cốt lõi — Phần 5</span>
+    <ul>
+      <li>Ba giỏ Có, Không, Quá khó; ở trong vòng tròn năng lực.</li>
+      <li>Con hào phải bền và rộng thêm.</li>
+      <li>Báo cáo chỉ là điểm xuất phát; đánh giá cả con người.</li>
+      <li>Doanh nghiệp tuyệt vời ở giá hợp lý.</li>
+      <li>Chấm điểm theo quyết định, không theo kết quả.</li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <h2 id="gia-tri"><span class="num">Phần 6 · Giá và giá trị</span>Giá là thứ bạn trả, giá trị là thứ bạn nhận</h2>
+  <p>Mỹ mua Louisiana năm 1803 (15 triệu đô, khoảng 2,9 xu một mẫu Anh) và Alaska năm 1867 (7,2 triệu đô, khoảng 2,5 xu một mẫu Anh). Thương vụ Alaska từng bị chế giễu là "Seward's Folly", nhưng giá ấy chỉ tương đương 1,67 tỷ đô năm 2006, quá rẻ so với dầu mỏ, khoáng sản và lợi thế chiến lược thu được. Buffett nhắc rằng giá trị là tổng dòng tiền tương lai chiết khấu về hiện tại, và P/E thôi không đủ. Munger thêm: mỗi công ty cần checklist và mô hình riêng, và bạn phải tự rút ra.</p>
+  <div class="takeaway">
+    <span class="tag">Bài học cốt lõi — Phần 6</span>
+    <ul>
+      <li>Thương vụ giá trị thường bị chê lúc đầu.</li>
+      <li>Không có công thức chung để định giá.</li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <h2 id="checklist"><span class="num">Phần 7 · Checklist</span>Danh mục kiểm tra các nguyên tắc đầu tư</h2>
+  <p>Phi công giỏi nào cũng dùng checklist. Mười nguyên tắc dưới đây được dùng như một tổng thể, không theo thứ tự.</p>
+
+  <h3>1. Rủi ro</h3>
+  <ul class="plain"><li>Đo rủi ro trước tiên, nhất là rủi ro danh tiếng; có <strong>biên an toàn</strong>.</li><li>Tránh người đáng ngờ; đòi bù đắp xứng đáng cho rủi ro.</li><li>Cảnh giác với lạm phát, lãi suất; tránh sai lầm lớn và mất vốn vĩnh viễn.</li></ul>
+  <h3>2. Độc lập</h3>
+  <ul class="plain"><li>Đúng sai do phân tích quyết định, không do người khác đồng ý hay phản đối.</li><li>Theo đám đông thì kết quả hồi quy về mức trung bình.</li></ul>
+  <h3>3. Chuẩn bị</h3>
+  <ul class="plain"><li>Đọc nhiều, tò mò, mỗi ngày khôn hơn chút; ý chí chuẩn bị quan trọng hơn ý chí chiến thắng.</li><li>Thành thạo mô hình các ngành lớn; luôn hỏi "tại sao".</li></ul>
+  <h3>4. Khiêm tốn trí tuệ</h3>
+  <ul class="plain"><li>Ở trong vòng tròn năng lực; tìm bằng chứng phản bác.</li><li>Tránh chính xác giả tạo; đừng tự lừa mình, vì bạn là người dễ bị lừa nhất.</li></ul>
+  <h3>5. Phân tích chặt chẽ</h3>
+  <ul class="plain"><li>Tách giá trị khỏi giá, tiến bộ khỏi hoạt động, giàu có khỏi quy mô.</li><li>Nhớ điều hiển nhiên hơn là đi tìm điều cao siêu; phân tích doanh nghiệp, không phân tích thị trường hay vĩ mô.</li><li>Xét hệ quả bậc hai; luôn <strong>đảo ngược</strong> vấn đề.</li></ul>
+  <h3>6. Phân bổ vốn</h3>
+  <ul class="plain"><li>Đo mọi lựa chọn bằng <strong>chi phí cơ hội</strong>.</li><li>Ý tưởng tốt hiếm nên khi có thì dồn vốn lớn; đừng "phải lòng" khoản đầu tư.</li></ul>
+  <h3>7. Kiên nhẫn</h3>
+  <ul class="plain"><li>Đừng ngắt lãi kép vô cớ; tránh thuế và phí ma sát; không hành động chỉ để hành động.</li><li>Đón vận may; tận hưởng quá trình, vì đó là nơi bạn sống.</li></ul>
+  <h3>8. Quyết đoán</h3>
+  <ul class="plain"><li>Sợ khi người khác tham, tham khi người khác sợ.</li><li>Cơ hội hiếm, nên nắm lấy khi trí óc đã sẵn sàng.</li></ul>
+  <h3>9. Thay đổi</h3>
+  <ul class="plain"><li>Thích nghi với thế giới thực; chấp nhận sự phức tạp.</li><li>Sẵn sàng sửa "ý tưởng tâm đắc"; nhìn thẳng thực tế, nhất là khi không thích nó.</li></ul>
+  <h3>10. Tập trung</h3>
+  <ul class="plain"><li>Giữ đơn giản; danh tiếng có thể mất trong tích tắc.</li><li>Đề phòng kiêu ngạo và nhàm chán; đừng chìm trong tiểu tiết, loại thông tin thừa.</li><li>Đối mặt với rắc rối lớn, đừng giấu chúng đi.</li></ul>
+  <div class="takeaway">
+    <span class="tag">Bài học cốt lõi — Phần 7</span>
+    <ul>
+      <li>Mười nguyên tắc vận hành như một tổng thể.</li>
+      <li>Bắt đầu từ rủi ro; không tự lừa mình; luôn đảo ngược.</li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <h2 id="tong-ket"><span class="num">Phần 8 · Tổng kết</span>Charlie tự tổng kết</h2>
+  <p>Theo Munger, tính khí hợp với đầu tư là <strong>rất kiên nhẫn nhưng quyết liệt khi đã đủ hiểu</strong>; người hay lo lắng thì khó theo nghề này. Phần còn lại học dần, tốt nhất là học qua thất bại của người khác. Cả ông lẫn Buffett đều giỏi lên theo năm tháng.</p>
+  <div class="quote">
+    <p>"Cuộc chơi là tiếp tục học, và tôi không nghĩ những người không thích việc học sẽ tiếp tục học."</p>
+    <cite>Charlie Munger</cite>
+  </div>
+  <p>Hiểu sức mạnh và cả sự khó đạt được của lãi kép là chìa khóa để hiểu nhiều thứ. Không có công thức thần kỳ; nền tảng là <strong>Chuẩn bị, Kỷ luật, Kiên nhẫn, Quyết đoán</strong>, thiếu một thì phần còn lại mất tác dụng. Sách ít bàn "khi nào bán" vì Munger thích mua vài công ty tuyệt vời rồi ngồi yên, không phải quyết định thêm.</p>
+  <div class="takeaway">
+    <span class="tag">Bài học cốt lõi — Phần 8</span>
+    <ul>
+      <li>Kiên nhẫn kết hợp quyết liệt.</li>
+      <li>Phải yêu việc học.</li>
+      <li>Mua doanh nghiệp tuyệt vời để khỏi phải bán.</li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <h2 id="trung-thuc"><span class="num">Phần 9 · Chính trực</span>Trung thực là chính sách tốt nhất</h2>
+  <p>Với Munger, chính trực là bản năng. Con gái Wendy tin chắc cha mình không bao giờ gây ra một Watergate cho gia đình. Bill Gross muốn chuẩn mực đạo đức của ông được "phát qua vệ tinh" để ngăn những Enron tương lai. Rick Guerin kể ông trả đủ mệnh giá cho hai bà cụ giữ giấy nợ, và tự nâng giá mua phần vốn của Guerin từ 130.000 lên 230.000 đô.</p>
+  <div class="quote">
+    <p>"Nếu bạn sớm cố có một thành tích hoàn hảo trong điều đơn giản như trung thực, bạn đã đi được một đoạn dài trên đường tới thành công."</p>
+    <cite>Charles T. Munger</cite>
+  </div>
+  <h3>Đại hội Wesco 2004</h3>
+  <ul class="plain">
+    <li>Nói thật thì khỏi phải nhớ lời nói dối (dẫn Louis Vincenti).</li>
+    <li>Không bao giờ "làm đẹp" lợi nhuận quý.</li>
+    <li>Berkshire có khoảng 175.000 nhân viên mà hiếm kiện tụng hay bê bối.</li>
+    <li>Giữ khoảng cách xa với lằn ranh pháp luật; có la bàn nội tâm, nhiều việc hợp pháp vẫn không làm.</li>
+    <li>Đạo đức còn mang lại thêm tiền, nên ông không tự nhận công lao.</li>
+  </ul>
+  <div class="quote">
+    <p>"Franklin không nói trung thực là đạo đức tốt nhất, ông nói nó là chính sách tốt nhất."</p>
+    <cite>Charlie Munger — Wesco 2004</cite>
+  </div>
+  <div class="takeaway">
+    <span class="tag">Bài học cốt lõi — Phần 9</span>
+    <ul>
+      <li>Xây thành tích trung thực từ sớm.</li>
+      <li>Không lợi dụng cộng sự hay người yếu thế.</li>
+      <li>Tránh xa lằn ranh; trung thực vừa đúng vừa sinh lợi.</li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <h2 id="khong-them"><span class="num">Phần 10 · Câu đố bỏ ngỏ</span>"Tôi không có gì để nói thêm…"</h2>
+  <p>Munger hay để lửng câu hỏi để người nghe tự tìm lời giải và nhớ lâu hơn; cha ông cũng từng dạy ông như vậy. Sách giải một câu đố trong bài nói năm 1994: vì sao Munger và Buffett tránh cả <strong>đấu giá kín</strong>? Vì người thắng thường là người mắc lỗi kỹ thuật và trả giá sai rất lớn, như Shell trả gấp đôi cho Belridge Oil. Ở đấu giá công khai, không ai trả gấp đôi giá của người thua được.</p>
+  <div class="takeaway">
+    <span class="tag">Bài học cốt lõi — Phần 10</span>
+    <ul>
+      <li>Tự tìm lời giải giúp học sâu.</li>
+      <li>Đấu giá kín dễ dẫn tới định giá sai nghiêm trọng.</li>
+    </ul>
+  </div>
+
+  <nav class="nav" style="margin-top:3rem">
+    <a href="Chuong-01.html">← Chương 1</a>
+    <a href="index.html">Mục lục</a>
+    <a href="Chuong-03.html">Tiếp: Chương 3 →</a>
+  </nav>
+
+  <footer class="foot">
+    <p><strong>Nguồn:</strong> Poor Charlie's Almanack — The Wit and Wisdom of Charles T. Munger, Chương 2 (trang 60–90).</p>
+    <p>Bản <strong>tóm lược chi tiết và diễn giải</strong> tiếng Việt để đọc nội bộ; không phải bản dịch nguyên văn. Các câu trích là đoạn ngắn được dịch sát.</p>
+  </footer>
+
+</div>
+</body>
+</html>

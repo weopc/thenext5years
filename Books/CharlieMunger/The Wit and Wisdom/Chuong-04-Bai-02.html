@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chương 4 · Bài 2 — Bài học về minh triết thế gian sơ đẳng (USC, 1994)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --ground:#E6E9E4; --surface:#EFF1ED; --frame:#C3CBC4; --frame-soft:#D6DCD6;
+  --ink:#1F2A2E; --ink-soft:#4C5A5E; --ink-faint:#78868A;
+  --accent:#2E6B5E; --accent-wash:#DCE6E0; --brass:#836D1C; --brass-wash:#E9E5D1;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ground:#141A1C; --surface:#1C2427; --frame:#33403F; --frame-soft:#26312F;
+  --ink:#DCE2DE; --ink-soft:#A3B0AD; --ink-faint:#78857F;
+  --accent:#63B29C; --accent-wash:#1E2E2B; --brass:#C9A94A; --brass-wash:#2A2718;
+}}
+:root[data-theme="dark"]{
+  --ground:#141A1C; --surface:#1C2427; --frame:#33403F; --frame-soft:#26312F;
+  --ink:#DCE2DE; --ink-soft:#A3B0AD; --ink-faint:#78857F;
+  --accent:#63B29C; --accent-wash:#1E2E2B; --brass:#C9A94A; --brass-wash:#2A2718;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);
+  font-family:"Be Vietnam Pro",system-ui,-apple-system,sans-serif;font-weight:300;
+  line-height:1.72;-webkit-font-smoothing:antialiased;}
+.wrap{max-width:52rem;margin:0 auto;padding:clamp(2rem,5vw,4rem) clamp(1.1rem,4vw,2.2rem) 5rem}
+
+.eyebrow{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.72rem;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--accent);
+  display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.1rem}
+.eyebrow i{color:var(--ink-faint);font-style:normal}
+h1{font-family:Spectral,Georgia,serif;font-weight:700;
+  font-size:clamp(2.1rem,6vw,3.4rem);line-height:1.06;letter-spacing:-.02em;
+  margin:0 0 1rem;text-wrap:balance}
+h1 em{font-style:italic;font-weight:400;color:var(--accent)}
+.lede{font-family:Spectral,Georgia,serif;font-size:clamp(1.08rem,2.3vw,1.3rem);
+  line-height:1.6;color:var(--ink-soft);margin:0;max-width:40ch}
+.lede b{color:var(--ink);font-weight:600}
+.hero{padding-bottom:2rem;border-bottom:1px solid var(--frame)}
+
+h2{font-family:Spectral,Georgia,serif;font-weight:600;font-size:clamp(1.5rem,3.4vw,1.9rem);
+  letter-spacing:-.01em;margin:3.4rem 0 .4rem;line-height:1.18}
+h2 .num{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--brass);
+  letter-spacing:.12em;display:block;margin-bottom:.35rem;font-weight:500}
+h3{font-family:Spectral,Georgia,serif;font-weight:600;font-size:1.18rem;
+  margin:2rem 0 .3rem;color:var(--ink)}
+.sub{font-size:.92rem;color:var(--ink-faint);font-style:italic;margin:.1rem 0 1.1rem}
+p{margin:0 0 1.05rem}
+strong{color:var(--ink);font-weight:600}
+em{font-style:italic}
+
+.quote{border-left:3px solid var(--accent);background:var(--surface);
+  padding:1.05rem 1.3rem;margin:1.6rem 0;border-radius:0 4px 4px 0}
+.quote p{font-family:Spectral,Georgia,serif;font-style:italic;font-size:1.08rem;
+  line-height:1.56;color:var(--ink);margin:0}
+.quote cite{display:block;margin-top:.6rem;font-family:"IBM Plex Mono",monospace;
+  font-style:normal;font-size:.72rem;letter-spacing:.1em;color:var(--ink-faint);text-transform:uppercase}
+
+.takeaway{background:var(--accent-wash);border:1px solid var(--frame-soft);
+  border-radius:6px;padding:1.2rem 1.35rem;margin:1.7rem 0}
+.takeaway .tag{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--accent);font-weight:500;display:block;margin-bottom:.5rem}
+.takeaway p:last-child{margin-bottom:0}
+.takeaway ul{margin:.3rem 0 0;padding-left:1.1rem}
+.takeaway li{margin-bottom:.4rem}
+
+ul.plain{padding-left:1.15rem;margin:0 0 1.1rem}
+ul.plain li{margin-bottom:.55rem}
+
+.divider{height:1px;background:var(--frame);margin:2.8rem 0;border:0}
+
+.foot{margin-top:4rem;padding-top:1.6rem;border-top:1px solid var(--frame);
+  font-size:.82rem;color:var(--ink-faint);line-height:1.6}
+.foot a{color:var(--accent)}
+
+.toggle{position:fixed;top:1rem;right:1rem;background:var(--surface);
+  border:1px solid var(--frame);color:var(--ink-soft);border-radius:999px;
+  padding:.4rem .85rem;font-family:"IBM Plex Mono",monospace;font-size:.68rem;
+  letter-spacing:.1em;cursor:pointer;text-transform:uppercase}
+.toggle:hover{color:var(--accent);border-color:var(--accent)}
+
+@media(max-width:600px){.toggle{top:.6rem;right:.6rem}}
+.nav{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-family:"IBM Plex Mono",monospace;font-size:.74rem;letter-spacing:.08em;margin:0 0 2rem}
+.nav a{color:var(--accent);text-decoration:none;border:1px solid var(--frame);border-radius:999px;padding:.35rem .8rem}
+.nav a:hover{border-color:var(--accent)}
+.toc{background:var(--surface);border:1px solid var(--frame);border-radius:6px;padding:1rem 1.3rem;margin:2rem 0}
+.toc ol{margin:.4rem 0 0;padding-left:1.2rem}.toc a{color:var(--ink-soft);text-decoration:none}.toc a:hover{color:var(--accent)}
+</style>
+</head>
+<body>
+.toc{background:var(--surface);border:1px solid var(--frame);border-radius:6px;padding:1rem 1.3rem;margin:2rem 0}
+<div class="wrap">
+
+  <nav class="nav">
+    <a href="Chuong-04-Bai-01.html">← Bài 1</a>
+    <a href="index.html">Mục lục</a>
+    <a href="Chuong-04-Bai-03.html">Tiếp: Bài 3 →</a>
+  </nav>
+
+  <header class="hero">
+    <div class="eyebrow">Trí Tuệ &amp; Minh Triết Của Charlie Munger <i>/</i> Chương 4 · Mười một bài nói</div>
+    <h1>Bài 2 — <em>Minh triết thế gian</em> sơ đẳng (USC, 1994)</h1>
+    <p class="lede">Bài nói nổi tiếng nhất của Munger: muốn chọn cổ phiếu giỏi, trước hết cần <b>minh triết thế gian</b> — một mạng lưới mô hình tư duy từ nhiều ngành — rồi áp dụng vào kinh doanh, đầu tư và quyết định hằng ngày.</p>
+  </header>
+
+  <p style="margin-top:2.2rem;color:var(--ink-faint);font-size:.9rem;font-style:italic">
+    Bản <strong style="color:var(--ink-soft)">tóm lược và diễn giải tiếng Việt</strong>, sắp xếp theo từng mô hình; không phải bản dịch nguyên văn.
+  </p>
+
+  <div class="toc">
+    <strong>Nội dung</strong>
+    <ol>
+      <li><a href="#boi-canh">Bối cảnh: "cà rốt" trước, "tráng miệng" sau</a></li>
+      <li><a href="#mang-luoi">Mạng lưới mô hình tư duy</a></li>
+      <li><a href="#mo-hinh-nen">Các mô hình nền: toán, kế toán và khoa học cứng</a></li>
+      <li><a href="#tam-ly">Tâm lý học của sự phán đoán sai</a></li>
+      <li><a href="#quy-mo">Lợi thế và bất lợi của quy mô</a></li>
+      <li><a href="#canh-tranh">Cạnh tranh, công nghệ và vòng tròn năng lực</a></li>
+      <li><a href="#pari-mutuel">Thị trường chứng khoán như cá cược pari-mutuel</a></li>
+      <li><a href="#graham">Từ Ben Graham đến những doanh nghiệp tuyệt vời</a></li>
+      <li><a href="#thue-dinh-gia">Thuế, sức mạnh định giá và các mô hình đầu tư khác</a></li>
+      <li><a href="#nghe-va-hau-ky">Nghề quản lý đầu tư, hậu ký 2006 và hỏi đáp</a></li>
+    </ol>
+  </div>
+
+  <!-- 1 -->
+  <h2 id="boi-canh"><span class="num">Phần 1 · Bối cảnh</span>Bối cảnh: "cà rốt" trước, "tráng miệng" sau</h2>
+  <p><strong>Bối cảnh.</strong> Ngày 14/4/1994, Munger nói chuyện với lớp kinh doanh của giáo sư <strong>Guilford Babcock</strong> tại Trường Kinh doanh Marshall, Đại học Nam California (USC). Bài nói nổi tiếng sau khi đăng trên <em>Outstanding Investor Digest</em> (5/5/1995). Người biên soạn giới thiệu: Munger đi từ giáo dục tới tâm lý học, mổ xẻ những tác động tâm lý giúp hoặc hại doanh nghiệp, và đưa ra nguyên tắc cho đầu tư, quản trị và — quan trọng nhất với ông — việc ra quyết định hằng ngày.</p>
+  <p>Munger "giở mẹo": coi <strong>chọn cổ phiếu</strong> là một nhánh của nghệ thuật <strong>minh triết thế gian (worldly wisdom)</strong> — thứ ông cho rằng giáo dục hiện đại truyền đạt quá kém. Bài nói theo <strong>"Quy tắc của bà" (Grandma's rule)</strong>: ăn cà rốt rồi mới được tráng miệng. Cà rốt là minh triết chung ("minh triết thế gian phụ đạo"); tráng miệng là chọn cổ phiếu.</p>
+
+  <!-- 2 -->
+  <h2 id="mang-luoi"><span class="num">Phần 2 · Nguyên lý nền</span>Mạng lưới mô hình tư duy</h2>
+  <p>Quy tắc đầu tiên: bạn không thực sự biết gì nếu chỉ nhớ dữ kiện rời rạc rồi nhả lại. Dữ kiện phải được treo lên một <strong>mạng lưới mô hình tư duy (latticework of mental models)</strong>, và mọi kinh nghiệm — trực tiếp lẫn gián tiếp — phải sắp xếp trên đó. Học vẹt thì trượt ở trường và thất bại ở đời.</p>
+  <ul class="plain">
+    <li><strong>Phải có nhiều mô hình.</strong> Chỉ có một hai mô hình, tâm lý con người sẽ bóp méo thực tế cho vừa — như bác sĩ nắn xương chữa mọi bệnh bằng một cách.</li>
+    <li><strong>Mô hình phải từ nhiều ngành</strong>, vì trí tuệ không nằm trong một khoa đại học. (Munger châm: giáo sư dạy thơ thường kém khôn ngoan thế sự vì thiếu mô hình.)</li>
+    <li><strong>Không quá tải:</strong> khoảng <strong>80–90 mô hình</strong> gánh 90% công việc, và chỉ một nhúm nhỏ gánh nặng nhất.</li>
+  </ul>
+  <div class="quote">
+    <p>"Với người chỉ có một cái búa, mọi vấn đề đều trông giống cái đinh."</p>
+    <cite>Ngạn ngữ Munger dẫn — mô hình "người cầm búa"</cite>
+  </div>
+
+  <div class="takeaway">
+    <span class="tag">Bài học cốt lõi</span>
+    <ul>
+      <li>Tri thức dùng được là tri thức có cấu trúc, không phải dữ kiện rời.</li>
+      <li>Nhiều mô hình, từ nhiều ngành, để tránh bẫy "người cầm búa".</li>
+      <li>Chỉ cần vài chục mô hình cốt lõi, dùng thuần thục.</li>
+    </ul>
+  </div>
+
+  <!-- 3 -->
+  <h2 id="mo-hinh-nen"><span class="num">Phần 3 · Công cụ nền</span>Các mô hình nền: toán, kế toán và khoa học cứng</h2>
+
+  <h3>Toán: lãi kép, hoán vị – tổ hợp, cây quyết định</h3>
+  <p>Sau <strong>lãi kép (compound interest)</strong>, mô hình toán hữu ích nhất là <strong>hoán vị và tổ hợp</strong> — đại số đơn giản mà Fermat và Pascal giải quyết qua thư từ trong khoảng một năm (bên lề: khởi đầu từ câu hỏi cờ bạc của Chevalier de Méré về xúc xắc). Học không khó; khó là <strong>dùng nó gần như mỗi ngày</strong>. Hệ thống Fermat/Pascal khớp với cách thế giới vận hành.</p>
+  <p>Vì sao người ta không tự làm được? Não bộ hình thành qua tiến hóa dùng những phép xấp xỉ đi tắt rất thô, không phải Fermat/Pascal. Phải học lại, như người chơi golf phải bỏ cú vung bẩm sinh để học cách cầm gậy đúng. Ở Trường Kinh doanh Harvard, môn gắn kết lớp năm nhất là <strong>lý thuyết cây quyết định</strong> — đại số trung học áp vào đời thực. Một lợi thế của Buffett là ông tự động nghĩ theo cây quyết định và hoán vị – tổ hợp.</p>
+  <div class="quote">
+    <p>"Không có thứ toán xác suất sơ đẳng này, bạn đi qua đời như người một chân trong cuộc thi đá đít."</p>
+    <cite>Charlie Munger</cite>
+  </div>
+
+  <h3>Kế toán và giới hạn của nó — chuyện Carl Braun</h3>
+  <p><strong>Kế toán</strong> là ngôn ngữ kinh doanh, và kế toán kép (đến qua Venice) là phát minh lớn. Nhưng nó chỉ là <strong>xấp xỉ thô</strong>: tuổi thọ của một máy bay phản lực về cơ bản là đoán, dù khấu hao được ghi bằng con số gọn gàng. <strong>Carl Braun</strong>, người xây nhà máy lọc dầu đúng hạn và an toàn, thấy kế toán chuẩn "ngớ ngẩn" với ngành mình, đuổi kế toán viên và để kỹ sư tự thiết kế hệ thống — về sau ngành kế toán tiếp nhận nhiều ý của ông.</p>
+  <p>Braun còn có quy tắc <strong>"5W"</strong>: mọi chỉ thị phải nói ai làm gì, ở đâu, khi nào và <strong>tại sao</strong>; quên "tại sao" hai lần là bị đuổi. Đó là quy luật tâm lý: khi được giải thích lý do, người ta hiểu hơn, coi trọng hơn và dễ làm theo hơn — kể cả khi không hiểu lý do. Hãy luôn kèm "tại sao", dù nó hiển nhiên.</p>
+
+  <h3>Khoa học cứng và kỹ thuật — các mô hình đáng tin nhất</h3>
+  <p>Mô hình từ <strong>khoa học cứng và kỹ thuật</strong> đáng tin nhất. Cốt lõi của kiểm soát chất lượng (thứ Deming mang tới Nhật) là toán Fermat/Pascal. Không cần giỏi thống kê — Munger không tính nổi phân phối Gauss tới mười chữ số, như tay poker chơi khá mà không học Pascal — nhưng phải hiểu <strong>đường cong hình chuông</strong> ở mức thô. Các mô hình mạnh khác: <strong>hệ thống dự phòng</strong>, <strong>điểm gãy (breakpoints)</strong>, <strong>khối lượng tới hạn (critical mass)</strong>, và <strong>phân tích chi phí – lợi ích</strong> ("đại số trung học trang điểm bằng biệt ngữ"). Kế đến là mô hình từ <strong>sinh học/sinh lý học</strong>, vì con người được lập trình di truyền khá giống nhau.</p>
+
+  <div class="takeaway">
+    <span class="tag">Bài học cốt lõi</span>
+    <ul>
+      <li>Luyện tư duy xác suất và cây quyết định đến mức dùng hằng ngày.</li>
+      <li>Biết kế toán — và biết nó chỉ là xấp xỉ.</li>
+      <li>Luôn giải thích "tại sao" khi giao việc.</li>
+      <li>Ưu tiên mô hình từ khoa học cứng: dự phòng, điểm gãy, khối lượng tới hạn, phân phối chuẩn.</li>
+    </ul>
+  </div>
+
+  <!-- 4 -->
+  <h2 id="tam-ly"><span class="num">Phần 4 · Tâm lý học</span>Tâm lý học của sự phán đoán sai</h2>
+  <p>Tâm lý học phức tạp hơn nhưng <strong>quan trọng "khủng khiếp"</strong>. Não không có mạch vô hạn nên dùng đường tắt. Ở mức <strong>tri giác</strong>, xem một ảo thuật gia bình thường là đủ thấy ta "thấy" điều không xảy ra và bỏ sót điều đang xảy ra. Ở mức <strong>nhận thức</strong>, ta còn dễ bị lừa hơn — nhất là khi người khác cố ý đóng vai ảo thuật gia. Như người dùng công cụ phải biết giới hạn công cụ, ta phải biết giới hạn của bộ não; tri thức ấy còn giúp thúc đẩy người khác.</p>
+  <p>Munger gọi phần thực dụng này là <strong>tâm lý học của sự phán đoán sai (psychology of misjudgment)</strong>: khoảng <strong>hai mươi nguyên tắc</strong> tương tác với nhau, dạy được trong một tuần. Không ai dạy ông — dù học Caltech và Luật Harvard — ông phải tự học từng mảnh và thấy mình ngốc vì nó quá sơ đẳng. Người rất thông minh vẫn phạm lỗi "điên rồ" vì bỏ qua nó; chính ông cũng mắc vài lần gần đây.</p>
+  <div class="quote">
+    <p>"Trí óc con người cùng lúc vừa là vinh quang vừa là nỗi hổ thẹn của vũ trụ."</p>
+    <cite>Pascal — Munger dẫn</cite>
+  </div>
+  <p>Trí óc mạnh mẽ nhưng có trục trặc chuẩn mực và rất dễ bị thao túng — khoảng một nửa quân đội Hitler là người Công giáo sùng đạo. Vì vậy Munger dùng <strong>phân tích hai đường ray (two-track analysis)</strong>: (1) xét duy lý, những yếu tố nào thực sự chi phối lợi ích — như giải một ván bridge; (2) những ảnh hưởng tiềm thức nào đang khiến não tự động đi tới kết luận, nhiều khi sai.</p>
+
+  <!-- 5 -->
+  <h2 id="quy-mo"><span class="num">Phần 5 · Kinh tế vi mô</span>Lợi thế và bất lợi của quy mô</h2>
+
+  <h3>Kinh tế như hệ sinh thái</h3>
+  <p>Kinh tế vi mô kém tin cậy hơn, nhưng Munger thấy hữu ích khi coi nền kinh tế như <strong>hệ sinh thái</strong>. Cách nghĩ này từng mất uy tín vì các "nam tước cướp bóc" dùng thuyết "kẻ mạnh sinh tồn" để tự biện minh, nhưng nó đúng: như động vật sống mạnh trong <strong>ngách</strong>, người chuyên môn hóa hẹp trong kinh doanh thường tìm được lợi nhuận tốt mà không cách nào khác có.</p>
+
+  <h3>Các nguồn lợi thế quy mô</h3>
+  <ul class="plain">
+    <li><strong>Đường cong kinh nghiệm:</strong> làm một việc phức tạp với khối lượng ngày càng lớn thì làm ngày càng hiệu quả.</li>
+    <li><strong>Hình học:</strong> bồn chứa to hơn — thép bề mặt tăng theo bình phương, thể tích theo lập phương.</li>
+    <li><strong>Quảng cáo truyền hình:</strong> thời ba mạng lưới nắm ~90% khán giả, chỉ hãng bán khối lượng lớn như Procter &amp; Gamble mới trả nổi, và không thể mua "một phần" — các thương hiệu lớn được gió xuôi, cho tới khi vài hãng "béo và ngớ ngẩn".</li>
+    <li><strong>Thông tin:</strong> giữa Wrigley quen thuộc và kẹo "Glotz" lạ, ai lại cho thứ lạ vào miệng để tiết kiệm mười xu?</li>
+    <li><strong>Bằng chứng xã hội (social proof):</strong> ai cũng mua thì ta nghĩ nó tốt hơn.</li>
+    <li><strong>Phân phối toàn cầu:</strong> Coca-Cola có mặt gần như khắp nơi — hãng nhỏ không thể làm vậy. Tích đủ lợi thế như thế thì rất khó bị lật đổ.</li>
+    <li><strong>Kẻ thắng lấy hết:</strong> ở Mỹ, trừ vài thành phố lớn, mỗi nơi chỉ còn một nhật báo — nhiều độc giả kéo nhiều quảng cáo, và ngược lại.</li>
+    <li><strong>Chuyên môn hóa nội bộ</strong> — lý do Jack Welch đòi GE phải đứng số 1 hoặc số 2 trong mỗi lĩnh vực, không thì rút ra. Munger thấy đó là quyết định cứng rắn nhưng đúng, cho cổ đông lẫn xã hội.</li>
+  </ul>
+
+  <h3>Bất lợi: chuyên môn hẹp hơn và bộ máy quan liêu</h3>
+  <p>Quy mô có thể thua <strong>chuyên môn hóa hẹp hơn</strong>: các tạp chí chuyên ngành của Capital Cities/ABC (Berkshire là cổ đông lớn nhất) bị đánh bại bởi đối thủ chỉ nhắm vào phòng du lịch doanh nghiệp. <em>Saturday Evening Post</em> đã biến mất, còn tạp chí <em>Motocross</em> cho dân mê nhào lộn xe máy lại có biên lợi nhuận "đáng ăn mừng". To hơn không luôn tốt hơn.</p>
+  <p>Khuyết tật lớn nhất của quy mô là <strong>quan liêu</strong> và óc lãnh địa. Ở AT&amp;T, người ta nghĩ việc đã xong khi nó rời khay hồ sơ của mình. Các phòng ban ngầm thỏa thuận "anh không phiền tôi, tôi không phiền anh", sinh thêm tầng nấc, chậm ra quyết định, để đối thủ nhanh nhẹn qua mặt. Dạng tệ nhất là chính phủ. GE chống quan liêu giỏi nhờ có Welch — "vừa thiên tài vừa cuồng tín", được đưa lên đủ trẻ.</p>
+  <ul class="plain">
+    <li><strong>Westinghouse</strong> mất hàng tỷ đô khi để một người không chuyên đi cho vay xây khách sạn.</li>
+    <li><strong>CBS</strong> cho thấy <strong>liên tưởng kiểu Pavlov</strong>: ta ác cảm với người mang tin xấu. William Paley không thích nghe điều khó chịu, nên ai cũng chỉ nói điều ông thích; ông sống trong kén phi thực tế, và các thương vụ mua lại cuối thời ông — với cố vấn được trả hậu — đều tồi tệ.</li>
+  </ul>
+
+  <h3>Wal-Mart và Sears</h3>
+  <p><strong>Chuỗi cửa hàng</strong> là phát minh tuyệt vời: sức mua lớn, nhiều "phòng thí nghiệm" nhỏ, chuyên gia mua hàng tập trung, hệ thống buộc mọi người làm theo cách hiệu quả. Chủ tiệm nhỏ tự mua 27 ngành hàng sẽ sai nhiều — như chuyện cửa tiệm chất đầy muối: "Tôi không bán được nhiều muối, nhưng anh phải xem gã bán muối cho tôi."</p>
+  <p>Sam Walton, không tiền, bắt đầu khá muộn với một cửa hàng ở Bentonville, Arkansas, đã vượt Sears ngay trong đời mình. Ông gần như không phát minh gì, chỉ <strong>sao chép mọi điều thông minh với sự cuồng nhiệt hơn</strong>. Chiến lược: như võ sĩ đánh <strong>42 đối thủ hạng xoàng</strong> để có thành tích, ông hạ các thương nhân thị trấn nhỏ trước, rồi mới tới kẻ lớn. Munger tin thế giới tốt hơn nhờ Wal-Mart; lý tưởng hóa tiểu thương thị trấn là hoài niệm và ảo tưởng. Sears thì có đủ bệnh quan liêu — thừa người, chậm, chống ý tưởng mới — và mọi lợi thế quy mô không cứu được nó.</p>
+
+  <div class="takeaway">
+    <span class="tag">Bài học cốt lõi</span>
+    <ul>
+      <li>Lợi thế quy mô đến từ kinh nghiệm, hình học, quảng cáo, thông tin, bằng chứng xã hội, phân phối, "kẻ thắng lấy hết".</li>
+      <li>Ngách hẹp có thể thắng quy mô; quan liêu là cái giá thường trực của sự to lớn.</li>
+      <li>Lãnh đạo chỉ nghe điều dễ chịu sẽ ra quyết định tồi.</li>
+      <li>Quy mô + sự cuồng nhiệt (Walton) là tổ hợp cực mạnh.</li>
+    </ul>
+  </div>
+
+  <!-- 6 -->
+  <h2 id="canh-tranh"><span class="num">Phần 6 · Cạnh tranh &amp; công nghệ</span>Cạnh tranh, công nghệ và vòng tròn năng lực</h2>
+
+  <h3>Vì sao có ngành ai cũng lãi, có ngành ai cũng lỗ?</h3>
+  <p>Munger thừa nhận chưa có mô hình hoàn hảo. <strong>Hàng không</strong> bán hàng hóa thuần túy; dù mang lại bao lợi ích cho thế giới, tổng tiền cổ đông kiếm được kể từ Kitty Hawk là <strong>một số âm</strong>, nhất là sau khi bãi bỏ quy định. <strong>Ngũ cốc ăn sáng</strong> thì hãng trung bình lãi 15% trên vốn, hãng giỏi 50%, dù cạnh tranh khuyến mãi dữ dội — chắc nhờ <strong>bản sắc thương hiệu</strong>, và vì không ai hành xử như "một Kellogg mất trí" quyết giành 60% thị phần bằng mọi giá. Các nhà đóng chai Pepsi và Coke cũng vậy: nơi cùng lãi, nơi phá nát nhau — phải biết con người cụ thể mới hiểu.</p>
+  <p>Các nguồn lợi thế khác: <strong>bằng sáng chế</strong> (trước kia tốn nhiều hơn thu, nay sinh lời nhờ tòa chuyên trách thân thiện hơn), <strong>thương hiệu</strong>, và <strong>nhượng quyền độc quyền</strong> — một trong ba kênh TV của thành phố trước thời cáp, hay quầy ăn duy nhất ở sân bay.</p>
+
+  <h3>Công nghệ sẽ giúp hay giết bạn?</h3>
+  <div class="quote">
+    <p>"Bài học lớn của kinh tế vi mô là phân biệt khi nào công nghệ sẽ giúp bạn và khi nào nó sẽ giết bạn."</p>
+    <cite>Charlie Munger</cite>
+  </div>
+  <p>Khi Berkshire còn mảng dệt cấp thấp, nghe nói có máy dệt mới năng suất gấp đôi, Buffett bảo: "Mong nó không hiệu quả — vì nếu có, tôi sẽ đóng cửa nhà máy." Trong ngành hàng hóa, mọi năng suất tăng thêm đều chảy sang <strong>người mua</strong>; chủ không giữ được gì. Ngược lại, chủ <strong>tờ báo duy nhất ở Oshkosh</strong> sắp chữ rẻ hơn thì toàn bộ khoản tiết kiệm vào lợi nhuận. Người bán máy luôn hứa "hoàn vốn trong ba năm" nhưng không bao giờ làm <strong>bước phân tích thứ hai</strong>: bao nhiêu ở lại với bạn, bao nhiêu chảy sang khách hàng. Kết quả sau hai mươi năm: lợi nhuận khoảng 4%/năm — chính là ngành dệt.</p>
+
+  <h3>Hủy diệt cạnh tranh và "lướt sóng"</h3>
+  <p>Công nghệ đổi nhanh gây <strong>hủy diệt cạnh tranh</strong>: xe hơi đến, xưởng roi ngựa tốt nhất cũng chết. Người đến sớm có thể <strong>"lướt sóng" (surfing)</strong> — trụ trên đỉnh sóng thì đi rất xa, rơi xuống thì mắc cạn — như Microsoft, Intel, và NCR thời đầu. Patterson, tiểu thương làm ăn thua lỗ, lắp máy tính tiền thô sơ và lập tức có lãi vì nhân viên khó ăn cắp; ông không nghĩ "tốt cho tiệm mình" mà nghĩ "mình sẽ làm máy tính tiền", rồi xây NCR với phân phối, bằng sáng chế, mọi thứ tốt nhất. Theo Munger, "một con đười ươi có học" cũng thấy góp vốn với Patterson là chắc ăn — đó là thứ nhà đầu tư nên tìm.</p>
+
+  <h3>Vòng tròn năng lực</h3>
+  <p>Berkshire vẫn tránh công nghệ phức tạp vì thấy mình bất lợi trong việc hiểu nó. Mỗi người có một <strong>vòng tròn năng lực (circle of competence)</strong> khó mở rộng; chơi trò người khác có năng khiếu còn mình không thì gần như chắc thua. Thành tay vợt số một thế giới là vô vọng với đa số, nhưng thành <strong>nhà thầu ống nước giỏi nhất Bemidji</strong> thì hai phần ba người nghe làm được, nhờ ý chí, trí óc và kỷ luật. Một phần lợi thế là bẩm sinh, phần khác rèn được. Munger nói thêm: người trẻ "lướt sóng" công nghệ không hề phi lý — chỉ là không hợp với ông và Buffett.</p>
+
+  <div class="takeaway">
+    <span class="tag">Bài học cốt lõi</span>
+    <ul>
+      <li>Ngành hàng hóa thuần túy thường hủy hoại cổ đông; thương hiệu và độc quyền bảo vệ lợi nhuận.</li>
+      <li>Luôn làm "bước phân tích thứ hai": lợi ích công nghệ ở lại với ai?</li>
+      <li>Người đến sớm biết lướt sóng có thể đi rất xa.</li>
+      <li>Chơi trong vòng tròn năng lực; lợi thế có thể rèn được.</li>
+    </ul>
+  </div>
+
+  <!-- 7 -->
+  <h2 id="pari-mutuel"><span class="num">Phần 7 · "Tráng miệng"</span>Thị trường chứng khoán như cá cược pari-mutuel</h2>
+
+  <h3>Hiệu quả — nhưng không hoàn toàn</h3>
+  <p>Munger chỉ bàn chọn cổ phiếu phổ thông "thuần vani". <strong>Lý thuyết thị trường hiệu quả</strong> đúng ở mức đại khái: thị trường khá hiệu quả, và theo định nghĩa không phải ai cũng thắng được. Nhưng ai theo nó tới cực đoan là "điên khùng" — một lý thuyết nhất quán cho phép làm toán đẹp, chỉ có giả định nền không khớp thực tế; lại là "người cầm búa". (Một nhà kinh tế lớn dạy thị trường hoàn toàn hiệu quả, nhưng giàu lên nhờ cổ phiếu Berkshire — "phòng hộ" như canh bạc của Pascal.)</p>
+  <div class="quote">
+    <p>"Quy luật sắt của cuộc đời là chỉ hai mươi phần trăm số người có thể nằm trong nhóm một phần năm đứng đầu."</p>
+    <cite>Charlie Munger</cite>
+  </div>
+  <p>Mô hình Munger ưa dùng là <strong>hệ thống pari-mutuel</strong> ở trường đua — cũng là một thị trường: tỷ lệ cược thay đổi theo tiền đặt. Ngựa tốt hiển nhiên dễ thắng hơn, nhưng nó trả 3 ăn 2 còn ngựa kém trả 100 ăn 1, nên không rõ cửa nào lợi hơn. Thêm nữa trường đua lấy <strong>17%</strong>; người chơi giỏi thường chỉ giảm mức lỗ từ 17% xuống khoảng 10%. Dù vậy, vẫn có người thắng: một bạn poker của Munger sống khá nhờ cược đua xe ngựa kéo — thị trường kém hiệu quả hơn — và chỉ đặt khi thấy cửa bị định giá sai; chủ tịch trường đua Santa Anita kể có hai ba người đang thắng nhà cái sau khi trả đủ phí. Thị trường chứng khoán giống vậy, nhưng "phí nhà cái" (chênh lệch giá, hoa hồng) thấp hơn nhiều nếu không giao dịch quá nhiều — nên người sắc sảo, kỷ luật có thể vượt trội.</p>
+
+  <h3>Cược hiếm, cược lớn</h3>
+  <p>Điểm chung của mọi người thắng hệ thống pari-mutuel: <strong>họ đặt cược rất hiếm khi</strong>. Không ai biết mọi thứ mọi lúc, nhưng người chăm chỉ sàng lọc thế giới thỉnh thoảng sẽ thấy một cửa bị định giá sai — và người khôn <strong>cược lớn khi có lợi thế</strong>, còn lại thì đứng ngoài. Ngành quản lý đầu tư hầu như không làm vậy; họ tin thuê thêm người là sẽ biết hết mọi thứ — "hoàn toàn mất trí".</p>
+  <p>Không cần nhiều insight: phần lớn tài sản Berkshire đến từ <strong>khoảng mười insight hàng đầu</strong>, dù Buffett rất tài và cả đời kỷ luật. Buffett hay nói với sinh viên: hãy tưởng tượng một <strong>tấm vé chỉ có 20 lỗ bấm</strong> cho mọi khoản đầu tư trong đời — bạn sẽ nghĩ kỹ và dồn tiền vào điều đã nghĩ thấu, và kết quả tốt hơn nhiều.</p>
+
+  <h3>Động cơ: "Tôi đâu có bán cho cá"</h3>
+  <p>Vì sao ngành đầu tư ngớ ngẩn vậy? Người bán mồi câu xanh tím trả lời Munger: "Tôi đâu có bán cho cá." Nhà quản lý tiền ở vị trí ấy. Đầu tư kiểu Berkshire — giữ Wal-Mart, Coca-Cola rồi ngồi yên — khách giàu lên và sẽ hỏi sao phải trả nửa phần trăm mỗi năm. Điều hợp lý cho nhà đầu tư khác điều hợp lý cho người quản lý; <strong>hành vi do động cơ (incentives) quyết định</strong>.</p>
+  <p>Ca ưa thích của Munger: <strong>Federal Express</strong> cần mọi máy bay về một điểm lúc nửa đêm để chuyển bưu kiện, nhưng luôn trễ — thuyết phục, đe dọa đều vô ích. Đổi sang <strong>trả lương theo ca thay vì theo giờ</strong>, xong việc được về, vấn đề hết sau một đêm.</p>
+
+  <div class="takeaway">
+    <span class="tag">Bài học cốt lõi</span>
+    <ul>
+      <li>Giá đã phản ánh chất lượng; "ngựa tốt" chưa chắc là cửa cược tốt.</li>
+      <li>Cược hiếm, cược lớn khi thấy định giá sai — như chỉ có 20 lỗ bấm.</li>
+      <li>Hiểu động cơ của người tư vấn; thiết kế đúng động cơ giải quyết điều đe dọa không làm nổi.</li>
+    </ul>
+  </div>
+
+  <!-- 8 -->
+  <h2 id="graham"><span class="num">Phần 8 · Phong cách đầu tư</span>Từ Ben Graham đến những doanh nghiệp tuyệt vời</h2>
+
+  <h3>Graham: biên an toàn và Ông Thị Trường</h3>
+  <p>Một công ty đường sắt khốn đốn có thể bán bằng 1/3 giá trị sổ sách, IBM thời hoàng kim gấp 6 lần; ai cũng thấy IBM tốt hơn, nhưng khi đưa giá vào thì không còn rõ. Vậy chọn phong cách nào? <strong>Luân chuyển ngành</strong>: Munger chưa biết ai giàu nhờ nó. Cách của <strong>Ben Graham</strong>: tính giá trị doanh nghiệp đối với chủ sở hữu tư nhân; nếu vốn hóa chỉ bằng <strong>1/3 trở xuống</strong>, bạn có <strong>biên an toàn (margin of safety)</strong> lớn, kể cả khi ban lãnh đạo xoàng. (Bên lề: Graham, tác giả <em>Security Analysis</em> và <em>The Intelligent Investor</em>, cha đẻ khái niệm "giá trị nội tại".)</p>
+  <p>Nhưng Graham hoạt động khi thế giới còn sốc vì thập niên 1930 — suy thoái tệ nhất khoảng 600 năm — nên "máy đếm Geiger" của ông tìm được cổ phiếu dưới vốn lưu động, và vốn lưu động khi đó thực sự thuộc cổ đông. Nay, theo chuẩn mực xã hội và luật mới, doanh nghiệp co lại là nhiều tài sản biến mất vì nghĩa vụ với người lao động — như IBM, bị hất khỏi sóng sau sáu mươi năm lướt thành công. Khi món hời rõ ràng biến mất, môn đồ Graham — đúng kiểu "người cầm búa" — chỉnh lại định nghĩa "món hời" để tiếp tục làm như cũ, và vẫn khá hiệu quả.</p>
+  <p>Phần hay nhất là <strong>"Ông Thị Trường" (Mr. Market)</strong>: một người hưng – trầm cảm ghé mỗi ngày, hôm thì bán rẻ, hôm thì mua đắt; bạn được quyền mua thêm, bán bớt hoặc không làm gì. Với Graham, đó là phúc lành — và là cấu trúc tư duy hữu ích suốt đời cho Buffett.</p>
+
+  <h3>Vượt qua Graham: doanh nghiệp tốt hơn</h3>
+  <p>Graham không muốn gặp ban lãnh đạo vì muốn một hệ thống ai cũng dùng được, và vì lãnh đạo hay khéo léo đánh lừa. Buffett và Munger dần thấy rằng một công ty giá <strong>gấp 2–3 lần giá trị sổ sách</strong> vẫn có thể là món hời nhờ <strong>đà</strong> trong vị thế của nó, đôi khi cộng với tài quản lý khác thường. 200–300 triệu đô đầu tiên đến từ "lùng sục bằng máy Geiger"; khối tiền lớn đến từ <strong>doanh nghiệp tuyệt vời</strong> (kể cả American Express và Disney khi bị đánh sập giá).</p>
+  <p>Lý do: dài hạn, cổ phiếu khó sinh lời hơn doanh nghiệp bên dưới. Doanh nghiệp kiếm <strong>6% trên vốn</strong> suốt 40 năm thì bạn thu xấp xỉ 6%, dù mua rất rẻ; doanh nghiệp kiếm <strong>18%</strong> trong 20–30 năm thì dù mua giá trông đắt, kết quả vẫn tuyệt.</p>
+
+  <h3>Tập trung thay vì "bó chân"</h3>
+  <p>Không có khách hàng nào sa thải được mình, Berkshire có thể <strong>dồn tiền vào cửa cược định giá sai khi rất tự tin</strong>, ít đa dạng hóa hơn nhiều. Với quỹ hưu trí đầu tư bốn mươi năm, đường đi gập ghềnh hơn một chút thì có sao? Ngành quản lý tiền lại muốn không bao giờ lệch chuẩn trừ khi lệch lên — Munger ví như tục bó chân, hay người què tự hào về cái chân què (ý Nietzsche). Hệ thống Berkshire chỉ đơn giản là thích nghi với thực tế: ngay người giỏi cũng chỉ có vài insight thật sự.</p>
+  <div class="quote">
+    <p>"Ai có năm mươi sáu insight xuất sắc mà tự tin như nhau? Còn ai có hai ba insight mình khá tin — tôi xin dừng lời biện hộ."</p>
+    <cite>Charlie Munger — hỏi lớp học</cite>
+  </div>
+
+  <h3>Tìm khi nhỏ hay khi lớn — và vai trò người quản lý</h3>
+  <p><strong>Tìm khi còn nhỏ</strong> (như mua Wal-Mart lúc mới lên sàn) là cách thông minh nếu có kỷ luật, nhưng không hợp với quy mô tiền của Berkshire. <strong>Tìm khi đã lớn</strong> thì khó vì cạnh tranh — "khoản Coca-Cola tiếp theo là gì?" Munger không biết. Lý tưởng là doanh nghiệp tuyệt vời có người quản lý tuyệt vời — Welch ở GE so với người ở Westinghouse; Eisner và Wells ở Disney — và khi gặp mà không dồn tiền là sai lầm lớn. Có những người kiệt xuất như Simon Marks (Marks &amp; Spencer), Patterson, Sam Walton. Nhưng <strong>xét trung bình, cược vào chất lượng doanh nghiệp tốt hơn cược vào người quản lý</strong>; chỉ rất hiếm khi nên theo một nhà quản lý vào một doanh nghiệp tầm thường.</p>
+
+  <div class="takeaway">
+    <span class="tag">Bài học cốt lõi</span>
+    <ul>
+      <li>Biên an toàn và Ông Thị Trường là di sản quý nhất của Graham.</li>
+      <li>Tiền lớn đến từ doanh nghiệp chất lượng cao: lợi nhuận của bạn ≈ lợi nhuận trên vốn của doanh nghiệp.</li>
+      <li>Tập trung vào vài insight; đừng tự bó chân để "không lệch chuẩn".</li>
+      <li>Quản lý quan trọng, nhưng nếu phải chọn, cược vào doanh nghiệp.</li>
+    </ul>
+  </div>
+
+  <!-- 9 -->
+  <h2 id="thue-dinh-gia"><span class="num">Phần 9 · Mô hình bổ sung</span>Thuế, sức mạnh định giá và các mô hình đầu tư khác</h2>
+
+  <h3>Thuế và lãi kép — nhưng đừng để thuế dẫn dắt</h3>
+  <p>Khoản đầu tư tăng <strong>15%/năm trong 30 năm</strong>, nộp thuế 35% một lần cuối kỳ, còn <strong>13,3%/năm</strong>; nộp 35% mỗi năm chỉ còn <strong>9,75%</strong>. Với mức 10%/năm: 8,3% so với 6,5%. Chỉ cần ngồi yên lâu với công ty tốt, bạn được thêm 1–3 điểm phần trăm mỗi năm, lại trả ít phí môi giới và nghe ít chuyện nhảm.</p>
+  <p>Nhưng <strong>cố giảm thuế quá mức là nguyên nhân kinh điển của sai lầm ngớ ngẩn</strong>. Munger và Buffett nộp thuế (bên lề: tờ khai 2004 của Berkshire dày 10.249 trang, hơn 3 tỷ đô thuế). <strong>"Quy tắc Munger"</strong>: đừng mua kế hoạch tránh thuế, và đừng mua thứ gì có hoa hồng lớn kèm cáo bạch 200 trang — thỉnh thoảng sẽ sai, nhưng cả đời bạn sẽ đi trước xa.</p>
+
+  <h3>Rủi ro: thời Nifty-Fifty</h3>
+  <p>Vì đầu tư vào công ty tuyệt vời hiệu quả quá rõ, nó bị làm quá: thời <strong>Nifty-Fifty</strong>, giá lên 50–70 lần lợi nhuận, rồi nhiều công ty rơi khỏi sóng như IBM, gây thảm họa. Hãy tìm công ty tuyệt vời <strong>với giá hợp lý</strong>, mua và ngồi yên.</p>
+
+  <h3>Sức mạnh định giá chưa khai thác</h3>
+  <p>Hiếm khi bạn gặp doanh nghiệp mà ai quản lý cũng có thể tăng lợi nhuận lớn chỉ bằng <strong>tăng giá</strong> — "điều không cần suy nghĩ" tối thượng. Disney tăng giá vé Disneyland, Disney World và bán băng phim kinh điển mà khách không giảm; Berkshire tăng giá kẹo <strong>See's</strong> nhanh hơn người khác dám; <strong>Coca-Cola</strong> có cả sức mạnh định giá lẫn Goizueta và Keough xuất sắc. Nhận ra điều đó như nhặt tiền trên phố — nếu đủ can đảm.</p>
+
+  <h3>Washington Post, Gillette &amp; Coke, GEICO</h3>
+  <ul class="plain">
+    <li><strong>Thị trấn hai tờ báo thành một:</strong> Berkshire hai lần cược vào mô hình này. <strong>Washington Post</strong> được mua năm 1973–74 với giá khoảng <strong>1/5 giá trị</strong> đối với chủ tư nhân, nắm lá bài cao nhất trong cuộc chơi một người thắng, với gia đình Katharine Graham chính trực — "một giấc mơ tuyệt đối", tăng khoảng <strong>50 lần</strong>. Đừng trông chờ gặp lại thương vụ như vậy.</li>
+    <li><strong>Gillette và Coke:</strong> hàng giá thấp, lợi thế tiếp thị toàn cầu; Gillette còn lướt sóng cải tiến dao cạo mà đối thủ khó theo, chiếm hơn 90% thị trường ở nhiều nước.</li>
+    <li><strong>GEICO và "công thức phẫu thuật ung thư":</strong> những người chuyên cứu doanh nghiệp ốm tìm phần lành mạnh còn tự sống được rồi cắt bỏ phần còn lại. GEICO có lõi tuyệt vời nhưng, <strong>bị thành công đánh lừa</strong>, đã làm chuyện dại và lỗ nặng; những người mới đến cắt bỏ sự dại dột, và Berkshire kiếm bộn một cách thụ động.</li>
+  </ul>
+
+  <div class="takeaway">
+    <span class="tag">Bài học cốt lõi</span>
+    <ul>
+      <li>Giữ lâu để thuế hoãn lại làm việc cho bạn, nhưng đừng để thuế dẫn dắt quyết định.</li>
+      <li>Công ty tuyệt vời vẫn cần giá hợp lý.</li>
+      <li>Tìm sức mạnh định giá chưa khai thác, vị thế "kẻ thắng lấy hết", và lõi tốt bị sự dại dột che lấp.</li>
+    </ul>
+  </div>
+
+  <!-- 10 -->
+  <h2 id="nghe-va-hau-ky"><span class="num">Phần 10 · Kết &amp; hậu ký</span>Nghề quản lý đầu tư, hậu ký 2006 và hỏi đáp</h2>
+
+  <h3>Một nghề không tạo giá trị ròng</h3>
+  <p>Xét tổng thể, <strong>ngành quản lý đầu tư không tạo giá trị gia tăng ròng</strong> cho người mua — khác nghề ống nước hay y khoa. Đa số đối phó bằng <strong>chối bỏ tâm lý</strong>, như bác sĩ nắn xương; Munger khuyên đừng. Một số ít có thể tạo giá trị, nhưng cần thêm kỷ luật "gọi tên cú đánh" và dồn tiền, không chỉ thông minh. Ông chỉ nói về cổ phiếu Mỹ; với tiền tệ và các lĩnh vực khác, ông "bất khả tri". Một sinh viên viết cho giáo sư Babcock rằng thử thách "20 khoản đầu tư" khiến cậu coi đầu tư như hôn nhân hơn là hẹn hò.</p>
+
+  <h3>Hậu ký 2006: Harvard, Yale và kẻ bắt chước</h3>
+  <p>Munger giải thích thành công vượt bậc của quỹ Harvard và Yale bằng bốn yếu tố: (1) <strong>đòn bẩy qua quỹ LBO</strong>, an toàn hơn tài khoản ký quỹ; (2) chọn được <strong>nhà quản lý giỏi vượt trội</strong> và nhờ uy tín vào được các quỹ đầu tư mạo hiểm tốt nhất — bằng chứng thị trường không hoàn toàn hiệu quả; (3) khôn ngoan bước vào mảng phi truyền thống như trái phiếu doanh nghiệp khó khăn, trái phiếu nước ngoài lãi cao, chênh lệch thu nhập cố định; (4) gió xuôi từ lãi suất giảm và P/E tăng.</p>
+  <p>Ông vui vì kỹ năng học thuật hữu ích ở đời (như Thales thuê hết máy ép ô-liu trước vụ mùa bội thu), nhưng lo các tổ chức khác bị <strong>đố kỵ và người bán hàng</strong> kéo vào bắt chước — như cuối bong bóng công nghệ, khoảng 90 tỷ đô đổ vào dự án kém chất lượng, có thể lỗ ròng tới 45 tỷ. Bài học phản trực giác: đôi khi nên <strong>giảm chính phần vừa hiệu quả nhất</strong>, và giảm nhu cầu thay vì tăng rủi ro. Cuốn <em>Fortune's Formula</em> (Poundstone) gom bằng chứng rằng người có kỹ năng khác thường vẫn thắng thị trường, kể cả Claude Shannon với phương pháp rất giống Munger.</p>
+
+  <h3>Hỏi đáp — ý chính</h3>
+  <ul class="plain">
+    <li><strong>Tiết kiệm hưu trí:</strong> tiêu ít hơn kiếm, luôn để dành, dùng tài khoản hoãn thuế.</li>
+    <li><strong>Đánh giá thương vụ mua lại:</strong> ít thước đo tài chính, nhiều câu hỏi định tính — tin được ban lãnh đạo không, có hại danh tiếng không, điều gì có thể hỏng, có hiểu doanh nghiệp không, có cần bơm vốn không, dòng tiền ra sao; chu kỳ không sao nếu giá hợp lý.</li>
+    <li><strong>Sự nghiệp:</strong> đừng bán thứ mình không mua, đừng làm cho người mình không ngưỡng mộ, chỉ làm với người mình thích — với Warren, ông có cả ba.</li>
+    <li><strong>Cuộc đời:</strong> mỗi ngày khôn hơn một chút, làm tròn bổn phận, tiến từng bước; đối phó khó khăn bằng kỳ vọng thấp, óc hài hước và tình thân; trên hết, thích nghi với thay đổi.</li>
+  </ul>
+  <div class="quote">
+    <p>"Bạn không cần xuất chúng, chỉ cần khôn ngoan hơn người khác một chút, xét trung bình, trong một thời gian rất, rất dài."</p>
+    <cite>Charlie Munger</cite>
+  </div>
+
+  <div class="takeaway">
+    <span class="tag">Bài học cốt lõi</span>
+    <ul>
+      <li>Đối diện sự thật về nghề của mình thay vì chối bỏ.</li>
+      <li>Cảnh giác với sự bắt chước do đố kỵ và người bán thúc đẩy.</li>
+      <li>Đánh giá bằng câu hỏi định tính: con người, sự hiểu biết, điều có thể hỏng.</li>
+      <li>Kiên trì khôn ngoan hơn một chút, trong thời gian rất dài.</li>
+    </ul>
+  </div>
+
+  <nav class="nav" style="margin-top:3rem">
+    <a href="Chuong-04-Bai-01.html">← Bài 1</a>
+    <a href="index.html">Mục lục</a>
+    <a href="Chuong-04-Bai-03.html">Tiếp: Bài 3 →</a>
+  </nav>
+
+  <footer class="foot">
+    <p><strong>Nguồn:</strong> Poor Charlie's Almanack — The Wit and Wisdom of Charles T. Munger, Chương 4 — Bài 2 "A Lesson on Elementary, Worldly Wisdom as It Relates to Investment Management and Business" (USC, 14/4/1994), kèm hậu ký 2006 và hỏi đáp, trang 161–224.</p>
+    <p>Bản tóm lược, diễn giải tiếng Việt để đọc nội bộ; không phải bản dịch nguyên văn. Câu trích là đoạn ngắn dịch sát nguyên tác.</p>
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 5. Khách hỏi một câu, AI đi tìm nhiều câu | Học AEO</title>
+<meta name="description" content="Nên viết gì để AI tìm là thấy?">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#noi-dung">Tới nội dung</a>
+<header class="hero"><div class="wrap">
+<nav class="bar" aria-label="Điều hướng"><a href="../index.html">← Danh sách bài học</a><span>Bài 5/12</span></nav>
+<div class="lesson-head"><span class="n" aria-hidden="true">5</span><h1>Khách hỏi một câu, AI đi tìm nhiều câu</h1></div>
+</div></header>
+<main class="wrap" id="noi-dung">
+<div class="layout">
+<nav class="toc" aria-label="Trong bài này"><details open><summary>Trong bài này</summary><ol>
+<li><a href="#muc-1">Mở bài</a></li>
+<li><a href="#muc-2">1. Query fan-out là gì?</a></li>
+<li><a href="#muc-3">2. Đừng cố đoán trúng từng chữ</a></li>
+<li><a href="#muc-4">3. Ba bước AI làm sau lưng bạn</a></li>
+<li><a href="#muc-8">4. Chuyện của ActiveCampaign</a></li>
+</ol></details></nav>
+<article>
+<h2 id="muc-1">Mở bài</h2>
+<p>Thấy AI trả lời một câu mà không có tên mình, ai cũng nghĩ ngay: &quot;Viết một bài thật hay cho câu đó là được.&quot;</p>
+<p>Với SEO, cách nghĩ này hợp lý. Nhưng với AI thì chưa đúng, vì <strong>AI không tìm đúng câu đó</strong>. Nó tự đặt ra vài câu khác để tìm, rồi chỉ lấy về một đoạn, không lấy cả trang.</p>
+<h2 id="muc-2">1. Query fan-out là gì?</h2>
+<p>Khách đưa ra một prompt, AI tách ra thành vài lượt tìm kiếm ngầm rồi mới trả lời. Việc tách đó gọi là <strong>query fan-out</strong>.</p>
+<p>Ví dụ có người hỏi:</p>
+<blockquote><p><em>&quot;Tôi đang tập cho giải marathon đầu tiên. Giày chạy nam nào tốt nhất, và thử ở đâu tại Brooklyn?&quot;</em></p></blockquote>
+<p>Một câu mà hỏi tới ba chuyện. Trên mạng không có trang nào mang đúng tiêu đề ấy. AI sẽ tách ra:</p>
+<ul><li>giày chạy tốt nhất để tập marathon</li>
+<li>cửa hàng giày chạy bộ ở Brooklyn</li>
+<li>cách chọn giày marathon cho người mới</li></ul>
+<p>Mỗi câu được tìm riêng, rồi AI tổng hợp lại thành câu trả lời.</p>
+<p>Như vậy, bạn không cạnh tranh ở câu khách gõ. Bạn cạnh tranh ở <strong>những câu AI tự nghĩ ra thay cho khách</strong>.</p>
+<h2 id="muc-3">2. Đừng cố đoán trúng từng chữ</h2>
+<p>Theo Profound, mỗi câu hỏi sinh ra chừng hai lượt tìm ngầm. Riêng trên ChatGPT, <strong>91%</strong> các lượt tìm đó không câu nào giống câu nào.</p>
+<p>Nghĩa là không có một cụm từ cố định để mà nhắm. Thứ không đổi là <strong>chủ đề</strong> nằm bên dưới. Hãy làm cho chắc cả chủ đề.</p>
+<h2 id="muc-4">3. Ba bước AI làm sau lưng bạn</h2>
+<h3 id="muc-5">Bước 1: Mở rộng câu hỏi (<em>expansion</em>)</h3>
+<p>AI không chỉ nói lại câu hỏi theo cách khác. Nó đoán cả điều khách <strong>chưa nói ra</strong>, gọi là <strong>latent intent</strong>.</p>
+<p>Người hỏi mua giày marathon thì gần như chắc chắn cũng lo chuyện bao lâu giày mới êm chân, chạy có dễ chấn thương không. Họ không nói, nhưng AI vẫn tính vào.</p>
+<h3 id="muc-6">Bước 2: Chọn nơi tìm cho từng lượt (<em>routing</em>)</h3>
+<ul><li>Tìm giáo án tập luyện thì cần bài dài, có bảng.</li>
+<li>Tìm danh sách công cụ thì cần trang sản phẩm.</li>
+<li>Tìm cách làm thì cần video.</li></ul>
+<p>Nhiều bài hay bị loại ở bước này. AI đang cần cái bảng mà bạn chỉ có bài blog thì coi như không có mặt.</p>
+<h3 id="muc-7">Bước 3: Chọn lọc (<em>selection</em>)</h3>
+<p>AI gom về nhiều hơn mức nó cần, nên phần lớn bị bỏ. Đoạn nào <strong>tách ra khỏi trang mà vẫn hiểu được</strong> thì dễ được giữ lại. Đặc điểm này gọi là <strong>extractability</strong>.</p>
+<p>Cùng một lịch tập, để trong bảng có tiêu đề rõ ràng thì AI lấy ngay. Nằm lẫn trong một đoạn văn dài thì khó lấy, AI có thể tìm trang khác.</p>
+<h2 id="muc-8">4. Chuyện của ActiveCampaign</h2>
+<p>ActiveCampaign làm phần mềm marketing tự động. Họ kết nối với WhatsApp rất tốt mà hỏi AI thì gần như không thấy tên. Hồi tháng 12, cả nhóm câu hỏi về kết nối kênh, họ có 43,2% visibility, đứng thứ tư.</p>
+<p>Họ không viết một bài cho một keyword. Họ <strong>lập ra cả một cụm chủ đề</strong> (<em>topic cluster</em>): SMS, WhatsApp, từng tính năng một, và cả cách gọi chung như &quot;phần mềm marketing WhatsApp&quot;. Rồi làm cho đủ: 7 bài mới, hơn chục trang cũ được sửa lại, có hướng dẫn, trang so sánh, case study và FAQ.</p>
+<p>Trang của họ trông rất dễ lấy: tiêu đề rõ, có bảng, chia phần gọn gàng, cuối trang có hỏi đáp.</p>
+<p>Tháng 4 họ lên hạng nhất. Tháng 5 visibility đạt 63,5%. Riêng câu &quot;phần mềm marketing WhatsApp&quot; đi từ gần như số không hồi tháng 1 lên 61%.</p>
+<p>Điều đáng chú ý là họ chỉ viết mới 7 bài. Họ thành công vì <strong>chọn một cụm rồi làm cho đầy đủ</strong>, chứ không phải vì viết cho nhiều.</p>
+</article>
+</div>
+<nav class="pager" aria-label="Chuyển bài"><a class="prev" href="bai-4-retrieval.html" rel="prev"><small>← Bài trước</small><b>Bài 4. Khi AI đi tìm, nó có tới được trang của mình không?</b></a><a class="next" href="bai-6-duoc-nhac-va-duoc-trich.html" rel="next"><small>Bài tiếp theo →</small><b>Bài 6. &quot;Mình đang hạng nhất!&quot; Đã đủ để yên tâm chưa?</b></a></nav>
+</main>
+</body>
+</html>

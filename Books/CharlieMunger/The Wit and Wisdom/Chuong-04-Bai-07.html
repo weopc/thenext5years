@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chương 4 · Bài 7 — Hội nghị bàn tròn về Từ thiện (Philanthropy Roundtable)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --ground:#E6E9E4; --surface:#EFF1ED; --frame:#C3CBC4; --frame-soft:#D6DCD6;
+  --ink:#1F2A2E; --ink-soft:#4C5A5E; --ink-faint:#78868A;
+  --accent:#2E6B5E; --accent-wash:#DCE6E0; --brass:#836D1C; --brass-wash:#E9E5D1;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ground:#141A1C; --surface:#1C2427; --frame:#33403F; --frame-soft:#26312F;
+  --ink:#DCE2DE; --ink-soft:#A3B0AD; --ink-faint:#78857F;
+  --accent:#63B29C; --accent-wash:#1E2E2B; --brass:#C9A94A; --brass-wash:#2A2718;
+}}
+:root[data-theme="dark"]{
+  --ground:#141A1C; --surface:#1C2427; --frame:#33403F; --frame-soft:#26312F;
+  --ink:#DCE2DE; --ink-soft:#A3B0AD; --ink-faint:#78857F;
+  --accent:#63B29C; --accent-wash:#1E2E2B; --brass:#C9A94A; --brass-wash:#2A2718;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);
+  font-family:"Be Vietnam Pro",system-ui,-apple-system,sans-serif;font-weight:300;
+  line-height:1.72;-webkit-font-smoothing:antialiased;}
+.wrap{max-width:52rem;margin:0 auto;padding:clamp(2rem,5vw,4rem) clamp(1.1rem,4vw,2.2rem) 5rem}
+
+.eyebrow{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.72rem;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--accent);
+  display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.1rem}
+.eyebrow i{color:var(--ink-faint);font-style:normal}
+h1{font-family:Spectral,Georgia,serif;font-weight:700;
+  font-size:clamp(2.1rem,6vw,3.4rem);line-height:1.06;letter-spacing:-.02em;
+  margin:0 0 1rem;text-wrap:balance}
+h1 em{font-style:italic;font-weight:400;color:var(--accent)}
+.lede{font-family:Spectral,Georgia,serif;font-size:clamp(1.08rem,2.3vw,1.3rem);
+  line-height:1.6;color:var(--ink-soft);margin:0;max-width:40ch}
+.lede b{color:var(--ink);font-weight:600}
+.hero{padding-bottom:2rem;border-bottom:1px solid var(--frame)}
+
+h2{font-family:Spectral,Georgia,serif;font-weight:600;font-size:clamp(1.5rem,3.4vw,1.9rem);
+  letter-spacing:-.01em;margin:3.4rem 0 .4rem;line-height:1.18}
+h2 .num{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--brass);
+  letter-spacing:.12em;display:block;margin-bottom:.35rem;font-weight:500}
+h3{font-family:Spectral,Georgia,serif;font-weight:600;font-size:1.18rem;
+  margin:2rem 0 .3rem;color:var(--ink)}
+.sub{font-size:.92rem;color:var(--ink-faint);font-style:italic;margin:.1rem 0 1.1rem}
+p{margin:0 0 1.05rem}
+strong{color:var(--ink);font-weight:600}
+em{font-style:italic}
+
+.quote{border-left:3px solid var(--accent);background:var(--surface);
+  padding:1.05rem 1.3rem;margin:1.6rem 0;border-radius:0 4px 4px 0}
+.quote p{font-family:Spectral,Georgia,serif;font-style:italic;font-size:1.08rem;
+  line-height:1.56;color:var(--ink);margin:0}
+.quote cite{display:block;margin-top:.6rem;font-family:"IBM Plex Mono",monospace;
+  font-style:normal;font-size:.72rem;letter-spacing:.1em;color:var(--ink-faint);text-transform:uppercase}
+
+.takeaway{background:var(--accent-wash);border:1px solid var(--frame-soft);
+  border-radius:6px;padding:1.2rem 1.35rem;margin:1.7rem 0}
+.takeaway .tag{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--accent);font-weight:500;display:block;margin-bottom:.5rem}
+.takeaway p:last-child{margin-bottom:0}
+.takeaway ul{margin:.3rem 0 0;padding-left:1.1rem}
+.takeaway li{margin-bottom:.4rem}
+
+ul.plain{padding-left:1.15rem;margin:0 0 1.1rem}
+ul.plain li{margin-bottom:.55rem}
+
+.divider{height:1px;background:var(--frame);margin:2.8rem 0;border:0}
+
+.foot{margin-top:4rem;padding-top:1.6rem;border-top:1px solid var(--frame);
+  font-size:.82rem;color:var(--ink-faint);line-height:1.6}
+.foot a{color:var(--accent)}
+
+.toggle{position:fixed;top:1rem;right:1rem;background:var(--surface);
+  border:1px solid var(--frame);color:var(--ink-soft);border-radius:999px;
+  padding:.4rem .85rem;font-family:"IBM Plex Mono",monospace;font-size:.68rem;
+  letter-spacing:.1em;cursor:pointer;text-transform:uppercase}
+.toggle:hover{color:var(--accent);border-color:var(--accent)}
+
+@media(max-width:600px){.toggle{top:.6rem;right:.6rem}}
+.nav{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-family:"IBM Plex Mono",monospace;font-size:.74rem;letter-spacing:.08em;margin:0 0 2rem}
+.nav a{color:var(--accent);text-decoration:none;border:1px solid var(--frame);border-radius:999px;padding:.35rem .8rem}
+.nav a:hover{border-color:var(--accent)}
+.toc{background:var(--surface);border:1px solid var(--frame);border-radius:6px;padding:1rem 1.3rem;margin:2rem 0}
+.toc ol{margin:.4rem 0 0;padding-left:1.2rem}.toc a{color:var(--ink-soft);text-decoration:none}.toc a:hover{color:var(--accent)}
+</style>
+</head>
+<body>
+<button class="toggle" onclick="var r=document.documentElement;r.setAttribute('data-theme',r.getAttribute('data-theme')==='dark'?'light':'dark')">Sáng / Tối</button>
+<div class="wrap">
+
+  <nav class="nav">
+    <a href="Chuong-04-Bai-06.html">← Bài 6</a>
+    <a href="index.html">Mục lục</a>
+    <a href="Chuong-04-Bai-08.html">Tiếp: Bài 8 →</a>
+  </nav>
+
+  <header class="hero">
+    <div class="eyebrow">Trí Tuệ &amp; Minh Triết Của Charlie Munger <i>/</i> Chương 4</div>
+    <h1>Chương 4 · Bài 7 — <em>Hội nghị bàn tròn</em> về Từ thiện (Philanthropy Roundtable)</h1>
+    <p class="lede">Munger bàn về <b>"hiệu ứng của cải" (wealth effect)</b> từ giá cổ phiếu tăng vọt và đặt ra khái niệm <b>"febezzlement"</b>: lãng phí trong quản lý đầu tư vận hành y như một vụ biển thủ chưa bị phát hiện.</p>
+  </header>
+
+  <nav class="toc">
+    <strong>Nội dung</strong>
+    <ol>
+      <li><a href="#boi-canh">Bối cảnh</a></li>
+      <li><a href="#wealth-effect">Hiệu ứng của cải bị đánh giá thấp</a></li>
+      <li><a href="#bezzle">Từ "bezzle" đến "febezzlement"</a></li>
+      <li><a href="#bong-bong">Cổ phiếu như tranh Rembrandt và sự dại dột đám đông</a></li>
+      <li><a href="#he-qua">Hệ quả cho nền kinh tế và các quỹ</a></li>
+      <li><a href="#nhin-lai">Nhìn lại: khi chi phí nuốt hết lợi nhuận</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="boi-canh"><span class="num">Mở đầu</span>Bối cảnh</h2>
+  <p>Bài nói tại <strong>buổi họp điểm tâm của Philanthropy Roundtable</strong> ở Pasadena ngày <strong>10/11/2000</strong>. Như bài trước, mục tiêu là giúp các quỹ từ thiện đầu tư ít lãng phí hơn; Munger cho rằng họ thiếu khôn ngoan vì không hiểu hoạt động đầu tư của mình trong hệ thống lớn hơn. Ông mở đầu bằng lời thú nhận: chưa từng học một khóa kinh tế nào, chưa từng kiếm đồng nào nhờ dự đoán vĩ mô.</p>
+
+  <h2 id="wealth-effect"><span class="num">Phần 1</span>Hiệu ứng của cải bị đánh giá thấp</h2>
+  <p>Ai cũng đồng ý giá cổ phiếu tăng thì người ta tiêu nhiều hơn, và chi tiêu rất quan trọng với kinh tế vĩ mô. Nhưng độ lớn, thời điểm và các vòng phản hồi (chi tiêu đẩy giá cổ phiếu, giá cổ phiếu đẩy chi tiêu và lợi nhuận doanh nghiệp) là những câu đố không bao giờ giải chặt chẽ như vật lý. Munger tin phần lớn tiến sĩ kinh tế <strong>đánh giá thấp</strong> hiệu ứng này trong điều kiện cực đoan hiện nay, vì hai lý do: giá cổ phiếu chưa bao giờ tăng nhanh hơn GNP đến thế, và <strong>Nhật Bản</strong> cho thấy chiều ngược lại đáng sợ ra sao — sau bong bóng tài sản đi kèm tham nhũng, thâm hụt ngân sách khổng lồ và lãi suất gần 0 suốt nhiều năm vẫn không vực được chi tiêu.</p>
+
+  <h3>Lập luận chính thống và chỗ nó nhìn sai</h3>
+  <p>Giới kinh tế, dựa vào dữ liệu Fed, cho rằng hiệu ứng không lớn: cổ phiếu chưa tới một phần ba tài sản hộ gia đình, lại tập trung cực độ (1% hộ giàu nhất nắm khoảng 50%, 80% hộ dưới chỉ nắm 4%), nên mười năm bùng nổ có lẽ chỉ làm chi tiêu tăng dưới 0,5%/năm. Munger cho rằng họ nhìn sai con số. Dữ liệu Fed bỏ sót <strong>quỹ hưu trí</strong>: một nha sĩ 63 tuổi thấy cổ phiếu GE trong quỹ hưu trí tăng từ 1 lên 2 triệu USD bèn đổi chiếc Chevrolet cũ lấy Cadillac thuê. Với Munger đó là hiệu ứng của cải rõ ràng; với dữ liệu Fed, nó trông như ông nha sĩ tiêu hoang.</p>
+
+  <div class="takeaway">
+    <span class="tag">Bài học cốt lõi</span>
+    <ul>
+      <li>Giá tài sản và chi tiêu tác động qua lại theo cách khó mô hình hóa.</li>
+      <li>Nhật Bản cho thấy công cụ tài khóa và tiền tệ có thể bất lực sau khi bong bóng vỡ.</li>
+      <li>Dữ liệu tổng hợp có thể che mất cơ chế thật, như hiệu ứng qua quỹ hưu trí.</li>
+    </ul>
+  </div>
+
+  <h2 id="bezzle"><span class="num">Phần 2</span>Từ "bezzle" đến "febezzlement"</h2>
+  <p><strong>John Kenneth Galbraith</strong> đặt ra từ <strong>"bezzle"</strong> (từ "embezzle" — biển thủ) để chỉ khoản biển thủ chưa bị phát hiện. Nó kích thích chi tiêu rất mạnh vì cả hai bên đều thấy mình giàu: kẻ biển thủ có thêm thu nhập, còn nạn nhân chưa biết mình mất gì. Giống như chính phủ in tiền mua hàng (hiệu ứng số nhân Keynes), khác với một giao dịch trung thực giữa thợ may và thợ giày vốn không làm tổng chi tiêu tăng. Galbraith dừng lại vì nghĩ "bezzle" không thể lớn: trộm cắp quy mô lớn sớm muộn sẽ lộ.</p>
+  <p>Munger hỏi tiếp: có thứ <strong>tương đương chức năng</strong> nào vừa lớn vừa không tự hủy? Ông đặt ra <strong>"febezzle"</strong>, <strong>"febezzlement"</strong> và <strong>"febezzlers"</strong> — và chỉ thẳng vào khán phòng.</p>
+  <div class="quote">
+    <p>"Tôi nghĩ các vị đã tạo ra rất nhiều 'febezzle' qua cách quản lý đầu tư dại dột đối với khối cổ phiếu lớn của mình."</p>
+    <cite>Charlie Munger</cite>
+  </div>
+  <p>Khi một quỹ phí phạm 3% tài sản mỗi năm cho chi phí đầu tư vô ích trong lúc cổ phiếu tăng mạnh, quỹ vẫn thấy mình giàu, còn người nhận 3% tin rằng mình kiếm tiền chính đáng. Nó giống biển thủ nhưng <strong>không tự giới hạn</strong>, có thể tự nuôi mình rất lâu. Thu nhập của những người hưởng phí thực chất là chi tiêu từ một hiệu ứng của cải trá hình.</p>
+  <p>Với thế hệ trọng tiết kiệm, thật nghịch lý khi kinh tế học ca ngợi chi tiêu dại dột (<strong>"foolexures"</strong>), nay thêm cả febezzlement.</p>
+  <div class="quote">
+    <p>"Người ta nên nhìn nhận thực tế ngay cả khi không thích nó — nhất là khi không thích nó."</p>
+    <cite>Charlie Munger</cite>
+  </div>
+  <p>Con số 3% có lẽ còn thấp. Một nghiên cứu cho thấy trong 15 năm, quỹ cổ phiếu trung bình đạt 12,8%/năm nhưng nhà đầu tư quỹ điển hình chỉ đạt 7,25%, tức tụt thêm hơn 5%/năm. Munger cho rằng nguyên nhân lớn là thói rút tiền khỏi nhà quản lý đang kém để dồn vào nhà quản lý đang "nóng", và đó cũng là thói mà các quỹ từ thiện đang mắc.</p>
+
+  <div class="takeaway">
+    <span class="tag">Bài học cốt lõi</span>
+    <ul>
+      <li>Biển thủ chưa lộ làm mọi bên đều thấy mình giàu, nên kích thích chi tiêu.</li>
+      <li>Phí đầu tư lãng phí là "febezzle": hiệu ứng tương tự nhưng không bị phát hiện, không tự dừng.</li>
+      <li>Đổi nhà quản lý theo thành tích ngắn hạn có thể làm mất thêm hơn 5%/năm.</li>
+    </ul>
+  </div>
+
+  <h2 id="bong-bong"><span class="num">Phần 3</span>Cổ phiếu như tranh Rembrandt và sự dại dột đám đông</h2>
+  <p>Cộng thêm khoảng <strong>750 tỷ USD</strong> của cải từ <strong>quyền chọn cổ phiếu cho nhân viên</strong> (một phần cũng là febezzle nhờ cách kế toán đồi bại), mỗi 100 điểm S&amp;P thêm khoảng 1.000 tỷ USD giá trị, cùng hiệu ứng số nhân — hiệu ứng của cải vĩ mô lớn hơn nhiều so với người ta nghĩ.</p>
+  <p>Cổ phiếu được định giá một phần <strong>như trái phiếu</strong> (dựa trên dòng tiền tương lai), một phần <strong>như tranh Rembrandt</strong> (mua vì giá đã tăng). Một quỹ hưu trí lớn của Anh từng mua đồ cổ để bán sau mười năm. Nếu mọi quỹ hưu trí, hay chỉ một nửa, dồn tiền vào đồ cổ thì hậu quả vĩ mô sẽ tệ — và nếu một nửa giá trị cổ phiếu là do cơn cuồng thì tình hình cũng chẳng khác.</p>
+  <p>Điều này trái với thuyết <strong>thị trường hiệu quả</strong> dạng mạnh, thứ mà các giáo sư dạy như kinh thánh vì quá tin mô hình "con người duy lý" và bỏ qua mô hình "con người dại dột" của tâm lý học. <strong>Sự dại dột đám đông</strong> giải thích cả hành vi đầu tư của nhiều quỹ: mỗi tổ chức sợ nhất là làm khác đám đông.</p>
+
+  <div class="takeaway">
+    <span class="tag">Bài học cốt lõi</span>
+    <ul>
+      <li>Giá cổ phiếu vừa phản ánh giá trị vừa chứa yếu tố đầu cơ kiểu tranh quý.</li>
+      <li>Mô hình con người duy lý bỏ qua tâm lý bầy đàn.</li>
+      <li>Sợ khác đám đông là nguồn gốc của nhiều thông lệ đầu tư dại dột.</li>
+    </ul>
+  </div>
+
+  <h2 id="he-qua"><span class="num">Phần 4</span>Hệ quả cho nền kinh tế và các quỹ</h2>
+  <p>Nếu thịnh vượng hiện nay được hiệu ứng của cải, kể cả những phần "đáng ghê tởm", đẩy lên mạnh hơn các đợt bùng nổ trước, thì chiều xuống cũng sẽ mạnh hơn. Munger còn đoán mỗi đô la thị trường giảm kéo tiêu dùng xuống mạnh hơn mỗi đô la thị trường tăng kéo lên. Ông nêu khả năng có <strong>"hiệu ứng đạo đức" (virtue effects)</strong>: kế toán kép từng giúp Venice cực thịnh, còn kế toán gian dối lan rộng sẽ gây hậu quả dài hạn. Khi thị trường tài chính bắt đầu giống Sodom và Gomorrah, hãy sợ hậu quả dù đang hưởng lợi.</p>
+  <p>Một tổ chức dại dột theo một cách thì dễ dại dột theo cách khác, nên việc cho tiền của các quỹ có lẽ cũng cần cải thiện nhiều như việc đầu tư. Munger đưa ra hai quy tắc: theo <strong>Samuel Johnson</strong>, người giữ trọng trách mà để mình mãi ngu dốt trong khi dễ dàng học được là phản bội nghĩa vụ đạo đức; và theo quảng cáo máy công cụ <strong>Warner &amp; Swasey</strong>, người cần máy mới mà chưa mua thì đã đang trả tiền cho nó. Điều này đúng cả với công cụ tư duy.</p>
+
+  <div class="takeaway">
+    <span class="tag">Bài học cốt lõi</span>
+    <ul>
+      <li>Hiệu ứng của cải có thể bất đối xứng: chiều giảm mạnh hơn chiều tăng.</li>
+      <li>Đạo đức, như kế toán trung thực, có hệ quả kinh tế dài hạn.</li>
+      <li>Thiếu công cụ tư duy đúng nghĩa là bạn đã đang trả giá cho nó.</li>
+    </ul>
+  </div>
+
+  <h2 id="nhin-lai"><span class="num">Phần 5</span>Nhìn lại: khi chi phí nuốt hết lợi nhuận</h2>
+  <p>Viết năm 2006, Munger ghi nhận bài nói đến đúng lúc: ngay sau đó cổ phiếu, nhất là công nghệ, lao dốc. Nhưng không một nhà kinh tế nào tranh luận với ông về febezzlement.</p>
+  <p>Ông đẩy lập luận thêm một bước bằng thí nghiệm tư duy: giả sử giá cổ phiếu tăng 200% còn lợi nhuận doanh nghiệp đứng yên, và chi phí đầu tư tăng theo giá cổ phiếu đến mức vượt toàn bộ lợi nhuận có thể phân phối. Khi đó cổ đông nói chung không nhận được gì ròng, chỉ có thể lấy tiền bằng cách bán cho "tiền mới", và người mua mới phải tin giá sẽ tăng mãi. Đó là sự pha trộn của <strong>sòng bạc với phần nhà cái tham lam, mô hình kiểu Ponzi và bong bóng đầu cơ</strong>, chẳng thể giúp phân bổ vốn cho xã hội.</p>
+  <div class="quote">
+    <p>"Một tình trạng như vậy, hay thậm chí một phiên bản nhẹ hơn, sẽ làm giảm danh tiếng của đất nước chúng ta — và điều đó là xứng đáng."</p>
+    <cite>Charlie Munger, 2006</cite>
+  </div>
+
+  <div class="takeaway">
+    <span class="tag">Bài học cốt lõi</span>
+    <ul>
+      <li>Khi chi phí đầu tư nuốt hết lợi nhuận, thị trường thành trò chơi chuyền tay.</li>
+    </ul>
+  </div>
+
+  <nav class="nav">
+    <a href="Chuong-04-Bai-06.html">← Bài 6</a>
+    <a href="index.html">Mục lục</a>
+    <a href="Chuong-04-Bai-08.html">Tiếp: Bài 8 →</a>
+  </nav>
+
+  <footer class="foot">
+    <p><strong>Nguồn:</strong> Poor Charlie's Almanack — The Wit and Wisdom of Charles T. Munger, Chương 4, Bài 7 "Philanthropy Roundtable" (trang 364–379).</p>
+    <p>Bản tiếng Việt là <strong>tóm lược và diễn giải</strong> phục vụ đọc hiểu nội bộ, không phải bản dịch nguyên văn. Các câu trích là đoạn ngắn được dịch sát.</p>
+  </footer>
+
+</div>
+</body>
+</html>

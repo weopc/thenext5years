@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chương 4 · Bài 10 — Diễn văn tốt nghiệp Trường Luật USC Gould (2007)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --ground:#E6E9E4; --surface:#EFF1ED; --frame:#C3CBC4; --frame-soft:#D6DCD6;
+  --ink:#1F2A2E; --ink-soft:#4C5A5E; --ink-faint:#78868A;
+  --accent:#2E6B5E; --accent-wash:#DCE6E0; --brass:#836D1C; --brass-wash:#E9E5D1;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ground:#141A1C; --surface:#1C2427; --frame:#33403F; --frame-soft:#26312F;
+  --ink:#DCE2DE; --ink-soft:#A3B0AD; --ink-faint:#78857F;
+  --accent:#63B29C; --accent-wash:#1E2E2B; --brass:#C9A94A; --brass-wash:#2A2718;
+}}
+:root[data-theme="dark"]{
+  --ground:#141A1C; --surface:#1C2427; --frame:#33403F; --frame-soft:#26312F;
+  --ink:#DCE2DE; --ink-soft:#A3B0AD; --ink-faint:#78857F;
+  --accent:#63B29C; --accent-wash:#1E2E2B; --brass:#C9A94A; --brass-wash:#2A2718;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);
+  font-family:"Be Vietnam Pro",system-ui,-apple-system,sans-serif;font-weight:300;
+  line-height:1.72;-webkit-font-smoothing:antialiased;}
+.wrap{max-width:52rem;margin:0 auto;padding:clamp(2rem,5vw,4rem) clamp(1.1rem,4vw,2.2rem) 5rem}
+
+.eyebrow{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.72rem;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--accent);
+  display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.1rem}
+.eyebrow i{color:var(--ink-faint);font-style:normal}
+h1{font-family:Spectral,Georgia,serif;font-weight:700;
+  font-size:clamp(2.1rem,6vw,3.4rem);line-height:1.06;letter-spacing:-.02em;
+  margin:0 0 1rem;text-wrap:balance}
+h1 em{font-style:italic;font-weight:400;color:var(--accent)}
+.lede{font-family:Spectral,Georgia,serif;font-size:clamp(1.08rem,2.3vw,1.3rem);
+  line-height:1.6;color:var(--ink-soft);margin:0;max-width:40ch}
+.lede b{color:var(--ink);font-weight:600}
+.hero{padding-bottom:2rem;border-bottom:1px solid var(--frame)}
+
+h2{font-family:Spectral,Georgia,serif;font-weight:600;font-size:clamp(1.5rem,3.4vw,1.9rem);
+  letter-spacing:-.01em;margin:3.4rem 0 .4rem;line-height:1.18}
+h2 .num{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--brass);
+  letter-spacing:.12em;display:block;margin-bottom:.35rem;font-weight:500}
+h3{font-family:Spectral,Georgia,serif;font-weight:600;font-size:1.18rem;
+  margin:2rem 0 .3rem;color:var(--ink)}
+.sub{font-size:.92rem;color:var(--ink-faint);font-style:italic;margin:.1rem 0 1.1rem}
+p{margin:0 0 1.05rem}
+strong{color:var(--ink);font-weight:600}
+em{font-style:italic}
+
+.quote{border-left:3px solid var(--accent);background:var(--surface);
+  padding:1.05rem 1.3rem;margin:1.6rem 0;border-radius:0 4px 4px 0}
+.quote p{font-family:Spectral,Georgia,serif;font-style:italic;font-size:1.08rem;
+  line-height:1.56;color:var(--ink);margin:0}
+.quote cite{display:block;margin-top:.6rem;font-family:"IBM Plex Mono",monospace;
+  font-style:normal;font-size:.72rem;letter-spacing:.1em;color:var(--ink-faint);text-transform:uppercase}
+
+.takeaway{background:var(--accent-wash);border:1px solid var(--frame-soft);
+  border-radius:6px;padding:1.2rem 1.35rem;margin:1.7rem 0}
+.takeaway .tag{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--accent);font-weight:500;display:block;margin-bottom:.5rem}
+.takeaway p:last-child{margin-bottom:0}
+.takeaway ul{margin:.3rem 0 0;padding-left:1.1rem}
+.takeaway li{margin-bottom:.4rem}
+
+ul.plain{padding-left:1.15rem;margin:0 0 1.1rem}
+ul.plain li{margin-bottom:.55rem}
+
+.divider{height:1px;background:var(--frame);margin:2.8rem 0;border:0}
+
+.foot{margin-top:4rem;padding-top:1.6rem;border-top:1px solid var(--frame);
+  font-size:.82rem;color:var(--ink-faint);line-height:1.6}
+.foot a{color:var(--accent)}
+
+.toggle{position:fixed;top:1rem;right:1rem;background:var(--surface);
+  border:1px solid var(--frame);color:var(--ink-soft);border-radius:999px;
+  padding:.4rem .85rem;font-family:"IBM Plex Mono",monospace;font-size:.68rem;
+  letter-spacing:.1em;cursor:pointer;text-transform:uppercase}
+.toggle:hover{color:var(--accent);border-color:var(--accent)}
+
+@media(max-width:600px){.toggle{top:.6rem;right:.6rem}}
+.nav{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-family:"IBM Plex Mono",monospace;font-size:.74rem;letter-spacing:.08em;margin:0 0 2rem}
+.nav a{color:var(--accent);text-decoration:none;border:1px solid var(--frame);border-radius:999px;padding:.35rem .8rem}
+.nav a:hover{border-color:var(--accent)}
+.toc{background:var(--surface);border:1px solid var(--frame);border-radius:6px;padding:1rem 1.3rem;margin:2rem 0}
+.toc ol{margin:.4rem 0 0;padding-left:1.2rem}.toc a{color:var(--ink-soft);text-decoration:none}.toc a:hover{color:var(--accent)}
+</style>
+</head>
+<body>
+<button class="toggle" onclick="var r=document.documentElement;r.setAttribute('data-theme',r.getAttribute('data-theme')==='dark'?'light':'dark')">Sáng / Tối</button>
+<div class="wrap">
+
+  <nav class="nav">
+    <a href="Chuong-04-Bai-09.html">← Bài 9</a>
+    <a href="index.html">Mục lục</a>
+    <a href="Chuong-04-Bai-11.html">Tiếp: Bài 11 →</a>
+  </nav>
+
+  <header class="hero">
+    <div class="eyebrow">Chương 4 · Mười một bài nói <i>/</i> Poor Charlie's Almanack</div>
+    <h1>Chương 4 · Bài 10 — <em>Diễn văn tốt nghiệp</em> Trường Luật USC Gould (2007)</h1>
+    <p class="lede">Những ý tưởng "không thể sai" của Munger: <b>xứng đáng với điều mình muốn, học suốt đời, tư duy đa ngành, đảo ngược vấn đề</b> và một mạng lưới niềm tin xứng đáng.</p>
+  </header>
+
+  <h3>Bối cảnh</h3>
+  <p>Ngày 13/5/2007, Munger, khi đó 83 tuổi, phát biểu tại lễ tốt nghiệp Trường Luật Gould (Đại học Nam California). Ông không giảng về luật mà chia sẻ những thái độ sống đã giúp ích cho mình. Ông mở đầu bằng lời tri ân thế hệ cha mẹ ngồi cuối hội trường và bày tỏ sự ngưỡng mộ với chữ "hiếu" (<em>filial piety</em>) của Khổng Tử: giá trị phải được truyền lại cho thế hệ sau.</p>
+
+  <nav class="toc">
+    <strong>Nội dung</strong>
+    <ol>
+      <li><a href="#xung-dang">Nền móng: xứng đáng với điều mình muốn</a></li>
+      <li><a href="#hoc-suot-doi">Học suốt đời là bổn phận</a></li>
+      <li><a href="#da-nganh">Tư duy đa ngành và cái giá của việc đúng</a></li>
+      <li><a href="#dao-nguoc">Đảo ngược: những thứ cần tránh</a></li>
+      <li><a href="#khach-quan">Suy nghĩ khách quan và trao việc cho người giỏi</a></li>
+      <li><a href="#thai-do">Đam mê, cần mẫn và đón nhận nghịch cảnh</a></li>
+      <li><a href="#niem-tin">Thận trọng và mạng lưới niềm tin xứng đáng</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="xung-dang"><span class="num">Phần 1</span>Nền móng: xứng đáng với điều mình muốn</h2>
+
+  <p><strong>Ý chính.</strong> Cách an toàn nhất để có điều mình muốn là làm cho mình xứng đáng với nó (<em>deserve what you want</em>). Đây là "quy tắc vàng" áp dụng vào nghề nghiệp: hãy bán cho đời thứ mà chính bạn sẵn lòng mua nếu đứng ở phía bên kia.</p>
+  <p><strong>Vì sao quan trọng.</strong> Người sống như vậy không chỉ có tiền và danh tiếng. Họ có được niềm tin xứng đáng (<em>deserved trust</em>), và Munger xem đó là một niềm vui lớn của đời người. Kẻ bất lương đôi khi cũng giàu, nhưng xã hội nhìn thấu họ. Munger kể chuyện một đám tang mà không ai chịu lên nói lời tốt đẹp về người quá cố, cho đến khi có người đứng dậy: "Anh trai ông ta còn tệ hơn."</p>
+  <p><strong>Ý đi kèm: yêu dựa trên ngưỡng mộ.</strong> Tình yêu đúng đắn nhất là tình yêu xuất phát từ sự ngưỡng mộ, kể cả với những bậc thầy đã khuất (<em>the instructive dead</em>). Ngược lại là thứ si mê tự hủy như trong tiểu thuyết <em>Of Human Bondage</em> của Somerset Maugham. Munger gọi đó là một căn bệnh cần loại bỏ.</p>
+
+  <div class="takeaway">
+    <span class="tag">Bài học cốt lõi</span>
+    <p>Hãy cho đi trước, xây niềm tin xứng đáng, và chọn đúng người, đúng tấm gương để ngưỡng mộ.</p>
+  </div>
+
+  <h2 id="hoc-suot-doi"><span class="num">Phần 2</span>Học suốt đời là bổn phận</h2>
+
+  <p><strong>Ý chính.</strong> Tích lũy trí tuệ là một bổn phận đạo đức (<em>moral duty</em>), không chỉ là phương tiện tiến thân. Điều đó đòi hỏi học suốt đời, vì kiến thức ở trường sẽ không đưa bạn đi xa.</p>
+  <p><strong>Ví dụ.</strong> Kỹ năng giúp Berkshire thành công ở thập kỷ này không đủ cho thập kỷ sau, nên Buffett phải là một "cỗ máy học" (<em>learning machine</em>). Khoảng nửa thời gian thức của ông dành để đọc, phần lớn thời gian còn lại để trao đổi với những người giỏi mà ông tin cậy. Munger cũng thấy những người vươn lên thường không phải người giỏi nhất, mà là người học không ngừng.</p>
+
+  <div class="quote">
+    <p>"Mỗi tối họ đi ngủ khôn ngoan hơn một chút so với buổi sáng."</p>
+    <cite>Charlie Munger, về những "cỗ máy học"</cite>
+  </div>
+
+  <p><strong>Học phương pháp học.</strong> Alfred North Whitehead nhận xét văn minh chỉ tăng tốc khi con người "phát minh ra phương pháp phát minh". Tương tự, một cá nhân chỉ tiến bộ thật sự khi nắm được phương pháp học. Một hình mẫu Munger dẫn ra là bác sĩ Joseph Mirra. Ông dành trọn năm nghỉ phép, mỗi ngày 17 giờ, để viết một trong hai cuốn giáo khoa hàng đầu thế giới về khối u xương.</p>
+
+  <div class="takeaway">
+    <span class="tag">Bài học cốt lõi</span>
+    <p>Lợi thế bền nhất là thói quen học liên tục. Nó cộng dồn như lãi kép khi chặng đường còn dài.</p>
+  </div>
+
+  <h2 id="da-nganh"><span class="num">Phần 3</span>Tư duy đa ngành và cái giá của việc đúng</h2>
+
+  <p><strong>Ý chính.</strong> Một giáo sư từng chế giễu "đầu óc pháp lý" là thứ đầu óc nghĩ về một việc mà bỏ qua việc khác đang gắn chặt với nó. Câu nói đó thúc Munger học các ý tưởng lớn của mọi ngành. Những ý tưởng ấy gánh khoảng 95% giá trị nên không khó nắm. Cái khó là phải luyện dùng chúng thường xuyên, như nghệ sĩ dương cầm phải luyện đàn.</p>
+  <p><strong>Mở rộng Cicero.</strong> Cicero nói người không biết lịch sử thì suốt đời như đứa trẻ. Munger khái quát rằng ta cần biết cả các ý tưởng lớn của mọi ngành, và phải xếp chúng thành một "mạng lưới tư duy" (<em>mental latticework</em>) để dùng tự động, chứ không học vẹt để qua kỳ thi. Ông hứa người làm được sẽ trở thành một trong những người hiệu quả nhất thế hệ mình. Người không làm, dù sáng dạ, dễ dừng ở hạng trung bình.</p>
+  <p><strong>Mặt trái.</strong> Bạn sẽ thường thấy rõ hơn chuyên gia ngành khác, có khi là cấp trên, ngay trong lĩnh vực của họ. Munger thừa nhận ông từng làm nhiều người phật lòng vì không giỏi che giấu điều đó. Một luật sư cấp cao từng khuyên đồng nghiệp của ông rằng trước hết hãy làm cho khách hàng thấy mình là người thông minh nhất phòng, rồi làm cho sếp thấy mình đứng thứ nhì. Munger không làm theo, vì ông không cần ai cũng yêu quý mình, nhưng khuyên các bạn trẻ khéo hơn ông.</p>
+
+  <div class="quote">
+    <p>"Bạn có thể xúc phạm người khác rất nặng khi đúng theo cách khiến họ mất mặt trong chính chuyên môn của họ."</p>
+    <cite>Charlie Munger</cite>
+  </div>
+
+  <div class="takeaway">
+    <span class="tag">Bài học cốt lõi</span>
+    <p>Thực tế không chia theo ngành. Hãy xây mạng lưới mô hình tư duy và luyện dùng nó, nhưng đúng thì cũng phải khéo.</p>
+  </div>
+
+  <h2 id="dao-nguoc"><span class="num">Phần 4</span>Đảo ngược: những thứ cần tránh</h2>
+
+  <p><strong>Phương pháp.</strong> Anh nông dân muốn biết mình sẽ chết ở đâu để đừng bao giờ tới đó. Nghe ngớ ngẩn nhưng đó là phép đảo ngược (<em>inversion</em>). Muốn giúp Ấn Độ, hãy hỏi điều gì sẽ gây hại cho Ấn Độ nhất rồi tránh nó. Như trong đại số, đảo ngược giải được những bài toán cứ cưỡng lại cách tiếp cận thuận. Munger dùng nó để liệt kê những gì dẫn tới thất bại:</p>
+
+  <h3>Lười biếng và thiếu tin cậy</h3>
+  <p>Không đáng tin thì mọi đức tính khác vô nghĩa. Làm đúng điều đã cam kết phải thành phản xạ.</p>
+
+  <h3>Hệ tư tưởng cực đoan và "đơn thuốc sắt"</h3>
+  <p>Tư tưởng chính trị hay tôn giáo quá mãnh liệt biến đầu óc thành "bắp cải". Mỗi lần hô to giáo điều là một lần tự đóng nó vào đầu mình. Munger ví nó với xoáy nước lớn: những tay chèo xuồng từng vượt mọi ghềnh thác ở Scandinavia đã chết hết khi thử sức ở xoáy nước Tây Bắc nước Mỹ. Liều thuốc giải của ông:</p>
+
+  <div class="quote">
+    <p>"Tôi không có quyền có ý kiến trừ khi trình bày được lập luận phản bác quan điểm của mình tốt hơn chính phe đối lập."</p>
+    <cite>Charlie Munger, "Iron Prescription"</cite>
+  </div>
+
+  <h3>Thiên kiến tư lợi</h3>
+  <p>Ai cũng vô thức nghĩ "cái tôi bé nhỏ" được quyền làm điều nó muốn, chẳng hạn tiêu nhiều hơn thu nhập. Mozart làm đúng như vậy và khổ sở gần cả đời. Hãy loại thiên kiến tư lợi (<em>self-serving bias</em>) khỏi đầu mình, nhưng phải tính đến nó ở người khác. Ví dụ: tổng cố vấn pháp lý của Salomon Brothers khuyên CEO báo cáo một sai phạm vì đó là "nghĩa vụ đạo đức". Ông đúng nhưng không thuyết phục được, CEO trì hoãn, và cả hai mất chức khi cơ quan quản lý nổi giận. Lẽ ra ông nên chỉ ra rằng sự việc có thể hủy hoại chính CEO.</p>
+
+  <div class="quote">
+    <p>"Nếu muốn thuyết phục, hãy viện đến lợi ích, đừng viện đến lý lẽ."</p>
+    <cite>Benjamin Franklin, được Munger dẫn</cite>
+  </div>
+
+  <h3>Đố kỵ, oán giận, trả thù, tự thương hại</h3>
+  <p>Đây là những lối nghĩ thảm họa. Tự thương hại có thể dẫn tới hoang tưởng, thứ rất khó đảo ngược. Một người bạn của Munger hay đưa cho ai than thân một tấm thiệp ghi: "Câu chuyện của bạn đã chạm đến trái tim tôi. Chưa bao giờ tôi nghe ai gặp nhiều bất hạnh như bạn." Munger gọi đó là "vệ sinh tinh thần". Vì tự thương hại là phản ứng phổ biến, ai rèn được cách tránh nó sẽ hơn hẳn số đông.</p>
+
+  <h3>Động cơ lệch lạc và cấp trên sai người</h3>
+  <p>Hãy tránh hệ thống thưởng cho bạn khi bạn hành xử ngày càng tệ (<em>perverse incentives</em>). Munger nói ông không thể sống với chỉ tiêu 2.400 giờ tính phí mỗi năm. Cũng tránh làm việc dưới quyền người mình không ngưỡng mộ, vì ai cũng bị người có quyền thưởng phạt chi phối. Munger khéo léo xoay xở để luôn làm việc dưới quyền những người đáng ngưỡng mộ.</p>
+
+  <div class="takeaway">
+    <span class="tag">Bài học cốt lõi</span>
+    <p>Tìm thứ gây hại nhiều nhất rồi tránh nó: thiếu tin cậy, giáo điều, thiên kiến tư lợi, tự thương hại, động cơ lệch lạc.</p>
+  </div>
+
+  <h2 id="khach-quan"><span class="num">Phần 5</span>Suy nghĩ khách quan và trao việc cho người giỏi</h2>
+
+  <p><strong>Công cụ giữ khách quan.</strong> Darwin đặc biệt chú ý đến bằng chứng phản bác niềm tin ông yêu thích. Hãy kết hợp tri thức căn bản trải rộng với danh sách kiểm tra (<em>checklist</em>) trong đầu. Theo Munger, không quy trình nào hiệu quả hơn.</p>
+  <p><strong>Bất bình đẳng có chủ đích.</strong> John Wooden ở UCLA chỉ cho bảy cầu thủ giỏi nhất thi đấu, năm người còn lại làm bạn tập. Bảy người kia học được nhiều hơn và đội thắng nhiều hơn. Ở đỉnh cao thành tựu, phải dồn trải nghiệm cho người có năng khiếu và quyết tâm nhất.</p>
+
+  <div class="quote">
+    <p>"Bạn không muốn máy bay của mình được thiết kế theo lối quá bình quân chủ nghĩa."</p>
+    <cite>Charlie Munger</cite>
+  </div>
+
+  <p><strong>Tri thức Planck và tri thức tài xế.</strong> Trong giai thoại, tài xế của Max Planck thuộc lòng bài giảng và lên giảng thay. Gặp câu hỏi khó, anh ta bảo câu đó sơ đẳng quá, để tài xế của tôi trả lời. Munger phân biệt người thật sự hiểu (<em>Planck knowledge</em>) với người chỉ thuộc cách nói, nói hay và gây ấn tượng (<em>chauffeur knowledge</em>). Ông đùa rằng mình vừa tả gần hết giới chính trị Mỹ. Nhiệm vụ của chúng ta là trao trách nhiệm cho loại người thứ nhất.</p>
+
+  <div class="takeaway">
+    <span class="tag">Bài học cốt lõi</span>
+    <p>Hãy tìm bằng chứng ngược, dùng checklist, và giao việc cho người thật sự hiểu chứ không cho người chỉ nói hay.</p>
+  </div>
+
+  <h2 id="thai-do"><span class="num">Phần 6</span>Đam mê, cần mẫn và đón nhận nghịch cảnh</h2>
+
+  <p><strong>Hứng thú mãnh liệt.</strong> Munger có thể ép mình làm khá nhiều việc, nhưng chỉ xuất sắc ở những gì ông thật sự say mê. Nếu được, hãy tìm đường đến những việc như thế.</p>
+  <p><strong>Cần mẫn (<em>assiduity</em>).</strong> Munger hiểu từ này là "ngồi lì cho đến khi xong". Hai cộng sự của ông lập công ty xây dựng giữa thời Đại Khủng Hoảng với một thỏa thuận đơn giản: hễ chậm cam kết với ai, cả hai làm 14 giờ mỗi ngày, 7 ngày mỗi tuần cho đến khi kịp. Công ty ấy đã không thất bại.</p>
+  <p><strong>Nghịch cảnh.</strong> Đời sẽ giáng những đòn bất công. Epictetus dạy rằng mỗi rủi ro là cơ hội để hành xử tốt và học điều hữu ích, chứ không phải để chìm trong tự thương hại. Tư tưởng này ảnh hưởng đến Marcus Aurelius. Epictetus tự viết văn bia cho mình:</p>
+
+  <div class="quote">
+    <p>"Nơi đây yên nghỉ Epictetus, một nô lệ, thân thể tàn tật, nghèo đến tột cùng, và được thần linh ưu ái."</p>
+    <cite>Văn bia Epictetus</cite>
+  </div>
+
+  <div class="takeaway">
+    <span class="tag">Bài học cốt lõi</span>
+    <p>Chọn việc mình say mê, làm đến cùng, và biến mỗi đòn đau thành dịp để trưởng thành.</p>
+  </div>
+
+  <h2 id="niem-tin"><span class="num">Phần 7</span>Thận trọng và mạng lưới niềm tin xứng đáng</h2>
+
+  <p><strong>Thận trọng phục vụ bổn phận.</strong> Ông nội Munger là thẩm phán liên bang trong gần bốn mươi năm. Góa phụ của thẩm phán thời đó không có lương hưu, nên ông tiêu ít hơn thu nhập suốt đời. Nhờ vậy ông để lại cho vợ cuộc sống đủ đầy, và trong thập niên 1930 còn cứu được ngân hàng nhỏ của người chú Charlie bằng cách đổi hơn một phần ba tài sản tốt lấy tài sản xấu. Munger liên hệ với bài thơ của Housman về người luôn nghĩ đến rắc rối nên sẵn sàng khi rắc rối đến. Sống như thế không làm ông kém hạnh phúc mà còn giúp ích.</p>
+  <p><strong>Niềm tin cao hơn thủ tục.</strong> Thủ tục quan liêu phức tạp không phải là đỉnh cao. Cao hơn là một mạng lưới niềm tin liền mạch giữa những người hoàn toàn đáng tin, như phòng mổ ở Mayo Clinic. Luật sư có thể phải "bán" thủ tục, nhưng không cần "mua" nó cho đời mình. Munger đùa: hợp đồng hôn nhân dài 47 trang thì đừng cưới.</p>
+
+  <div class="quote">
+    <p>"Trong đời mình, điều bạn muốn tối đa hóa là một mạng lưới liền mạch của niềm tin xứng đáng."</p>
+    <cite>Charlie Munger</cite>
+  </div>
+
+  <p>Ông khép lại bằng lời nhân vật Valiant-for-Truth trong <em>The Pilgrim's Progress</em>: thanh gươm của tôi xin để lại cho người biết dùng nó.</p>
+
+  <div class="takeaway">
+    <span class="tag">Bài học cốt lõi</span>
+    <p>Tiết kiệm vì bổn phận, luôn dự liệu rắc rối, và đặt niềm tin xứng đáng lên trên thủ tục.</p>
+  </div>
+
+  <nav class="nav" style="margin-top:3rem">
+    <a href="Chuong-04-Bai-09.html">← Bài 9</a>
+    <a href="index.html">Mục lục</a>
+    <a href="Chuong-04-Bai-11.html">Tiếp: Bài 11 →</a>
+  </nav>
+
+  <footer class="foot">
+    <p><strong>Nguồn:</strong> Poor Charlie's Almanack — The Wit and Wisdom of Charles T. Munger, Chương 4 · Bài 10: "USC Gould School of Law Commencement Address" (13/5/2007), trang 457–480.</p>
+    <p>Bản tiếng Việt này là <strong>tóm lược và diễn giải</strong> bài nói, phục vụ đọc hiểu nội bộ; không phải bản dịch nguyên văn. Các câu trong khung trích dẫn là đoạn trích ngắn được dịch sát từ nguyên tác.</p>
+  </footer>
+
+</div>
+</body>
+</html>

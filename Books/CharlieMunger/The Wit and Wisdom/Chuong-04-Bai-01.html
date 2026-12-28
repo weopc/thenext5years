@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chương 4 · Bài 1 — Diễn văn tốt nghiệp trường Harvard School (1986)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --ground:#E6E9E4; --surface:#EFF1ED; --frame:#C3CBC4; --frame-soft:#D6DCD6;
+  --ink:#1F2A2E; --ink-soft:#4C5A5E; --ink-faint:#78868A;
+  --accent:#2E6B5E; --accent-wash:#DCE6E0; --brass:#836D1C; --brass-wash:#E9E5D1;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ground:#141A1C; --surface:#1C2427; --frame:#33403F; --frame-soft:#26312F;
+  --ink:#DCE2DE; --ink-soft:#A3B0AD; --ink-faint:#78857F;
+  --accent:#63B29C; --accent-wash:#1E2E2B; --brass:#C9A94A; --brass-wash:#2A2718;
+}}
+:root[data-theme="dark"]{
+  --ground:#141A1C; --surface:#1C2427; --frame:#33403F; --frame-soft:#26312F;
+  --ink:#DCE2DE; --ink-soft:#A3B0AD; --ink-faint:#78857F;
+  --accent:#63B29C; --accent-wash:#1E2E2B; --brass:#C9A94A; --brass-wash:#2A2718;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);
+  font-family:"Be Vietnam Pro",system-ui,-apple-system,sans-serif;font-weight:300;
+  line-height:1.72;-webkit-font-smoothing:antialiased;}
+.wrap{max-width:52rem;margin:0 auto;padding:clamp(2rem,5vw,4rem) clamp(1.1rem,4vw,2.2rem) 5rem}
+
+.eyebrow{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.72rem;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--accent);
+  display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.1rem}
+.eyebrow i{color:var(--ink-faint);font-style:normal}
+h1{font-family:Spectral,Georgia,serif;font-weight:700;
+  font-size:clamp(2.1rem,6vw,3.4rem);line-height:1.06;letter-spacing:-.02em;
+  margin:0 0 1rem;text-wrap:balance}
+h1 em{font-style:italic;font-weight:400;color:var(--accent)}
+.lede{font-family:Spectral,Georgia,serif;font-size:clamp(1.08rem,2.3vw,1.3rem);
+  line-height:1.6;color:var(--ink-soft);margin:0;max-width:40ch}
+.lede b{color:var(--ink);font-weight:600}
+.hero{padding-bottom:2rem;border-bottom:1px solid var(--frame)}
+
+h2{font-family:Spectral,Georgia,serif;font-weight:600;font-size:clamp(1.5rem,3.4vw,1.9rem);
+  letter-spacing:-.01em;margin:3.4rem 0 .4rem;line-height:1.18}
+h2 .num{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--brass);
+  letter-spacing:.12em;display:block;margin-bottom:.35rem;font-weight:500}
+h3{font-family:Spectral,Georgia,serif;font-weight:600;font-size:1.18rem;
+  margin:2rem 0 .3rem;color:var(--ink)}
+.sub{font-size:.92rem;color:var(--ink-faint);font-style:italic;margin:.1rem 0 1.1rem}
+p{margin:0 0 1.05rem}
+strong{color:var(--ink);font-weight:600}
+em{font-style:italic}
+
+.quote{border-left:3px solid var(--accent);background:var(--surface);
+  padding:1.05rem 1.3rem;margin:1.6rem 0;border-radius:0 4px 4px 0}
+.quote p{font-family:Spectral,Georgia,serif;font-style:italic;font-size:1.08rem;
+  line-height:1.56;color:var(--ink);margin:0}
+.quote cite{display:block;margin-top:.6rem;font-family:"IBM Plex Mono",monospace;
+  font-style:normal;font-size:.72rem;letter-spacing:.1em;color:var(--ink-faint);text-transform:uppercase}
+
+.takeaway{background:var(--accent-wash);border:1px solid var(--frame-soft);
+  border-radius:6px;padding:1.2rem 1.35rem;margin:1.7rem 0}
+.takeaway .tag{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--accent);font-weight:500;display:block;margin-bottom:.5rem}
+.takeaway p:last-child{margin-bottom:0}
+.takeaway ul{margin:.3rem 0 0;padding-left:1.1rem}
+.takeaway li{margin-bottom:.4rem}
+
+ul.plain{padding-left:1.15rem;margin:0 0 1.1rem}
+ul.plain li{margin-bottom:.55rem}
+
+.divider{height:1px;background:var(--frame);margin:2.8rem 0;border:0}
+
+.foot{margin-top:4rem;padding-top:1.6rem;border-top:1px solid var(--frame);
+  font-size:.82rem;color:var(--ink-faint);line-height:1.6}
+.foot a{color:var(--accent)}
+
+.toggle{position:fixed;top:1rem;right:1rem;background:var(--surface);
+  border:1px solid var(--frame);color:var(--ink-soft);border-radius:999px;
+  padding:.4rem .85rem;font-family:"IBM Plex Mono",monospace;font-size:.68rem;
+  letter-spacing:.1em;cursor:pointer;text-transform:uppercase}
+.toggle:hover{color:var(--accent);border-color:var(--accent)}
+
+@media(max-width:600px){.toggle{top:.6rem;right:.6rem}}
+.nav{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-family:"IBM Plex Mono",monospace;font-size:.74rem;letter-spacing:.08em;margin:0 0 2rem}
+.nav a{color:var(--accent);text-decoration:none;border:1px solid var(--frame);border-radius:999px;padding:.35rem .8rem}
+.nav a:hover{border-color:var(--accent)}
+.toc{background:var(--surface);border:1px solid var(--frame);border-radius:6px;padding:1rem 1.3rem;margin:2rem 0}
+.toc ol{margin:.4rem 0 0;padding-left:1.2rem}.toc a{color:var(--ink-soft);text-decoration:none}.toc a:hover{color:var(--accent)}
+</style>
+</head>
+<body>
+.toc{background:var(--surface);border:1px solid var(--frame);border-radius:6px;padding:1rem 1.3rem;margin:2rem 0}
+<div class="wrap">
+
+  <nav class="nav">
+    <a href="Chuong-03.html">← Chương 3</a>
+    <a href="index.html">Mục lục</a>
+    <a href="Chuong-04-Bai-02.html">Tiếp: Bài 2 →</a>
+  </nav>
+
+  <header class="hero">
+    <div class="eyebrow">Trí Tuệ &amp; Minh Triết Của Charlie Munger <i>/</i> Chương 4 · Mười một bài nói</div>
+    <h1>Bài 1 — <em>Diễn văn tốt nghiệp</em> trường Harvard School (1986)</h1>
+    <p class="lede">Thay vì chỉ cách sống hạnh phúc, Munger dùng <b>tư duy ngược</b>: kê "đơn thuốc" bảo đảm một đời khốn khổ — để người nghe biết đường tránh.</p>
+  </header>
+
+  <p style="margin-top:2.2rem;color:var(--ink-faint);font-size:.9rem;font-style:italic">
+    Bản <strong style="color:var(--ink-soft)">tóm lược và diễn giải tiếng Việt</strong>, sắp xếp theo ý; không phải bản dịch nguyên văn.
+  </p>
+
+  <div class="toc">
+    <strong>Nội dung</strong>
+    <ol>
+      <li><a href="#gioi-thieu">Giới thiệu Chương 4 và bối cảnh bài nói</a></li>
+      <li><a href="#tu-duy-nguoc">Phương pháp: muốn đạt X, hãy nghiên cứu "không-X"</a></li>
+      <li><a href="#don-thuoc">Bảy "đơn thuốc" bảo đảm khốn khổ</a></li>
+      <li><a href="#khach-quan">Sự khách quan: vì sao Darwin vượt bầy thỏ</a></li>
+      <li><a href="#ket">Lời chúc "ngược" và nhìn lại năm 2006</a></li>
+    </ol>
+  </div>
+
+  <h2 id="gioi-thieu"><span class="num">Mở đầu chương</span>Giới thiệu Chương 4 và bối cảnh bài nói</h2>
+  <p>Người biên soạn giới thiệu Munger là người <strong>không e dè phê phán thẳng thắn</strong> — gian lận kinh doanh, thất bại của giới học thuật, bê bối tài chính — nhưng cũng nói say sưa về việc học suốt đời hay niềm vui hôn nhân. Chủ đề nào ông cũng "nói đúng như sự việc là". Chương 4 gom <strong>mười một bài nói hay nhất</strong> trong hơn hai thập kỷ, kể cả một bài ông soạn riêng cho sách.</p>
+  <p><strong>Bối cảnh.</strong> Ngày 13/6/1986, Munger — một thành viên lâu năm của hội đồng trường — đọc diễn văn tốt nghiệp tại <strong>Harvard School</strong> ở Los Angeles (nay là Harvard-Westlake), nhân lễ tốt nghiệp của Philip, người cuối cùng trong năm con trai ông học ở đây. Ông gọi đó là "bài diễn văn tốt nghiệp duy nhất tôi sẽ đọc". Trái với lệ thường, ông dùng <strong>nguyên tắc đảo ngược (inversion)</strong> để nói về cách đạt tới khốn khổ.</p>
+  <p>Ông mở màn bằng tự trào: hiệu trưởng chọn một ủy viên già như ông giống người khoe con ngựa biết đếm tới bảy — chẳng giỏi toán gì, nhưng đáng khen vì là ngựa. Muốn dài như Cicero khen Demosthenes ("bài dài nhất"), ông lại nhớ lời Samuel Johnson về <em>Paradise Lost</em>: "chưa ai ước nó dài hơn". Trong khoảng hai mươi diễn văn từng nghe ở trường, ông chỉ ước dài thêm một bài — của danh hài <strong>Johnny Carson</strong> về cách bảo đảm khốn khổ. Ông quyết định nói lại bài ấy, mở rộng thêm.</p>
+
+  <h2 id="tu-duy-nguoc"><span class="num">Phần 1 · Phương pháp</span>Phương pháp: muốn đạt X, hãy nghiên cứu "không-X"</h2>
+  <p>Carson không thể dạy cách hạnh phúc, nhưng biết — từ trải nghiệm — cách chắc chắn khổ. Đó là <strong>lật ngược câu hỏi</strong>. Nhà đại số Jacobi lặp mãi một câu: <em>"Đảo ngược, luôn luôn đảo ngược."</em> Nhiều bài toán khó chỉ giải được khi đi từ phía ngược lại: trong khi ai cũng cố sửa định luật Maxwell cho khớp Newton, <strong>Einstein</strong> quay 180 độ, sửa Newton cho khớp Maxwell và tìm ra thuyết tương đối hẹp.</p>
+  <div class="quote">
+    <p>"Ước gì tôi biết mình sẽ chết ở đâu, để tôi không bao giờ đến đó."</p>
+    <cite>Anh nhà quê trong chuyện Munger nghe từ bé</cite>
+  </div>
+  <p>Người ta cười sự ngây ngô ấy mà bỏ qua trí khôn bên trong. Munger mỉa: ai muốn khổ thì cứ coi nó là chuyện vặt.</p>
+
+  <h2 id="don-thuoc"><span class="num">Phần 2 · Đơn thuốc</span>Bảy "đơn thuốc" bảo đảm khốn khổ</h2>
+  <h3>Ba đơn của Carson</h3>
+  <ul class="plain">
+    <li><strong>Dùng hóa chất để đổi tâm trạng.</strong> Trong bốn người bạn thân thời trẻ — thông minh, tử tế, hài hước — hai đã mất với rượu là một nguyên nhân, một người vẫn nghiện. Ai cũng có thể nghiện; và Munger chưa gặp ai mà đời tệ đi vì đã sợ và tránh xa con đường này.</li>
+    <li><strong>Đố kỵ</strong> — cùng hóa chất "đoạt giải" về lượng khổ đau gây ra, từ trước cả luật Moses. Tiểu sử Samuel Johnson cho thấy có thể vượt qua nó.</li>
+    <li><strong>Oán giận.</strong> Đời đã đủ khó nuốt, đừng vắt thêm vỏ đắng oán hận (ý Johnson). Ai chưa bỏ được thì dùng "thỏa hiệp Disraeli": bỏ báo thù, chỉ ghi tên kẻ thù vào ngăn kéo rồi thỉnh thoảng xem đời đã tự hạ họ ra sao.</li>
+  </ul>
+  <div class="quote">
+    <p>"Xiềng xích của sự sa đọa nhẹ đến mức không cảm thấy — cho tới khi chúng quá chắc để bẻ gãy."</p>
+    <cite>Charlie Munger — về nghiện ngập</cite>
+  </div>
+
+  <h3>Bốn đơn của Munger</h3>
+  <ul class="plain">
+    <li><strong>Hãy không đáng tin cậy.</strong> Chỉ thói này đủ triệt tiêu mọi đức tính khác; bạn sẽ là con thỏ bị cả đàn rùa tầm thường — kể cả rùa chống nạng — vượt mặt. Ngược lại, người bạn cùng phòng mắc chứng khó đọc nặng nhưng cực kỳ đáng tin đã thành tổng giám đốc một tập đoàn nhiều tỷ đô, gia đình hạnh phúc — "cho tới nay", vì như Solon nhắc vua Croesus, chưa đời ai nên gọi là hạnh phúc trước khi kết thúc.</li>
+    <li><strong>Chỉ học từ kinh nghiệm bản thân.</strong> Những thảm họa phổ biến — lái xe say, giáo phái tẩy não, phá sản vì lặp lỗi người trước — chẳng có gì độc đáo. Tránh học từ công trình tốt nhất đi trước, tức cố "vô học" hết mức. Newton làm ngược lại: "đứng trên vai những người khổng lồ". (Bên lề: Franklin — "kinh nghiệm là trường học đắt, nhưng kẻ ngốc chẳng học ở trường nào khác".)</li>
+    <li><strong>Gục ngã thì nằm luôn</strong> sau cú vấp đầu tiên. Nghịch cảnh có ở khắp nơi, nên cách này bảo đảm sa lầy. Đừng nhìn văn bia Epictetus: nô lệ, tàn tật, nghèo tột cùng — "và được các vị thần ưu ái".</li>
+    <li><strong>Coi thường tư duy ngược</strong> của anh nhà quê và Carson (xem Phần 1).</li>
+  </ul>
+
+  <div class="takeaway">
+    <span class="tag">Bài học cốt lõi</span>
+    <ul>
+      <li>Tránh chất gây nghiện, đố kỵ và oán giận — ba nguồn khổ lớn nhất.</li>
+      <li><strong>Đáng tin cậy</strong> quan trọng hơn mọi lợi thế bẩm sinh.</li>
+      <li>Học gián tiếp từ thành bại của người khác, sống hay đã khuất.</li>
+      <li>Đứng dậy sau thất bại; biết "nơi mình sẽ chết" để tránh.</li>
+    </ul>
+  </div>
+
+  <h2 id="khach-quan"><span class="num">Phần 3 · Khách quan</span>Sự khách quan: vì sao Darwin vượt bầy thỏ</h2>
+  <p>Theo Munger, Darwin có lẽ chỉ đứng giữa lớp về năng lực, nhưng lừng danh nhờ <strong>phương pháp</strong>: luôn ưu tiên bằng chứng <strong>bác bỏ</strong> lý thuyết mình yêu quý. Đa số người làm ngược lại — xử lý thông tin mới sao cho kết luận cũ còn nguyên — đến mức, như Philip Wylie nói, không nhét lọt đồng xu giữa điều họ đã biết và điều họ sẽ không bao giờ học.</p>
+  <div class="quote">
+    <p>"Người khách quan giống như người chơi duy nhất không bị bịt mắt trong trò gắn đuôi lừa."</p>
+    <cite>Charlie Munger — về Darwin</cite>
+  </div>
+  <p>Einstein cũng quy thành công vào "tò mò, tập trung, kiên trì và tự phê bình" — tức tự phá bỏ ý tưởng mình yêu. Khách quan có ích cho cả <strong>nhà thầu ống nước ở Bemidji</strong>; còn ai hiểu "sống thật với mình" là giữ mọi quan niệm thời trẻ thì đang đi thẳng tới ngu dốt và thua lỗ.</p>
+
+  <h2 id="ket"><span class="num">Phần 4 · Kết &amp; hậu ký</span>Lời chúc "ngược" và nhìn lại năm 2006</h2>
+  <p>Lấy cảm hứng từ chuyện con chó đi tới Dover "từng bước một" của Elihu Root, ông nâng ly:</p>
+  <div class="quote">
+    <p>"Chúc mỗi người các bạn vươn lên bằng cách, mỗi ngày trong một cuộc đời dài, đặt mục tiêu thấp."</p>
+    <cite>Charlie Munger — lời chúc khóa 1986</cite>
+  </div>
+  <p>Năm 2006, ông <strong>không sửa ý nào</strong>, và càng tin rằng sự đáng tin cậy thiết yếu cho tiến bộ, lại <strong>ai cũng học được</strong> — khác cơ học lượng tử. Ông hay làm sinh viên trường danh tiếng sửng sốt khi khen <strong>McDonald's</strong>: nơi dạy hàng triệu thiếu niên bài học cần nhất — có mặt đều đặn cho công việc có trách nhiệm. Giá các trường tinh hoa dạy tốt được như thế. Chương kèm trích đoạn bài thơ "If" của Kipling mà ông yêu thích: giữ bình tĩnh khi người khác hoảng loạn, chờ đợi không mỏi, bị ghét mà không ghét lại.</p>
+
+  <div class="takeaway">
+    <span class="tag">Bài học cốt lõi</span>
+    <ul>
+      <li><strong>Đảo ngược câu hỏi</strong>: tìm điều gây thất bại rồi tránh.</li>
+      <li><strong>Tìm bằng chứng chống lại chính mình</strong> như Darwin, Einstein.</li>
+      <li>Tiến từng bước nhỏ, đều đặn, trong một đời dài.</li>
+    </ul>
+  </div>
+
+  <nav class="nav" style="margin-top:3rem">
+    <a href="Chuong-03.html">← Chương 3</a>
+    <a href="index.html">Mục lục</a>
+    <a href="Chuong-04-Bai-02.html">Tiếp: Bài 2 →</a>
+  </nav>
+
+  <footer class="foot">
+    <p><strong>Nguồn:</strong> Poor Charlie's Almanack — The Wit and Wisdom of Charles T. Munger, Chương 4 — giới thiệu chương và Bài 1 "Harvard School Commencement Speech" (13/6/1986), trang 149–161.</p>
+    <p>Bản tóm lược, diễn giải tiếng Việt để đọc nội bộ; không phải bản dịch nguyên văn. Câu trích là đoạn ngắn dịch sát nguyên tác.</p>
+  </footer>
+
+</div>
+</body>
+</html>

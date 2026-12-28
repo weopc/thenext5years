@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chương 1 — Chân dung Charlie Munger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --ground:#E6E9E4; --surface:#EFF1ED; --frame:#C3CBC4; --frame-soft:#D6DCD6;
+  --ink:#1F2A2E; --ink-soft:#4C5A5E; --ink-faint:#78868A;
+  --accent:#2E6B5E; --accent-wash:#DCE6E0; --brass:#836D1C; --brass-wash:#E9E5D1;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ground:#141A1C; --surface:#1C2427; --frame:#33403F; --frame-soft:#26312F;
+  --ink:#DCE2DE; --ink-soft:#A3B0AD; --ink-faint:#78857F;
+  --accent:#63B29C; --accent-wash:#1E2E2B; --brass:#C9A94A; --brass-wash:#2A2718;
+}}
+:root[data-theme="dark"]{
+  --ground:#141A1C; --surface:#1C2427; --frame:#33403F; --frame-soft:#26312F;
+  --ink:#DCE2DE; --ink-soft:#A3B0AD; --ink-faint:#78857F;
+  --accent:#63B29C; --accent-wash:#1E2E2B; --brass:#C9A94A; --brass-wash:#2A2718;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);
+  font-family:"Be Vietnam Pro",system-ui,-apple-system,sans-serif;font-weight:300;
+  line-height:1.72;-webkit-font-smoothing:antialiased;}
+.wrap{max-width:52rem;margin:0 auto;padding:clamp(2rem,5vw,4rem) clamp(1.1rem,4vw,2.2rem) 5rem}
+
+.eyebrow{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.72rem;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--accent);
+  display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.1rem}
+.eyebrow i{color:var(--ink-faint);font-style:normal}
+h1{font-family:Spectral,Georgia,serif;font-weight:700;
+  font-size:clamp(2.1rem,6vw,3.4rem);line-height:1.06;letter-spacing:-.02em;
+  margin:0 0 1rem;text-wrap:balance}
+h1 em{font-style:italic;font-weight:400;color:var(--accent)}
+.lede{font-family:Spectral,Georgia,serif;font-size:clamp(1.08rem,2.3vw,1.3rem);
+  line-height:1.6;color:var(--ink-soft);margin:0;max-width:40ch}
+.lede b{color:var(--ink);font-weight:600}
+.hero{padding-bottom:2rem;border-bottom:1px solid var(--frame)}
+
+h2{font-family:Spectral,Georgia,serif;font-weight:600;font-size:clamp(1.5rem,3.4vw,1.9rem);
+  letter-spacing:-.01em;margin:3.4rem 0 .4rem;line-height:1.18}
+h2 .num{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--brass);
+  letter-spacing:.12em;display:block;margin-bottom:.35rem;font-weight:500}
+h3{font-family:Spectral,Georgia,serif;font-weight:600;font-size:1.18rem;
+  margin:2rem 0 .3rem;color:var(--ink)}
+.sub{font-size:.92rem;color:var(--ink-faint);font-style:italic;margin:.1rem 0 1.1rem}
+p{margin:0 0 1.05rem}
+strong{color:var(--ink);font-weight:600}
+em{font-style:italic}
+
+.quote{border-left:3px solid var(--accent);background:var(--surface);
+  padding:1.05rem 1.3rem;margin:1.6rem 0;border-radius:0 4px 4px 0}
+.quote p{font-family:Spectral,Georgia,serif;font-style:italic;font-size:1.08rem;
+  line-height:1.56;color:var(--ink);margin:0}
+.quote cite{display:block;margin-top:.6rem;font-family:"IBM Plex Mono",monospace;
+  font-style:normal;font-size:.72rem;letter-spacing:.1em;color:var(--ink-faint);text-transform:uppercase}
+
+.takeaway{background:var(--accent-wash);border:1px solid var(--frame-soft);
+  border-radius:6px;padding:1.2rem 1.35rem;margin:1.7rem 0}
+.takeaway .tag{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--accent);font-weight:500;display:block;margin-bottom:.5rem}
+.takeaway p:last-child{margin-bottom:0}
+.takeaway ul{margin:.3rem 0 0;padding-left:1.1rem}
+.takeaway li{margin-bottom:.4rem}
+
+ul.plain{padding-left:1.15rem;margin:0 0 1.1rem}
+ul.plain li{margin-bottom:.55rem}
+
+.divider{height:1px;background:var(--frame);margin:2.8rem 0;border:0}
+
+.foot{margin-top:4rem;padding-top:1.6rem;border-top:1px solid var(--frame);
+  font-size:.82rem;color:var(--ink-faint);line-height:1.6}
+.foot a{color:var(--accent)}
+
+.toggle{position:fixed;top:1rem;right:1rem;background:var(--surface);
+  border:1px solid var(--frame);color:var(--ink-soft);border-radius:999px;
+  padding:.4rem .85rem;font-family:"IBM Plex Mono",monospace;font-size:.68rem;
+  letter-spacing:.1em;cursor:pointer;text-transform:uppercase}
+.toggle:hover{color:var(--accent);border-color:var(--accent)}
+
+@media(max-width:600px){.toggle{top:.6rem;right:.6rem}}
+.nav{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-family:"IBM Plex Mono",monospace;font-size:.74rem;letter-spacing:.08em;margin:0 0 2rem}
+.nav a{color:var(--accent);text-decoration:none;border:1px solid var(--frame);border-radius:999px;padding:.35rem .8rem}
+.nav a:hover{border-color:var(--accent)}
+.toc{background:var(--surface);border:1px solid var(--frame);border-radius:6px;padding:1rem 1.3rem;margin:2rem 0}
+.toc ol{margin:.4rem 0 0;padding-left:1.2rem}.toc a{color:var(--ink-soft);text-decoration:none}.toc a:hover{color:var(--accent)}
+</style>
+</head>
+<body>
+<button class="toggle" onclick="var r=document.documentElement;r.setAttribute('data-theme',r.getAttribute('data-theme')==='dark'?'light':'dark')">Sáng / Tối</button>
+<div class="wrap">
+
+  <nav class="nav">
+    <a href="index.html">← Mục lục</a>
+    <a href="Chuong-02.html">Tiếp: Chương 2 →</a>
+  </nav>
+
+  <header class="hero">
+    <div class="eyebrow">Trí Tuệ &amp; Minh Triết Của Charlie Munger <i>/</i> Poor Charlie's Almanack</div>
+    <h1>Chương 1 — <em>Chân dung</em> Charlie Munger</h1>
+    <p class="lede">Từ cậu bé Omaha mê sách đến <b>"cộng sự thầm lặng" của Warren Buffett</b>: tiểu sử, suy ngẫm của Munger về tuổi già, và chân dung ông qua mắt con cái, bạn bè, Bill Gates.</p>
+  </header>
+
+  <div class="toc">
+    <strong>Nội dung chương</strong>
+    <ol>
+      <li><a href="#mo-dau">Mở đầu — Đề tặng, Lời phản bác, Lời giới thiệu</a></li>
+      <li><a href="#chan-dung">Chân dung Charles T. Munger</a></li>
+      <li><a href="#tuoi-gia">Ca ngợi tuổi già</a></li>
+      <li><a href="#cac-con">Charlie qua hồi ức của các con</a></li>
+      <li><a href="#ban-be">Bạn bè lên tiếng</a></li>
+      <li><a href="#bill-gates">Và Bill Gates nói</a></li>
+    </ol>
+  </div>
+
+  <!-- ===================== MỞ ĐẦU ===================== -->
+  <h2 id="mo-dau"><span class="num">Mở đầu</span>Đề tặng, Lời phản bác và Lời giới thiệu</h2>
+  <p class="sub">Tinh thần của cuốn sách và cách đọc nó</p>
+
+  <h3>Lời đề tặng: độc lập hơn được lòng</h3>
+  <p>Sách đề tặng chính Munger, bằng một câu của ông về thái độ sống mà cả cuốn sách triển khai: thu nạp minh triết thế gian (worldly wisdom) và sống theo nó, kể cả khi phải mất lòng đám đông.</p>
+  <div class="quote">
+    <p>"Nếu hành vi mới khiến bạn hơi bị mất lòng đám bạn bè đồng trang lứa một thời gian... thì kệ xác họ."</p>
+    <cite>Charlie Munger</cite>
+  </div>
+
+  <h3>Lời phản bác: Munger hạ thấp vai trò của mình</h3>
+  <p>Munger cho rằng hình ảnh ông "khai sáng" Buffett phần lớn là huyền thoại. Ông chỉ thừa nhận Warren từng bị "tắc nghẽn tư duy" (brain block) vì đã kiếm rất nhiều tiền theo phương pháp của Ben Graham — đã thành công thì khó đổi. Ông còn nhận xét Warren vẫn tiến bộ ở tuổi bảy mươi, điều hiếm thấy; khi Warren ra đi, mảng mua lại của Berkshire sẽ kém đi nhưng phần còn lại vẫn tốt, và than phiền rằng người kế nhiệm không giỏi bằng Warren là vô lý.</p>
+  <div class="quote">
+    <p>"Nếu Charlie Munger chưa từng tồn tại, thành tích của Buffett vẫn sẽ gần như y nguyên."</p>
+    <cite>Charlie Munger</cite>
+  </div>
+
+  <h3>Lời giới thiệu của Peter D. Kaufman: phong cách Munger</h3>
+  <p>Người biên tập Peter Kaufman nêu những nét chính của các bài nói trong sách:</p>
+  <ul class="plain">
+    <li><strong>Vốn hiểu biết bách khoa và sự tự trào:</strong> trích dẫn từ Demosthenes, Cicero đến Johnny Carson; tự ví mình như "con ngựa biết đếm"; thậm chí thử tưởng tượng xây từ đầu một doanh nghiệp hai nghìn tỷ đô bằng các mô hình tư duy (bài <em>Practical Thought About Practical Thought?</em>).</li>
+    <li><strong>Giá trị Trung Tây kiểu cũ:</strong> học suốt đời, tò mò, điềm đạm, tránh đố kỵ và oán giận, đáng tin cậy, học từ sai lầm người khác, kiên trì, khách quan, dám kiểm nghiệm niềm tin của mình.</li>
+    <li><strong>Cách dạy:</strong> không răn đe mà dùng hài hước, nghịch lý và <strong>phép đảo ngược (inversion)</strong> theo lời nhà toán học Jacobi "Đảo ngược, luôn luôn đảo ngược"; dùng câu chuyện và tình huống lịch sử thay cho lý thuyết khô khan, để kiến thức kết thành một <strong>"mạng lưới" (latticework)</strong> dễ gọi ra khi cần.</li>
+    <li><strong>Quyết định cuộc đời quan trọng hơn quyết định đầu tư:</strong> các mô hình của ông xoay quanh chân lý nền tảng và nhược điểm con người, không phải "beta" hay "CAPM". Của cải là phương tiện để độc lập.</li>
+  </ul>
+  <div class="quote">
+    <p>"Tôi muốn giàu để được độc lập, như Lord John Maynard Keynes."</p>
+    <cite>Charlie Munger</cite>
+  </div>
+  <p>Về cấu trúc: sách gồm chân dung tiểu sử và suy ngẫm về tuổi già, phần tóm lược phương pháp Munger, tuyển tập "Mungerisms" từ các đại hội cổ đông Berkshire và Wesco, rồi mười một bài nói trải hơn hai mươi năm (ấn bản ba thêm bài ở Trường Luật USC năm 2007; bài cuối là bản đặc biệt của "Tâm lý học về sự phán đoán sai lầm"). Kaufman lưu ý: Munger <strong>lặp lại có chủ ý</strong>, vì lặp lại là trái tim của việc dạy để đạt sự thông thạo sâu; các khung bên lề được thêm để giải thích và khơi gợi tò mò.</p>
+
+  <div class="takeaway">
+    <span class="tag">Bài học cốt lõi — Mở đầu</span>
+    <ul>
+      <li>Sống theo minh triết, chấp nhận mất lòng đám đông.</li>
+      <li>Đánh giá công bằng, khiêm tốn đóng góp của chính mình.</li>
+      <li>Của cải phục vụ sự độc lập; quyết định cuộc đời đứng trên quyết định đầu tư.</li>
+      <li>Học qua câu chuyện, đảo ngược và lặp lại để kiến thức thành "mạng lưới".</li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ===================== CHÂN DUNG ===================== -->
+  <h2 id="chan-dung"><span class="num">Phần 1 · Michael Broggie</span>Chân dung Charles T. Munger</h2>
+  <p class="sub">Từ Omaha đến Berkshire Hathaway</p>
+
+  <h3>Người cộng sự thầm lặng</h3>
+  <p>Munger là bạn, luật sư, cố vấn và người phản biện của Buffett — Warren gọi ông là "the abominable no-man" (gã chuyên nói "không"). Từ năm 1964, dưới tay hai người, giá trị thị trường của Berkshire tăng <strong>khoảng 13.500 lần</strong>, từ 10 triệu lên khoảng 135 tỷ đô, mà số cổ phiếu gần như không tăng. Khác với Buffett nổi tiếng, Munger cố tình tránh ánh đèn.</p>
+
+  <h3>Những năm hình thành ở Omaha</h3>
+  <p>Charles Thomas Munger sinh ngày <strong>1/1/1924</strong> ở Omaha, Nebraska. Tuổi thơ để lại vài dấu ấn lâu dài:</p>
+  <ul class="plain">
+    <li><strong>Kỷ luật lao động:</strong> ông làm thuê ở tiệm tạp hóa Buffett and Son của ông nội Warren là Ernest Buffett — ca 12 tiếng không nghỉ, lương 2 đô/ngày. Warren, kém ông sáu tuổi, cũng làm ở đó vài năm sau.</li>
+    <li><strong>Đọc sách ngấu nghiến,</strong> nhất là tiểu sử, và sớm ngưỡng mộ <strong>Benjamin Franklin</strong>. Đọc tạp chí y khoa của bác sĩ Ed Davis, bạn thân của cha, khiến ông mê khoa học và đặc biệt chú ý đến <strong>kết quả thống kê</strong> của các ca phẫu thuật.</li>
+    <li><strong>Tính độc lập và tài thương lượng</strong> lộ ra sớm: ông đổi chác chuột hamster lấy con to hơn hoặc màu lạ. Học vượt lớp nên nhỏ con, ông chọn đội súng trường và làm đội trưởng.</li>
+    <li><strong>Một cộng đồng đặt lòng tin vào lời hứa:</strong> Omaha thập niên 1920 hòa hợp, ít tội phạm, lời nói của một người được tin tuyệt đối.</li>
+  </ul>
+
+  <h3>Đại Khủng hoảng: tương trợ và độc lập tài chính</h3>
+  <p>Gia đình Munger (ông nội là thẩm phán liên bang, cha là luật sư) không bị ảnh hưởng nặng, nhưng Charlie chứng kiến cảnh khốn khó và cách gia đình nâng đỡ họ hàng. Ông nội liều <strong>gần nửa tài sản</strong>, đổi 35.000 đô thế chấp tốt lấy nợ xấu để cứu ngân hàng nhỏ của chú Tom; ông cũng cho con rể đi học dược và mua tiệm thuốc. Bài học: <strong>nhờ tương trợ, gia đình vượt qua cuộc sụp đổ kinh tế tồi tệ nhất nước Mỹ</strong>. Cha ông, Al, kiếm được khoản phí lớn khi Colgate-Palmolive trả tiền để ông nhường một vụ kiện ở Tối cao Pháp viện cho luật sư New York (người này thua kiện). Bản thân Charlie đi làm từ sớm và hiểu giá trị của độc lập tài chính.</p>
+
+  <h3>Học vấn: toán, vật lý và Harvard</h3>
+  <p>Năm 1941 ông vào Đại học Michigan học toán, rồi phát hiện <strong>vật lý</strong>. Cách các nhà vật lý như Einstein tiếp cận điều chưa biết trở thành phương pháp ông dùng để "đóng khung" mọi vấn đề trong đời; ông thường khuyên ai muốn thành công nên học vật lý vì nó cho thấy sức mạnh của một lý thuyết đúng. Thế chiến II đưa ông vào Không lực Lục quân, học khí tượng ở Caltech và đóng quân ở Alaska. Không có bằng cử nhân, ông vẫn vào được <strong>Trường Luật Harvard</strong> nhờ cựu khoa trưởng Roscoe Pound can thiệp, và tốt nghiệp <strong>magna cum laude</strong> năm 1948 (12/335 người). Thông minh vượt trội, ông hay nói cộc và bị coi là thô lỗ — thực ra chỉ vì vội.</p>
+
+  <h3>Mất mát và một gia đình mới</h3>
+  <p>Ông lập nghiệp luật ở Los Angeles. Năm 1953 cuộc hôn nhân đầu đổ vỡ; ngay sau đó con trai Teddy mắc bệnh bạch cầu và qua đời — thời chưa có ghép tủy, không còn hy vọng. Một người bạn nhớ ông thăm con rồi đi bộ trên phố Pasadena mà khóc. Năm 1956 ông cưới <strong>Nancy Barry Borthwick</strong>; hai người nuôi tổng cộng <strong>tám người con</strong>. Theo Susie Buffett, "may mắn tột cùng" của Charlie chính là Nancy.</p>
+
+  <h3>Từ luật sư đến nhà tư bản</h3>
+  <p>Thu nhập tính theo giờ không thỏa mãn ông; ông muốn giống những khách hàng tư bản như Harvey Mudd. Ông giữ hai nguyên tắc của ông nội: <strong>tập trung vào việc ngay trước mắt</strong> và <strong>kiểm soát chi tiêu</strong>.</p>
+  <ul class="plain">
+    <li><strong>Đầu tư và bất động sản:</strong> nắm cổ phần trong công ty của khách hàng để học kinh doanh. Dự án chung cư đầu tiên với Otis Booth (1961) lãi <strong>300.000 đô trên 100.000 đô vốn</strong>. Ông luôn <strong>để lại toàn bộ lợi nhuận</strong> để làm dự án lớn hơn, và tích được khoảng 1 triệu đô chỉ từ bất động sản.</li>
+    <li><strong>Hãng luật Munger, Tolles &amp; Olson</strong> (lập năm 1962): ông rời hãng năm 1965 nhưng tên vẫn đứng đầu, và để lại phần vốn của mình cho gia đình người cộng sự Fred Warder vừa mất vì ung thư. Hãng nổi tiếng làm pro bono cho người nghèo; ông vẫn nhắc các luật sư "không cần lấy đồng đô la cuối cùng" và "chọn khách hàng như chọn bạn".</li>
+  </ul>
+
+  <h3>Gặp Buffett: một cái bắt tay thay hợp đồng</h3>
+  <p>Năm 1959, khi Charlie về Omaha lo di sản của cha, gia đình Davis mời ông dự tiệc cùng Warren Buffett. Trước đó, bác sĩ Davis đã giao cho Warren 100.000 đô tiết kiệm vì "cậu ta làm tôi nhớ tới Charlie Munger". Hai người (Charlie 35, Warren 29) lập tức nhận ra họ chung vô số ý tưởng. Susie Buffett kể điều bà chưa từng thấy: Warren trầm xuống và nhường Charlie dẫn dắt câu chuyện. Theo bà, mỗi người đều coi người kia là người thông minh nhất mình từng gặp, rồi nhận ra sự chính trực chung.</p>
+  <p>Trong phần hỏi–đáp, Buffett kể: khi bị một phụ nữ ép tóm bí quyết thành công trong một từ, Charlie đáp <strong>"duy lý" (rational)</strong> — ông áp dụng nó trong kinh doanh, dù không phải lúc nào cũng ở nơi khác. Buffett gán các phẩm chất còn lại cho ảnh hưởng của Franklin: trung thực, chính trực, luôn làm nhiều hơn phần mình mà không than phiền về phần người khác; và nói không thể đúc Charlie vào khuôn của ai khác.</p>
+  <div class="quote">
+    <p>"Chúng tôi chưa bao giờ cãi nhau. Có bất đồng, nhưng ông ấy là một người cộng sự hoàn hảo."</p>
+    <cite>Warren Buffett</cite>
+  </div>
+  <p>Buffett thuyết phục Charlie rằng luật là thú vui hay nhưng là ngành kinh doanh kém hơn đầu tư. Hai người giữ liên lạc qua điện thoại và thư dài; giữa họ <strong>không có hợp đồng</strong>, chỉ một cái bắt tay của hai người Trung Tây coi trọng lời hứa. (Một khung bên lề vui kể chuyện Charlie từng làm chìm thuyền trên mặt hồ lặng như gương, và sau này tự đóng một chiếc thuyền hai thân khổng lồ.)</p>
+
+  <h3>Wheeler, Munger &amp; Co. và bài học 1973–1974</h3>
+  <p>Quỹ hợp danh của Munger với Jack Wheeler (1962–1975) giữ chi phí gần bằng không. 11 năm đầu lãi kép <strong>28,3%/năm gộp (20% ròng)</strong>, so với 6,7% của chỉ số Dow, không năm nào lỗ. Rồi thị trường giá xuống 1973–74 khiến quỹ giảm 31,9% và 31,5% hai năm liền, dù theo ông các khoản đầu tư chính gần như chắc chắn đáng giá hơn giá niêm yết. Năm 1975 quỹ bật lại 73,2%, đưa thành tích 14 năm lên <strong>19,8%/năm gộp</strong> so với 5% của Dow. Sau đó, giống Buffett, ông thôi quản lý tiền cho người khác và chuyển sang <strong>sở hữu cổ phần qua một công ty mẹ</strong>. Cổ phần Blue Chip Stamps và Diversified Retailing sau chuyển thành cổ phiếu Berkshire — 38 đô năm 1975, hơn 85.000 đô lúc sách viết.</p>
+  <p>Chiến lược của hai người: tìm công ty bị định giá thấp, mua cổ phần lớn hoặc mua đứt (GEICO, See's, NetJets, Dairy Queen...), rồi <strong>giữ rất lâu</strong> — họ vẫn sở hữu gần như mọi doanh nghiệp từng mua đứt.</p>
+
+  <h3>Học từ "người vĩ đại đã khuất" và sống như Franklin</h3>
+  <p>Munger tự nhận là "kẻ nghiện tiểu sử" và cho rằng nên học các khái niệm lớn qua cuộc đời người tạo ra chúng — học kinh tế tốt hơn nếu "kết bạn" với Adam Smith.</p>
+  <div class="quote">
+    <p>"Nếu suốt đời bạn kết bạn với những người vĩ đại đã khuất có ý tưởng đúng đắn, tôi nghĩ điều đó sẽ giúp bạn hơn trong cuộc sống và trong học tập."</p>
+    <cite>Charlie Munger — kỷ niệm 75 năm See's Candy</cite>
+  </div>
+  <p>Như Franklin dùng của cải để rảnh tay cải thiện xã hội, Munger làm chủ tịch hội đồng Bệnh viện Good Samaritan và trường Harvard-Westlake, hỗ trợ Stanford và Thư viện Huntington (Munger Research Center sẽ nhận tiền thu ròng của sách này). Dù là người Cộng hòa bảo thủ, ông ủng hộ Planned Parenthood vì tin mọi đứa trẻ xứng đáng được một người mẹ chào đón. Ông coi di sản của mình là giúp thế hệ sau thừa hưởng một thế giới tốt hơn.</p>
+
+  <div class="takeaway">
+    <span class="tag">Bài học cốt lõi — Phần 1</span>
+    <ul>
+      <li><strong>Duy lý</strong> là chìa khóa thành công trong kinh doanh.</li>
+      <li>Tập trung vào việc trước mắt, kiểm soát chi tiêu, <strong>tái đầu tư lợi nhuận</strong> để làm việc lớn dần.</li>
+      <li>Chính trực là vốn: một cái bắt tay, không lấy "đồng đô la cuối cùng".</li>
+      <li>Biến nghịch cảnh thành bài học: tương trợ trong khủng hoảng, mô hình công ty mẹ sau 1973–74.</li>
+      <li>Học từ người thật; dùng của cải cho độc lập và cộng đồng.</li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ===================== TUỔI GIÀ ===================== -->
+  <h2 id="tuoi-gia"><span class="num">Phần 2 · Charlie Munger viết</span>Ca ngợi tuổi già</h2>
+  <p class="sub">Suy ngẫm lấy cảm hứng từ "De Senectute" của Cicero</p>
+
+  <h3>Một cuốn sách đến đúng lúc</h3>
+  <p>Năm 1744, Franklin — khi đó còn là thợ in vô danh — xuất bản bản dịch tiếng Anh đầu tiên ở Mỹ của <em>De Senectute</em> (Bàn về tuổi già), tác phẩm Cicero viết khoảng năm 60 tuổi. Năm 2006, ở tuổi 82, Munger được bạn tặng bản in lại và hào hứng viết suy ngẫm của mình.</p>
+
+  <h3>Ý tưởng sống lâu hơn con người</h3>
+  <p>Munger nhận ra Cicero đã khuất ảnh hưởng tới nhiều người hơn Cicero lúc sống, nhờ <strong>những con chữ được lưu giữ</strong>. Ngay cả mô hình chính quyền của Cicero vẫn hiện diện ở Nebraska: kết hợp dân chủ hạn chế, quả đầu và vương quyền tạm thời trong một hệ thống <strong>kiểm soát và đối trọng</strong> để không chính trị gia nào gây hại không thể cứu vãn. Nền tảng là <strong>sự hoài nghi thực tế về bản chất con người</strong>, cân bằng bởi niềm tin rằng người ưu tú có bổn phận phục vụ nhà nước — phần "bổn phận" khó bán đến mức Cicero phải đặt ra từ Latin <em>moralis</em>, gốc của "moral".</p>
+
+  <h3>Trung thực về động cơ của chính mình</h3>
+  <p>Munger từng nghĩ mình theo quan điểm chính trị của Cicero vì thương đồng loại, nhưng giờ tin rằng <strong>con người hiếm khi biết hết động cơ của mình</strong>: phần lớn là vì trong hệ giá trị ấy, ông dễ vươn lên.</p>
+  <div class="quote">
+    <p>"Những khuôn mẫu suy nghĩ được tưởng thưởng trong đời một người thường trở thành những niềm xác tín mãnh liệt nhất của họ."</p>
+    <cite>Charlie Munger</cite>
+  </div>
+  <p>Ông tự trào rằng Cicero còn "minh oan" cho hai tật của ông: hăng say với chính lời mình khi giảng cho người khác, và mải mê suy nghĩ đến quên người đang nói chuyện.</p>
+
+  <h3>Tự hào chính đáng là có ích</h3>
+  <p>Munger bác bỏ cách hiểu dụ ngôn người Pharisêu và người thu thuế theo hướng cấm người sống tốt vui vì không sa ngã như kẻ khác. Với Cicero, <strong>tự hào về việc làm tốt là có tính xây dựng</strong>: nó thúc đẩy sống tốt từ trẻ để về già có ký ức hạnh phúc. Munger bổ sung từ tâm lý học hiện đại: tự khen mình khi cư xử đúng sẽ củng cố hành vi tốt về sau.</p>
+
+  <h3>Trí tuệ hơn sức vóc, học đến hơi thở cuối</h3>
+  <p>Cicero đặt <strong>sức mạnh trí tuệ trên sức mạnh thể chất</strong>: Agamemnon ước thêm mười người khôn như Nestor chứ không phải mười người khỏe như Ajax; giữa sức vóc lực sĩ Milo và trí tuệ Pythagoras, chỉ có một lựa chọn. Ông tin vào tự hoàn thiện suốt đời — Socrates học đàn lúc già, Solon "mỗi ngày học thêm một điều mà già đi" — và coi triết học, cuộc truy tìm nguyên nhân gốc rễ, là hoạt động lý tưởng cho tuổi già. Munger nhắc lời phê phán ngầm sắc nhất của Cicero với La Mã: ngôi mộ của Archimedes bị gai góc phủ kín, vì nền văn minh ấy gần như không quan tâm tới toán học và khoa học.</p>
+
+  <h3>Những nguyên tắc sống cho tuổi già</h3>
+  <ul class="plain">
+    <li><strong>Đừng keo kiệt:</strong> thật phi lý khi càng gần cuối hành trình càng tích trữ thêm lương thực.</li>
+    <li><strong>Đừng sợ chết:</strong> hoặc có cõi sau tốt đẹp hơn, hoặc chẳng còn đau đớn gì.</li>
+    <li><strong>Sống cho điều mình không kịp thấy:</strong> đời đáng sống dành phần lớn cho những kết quả tốt đẹp sau khi ta đã mất; phản đối nghỉ hưu sớm.</li>
+    <li><strong>Đừng than vãn,</strong> kể cả về tuổi già: điều tốt nhất một người trẻ có thể mong là được già đi trước khi chết. Với Cicero, nếu sống đúng thì <strong>phần kém cỏi của đời là phần đầu</strong>.</li>
+    <li><strong>Người già nên được tôn trọng</strong> (gần với Khổng Tử) và nên giữ quyền của mình đến cùng.</li>
+    <li><strong>Khách quan như một thẩm phán:</strong> Cicero thừa nhận thành công giúp tuổi già dễ chịu hơn và nghèo khó cùng cực làm nó khó khăn, nhưng giàu có không cứu được người thiếu đạo đức và lo xa.</li>
+  </ul>
+  <p>Munger cũng chỉ ra chỗ Cicero đi quá đà: khoe ở tuổi sáu mươi thích hùng biện và tranh tụng hơn thú vui xác thịt — một luật sư lỗi lạc ngoại suy từ cơ cấu tài năng của riêng mình.</p>
+  <div class="quote">
+    <p>"Áo giáp tốt nhất của tuổi già là một cuộc đời đã sống tốt trước đó."</p>
+    <cite>Cicero, De Senectute</cite>
+  </div>
+
+  <h3>Franklin và Buffett: minh chứng sống — kèm một lời cảnh báo</h3>
+  <p>Franklin làm theo các lời khuyên này hết mức, sống thọ, lỗi lạc tới cuối, và có một trong những tuổi già hữu ích, hạnh phúc nhất từng có dù sức khỏe kém. Ông còn "nhập vai ông lão" một cách hân hoan, trong khi vẫn làm việc cho những điều không kịp hưởng. (Khung bên lề nhắc rằng Franklin góp phần soạn Tuyên ngôn Độc lập lúc 70 tuổi và dự hội nghị Hiến pháp lúc 81 tuổi.) Buffett là "người tiếp sức" hiện đại: ở lại đấu trường, làm việc vui vẻ, và dùng vị thế của mình để dạy người khác cách nghĩ, bằng sự hài hước.</p>
+  <p>Nhưng Munger cân bằng lại: trường hợp Buffett là ngoại lệ. Ngày nay nhiều người sống tới khi suy giảm nặng, hoặc bị buộc rời vị trí khi còn khỏe, nên <strong>vui vẻ chấp nhận một vai trò thu hẹp</strong> thường là khôn ngoan. Và người thích giảng dạy nên nhớ: thế giới chỉ tưởng thưởng vài kẻ "chọc ngoáy" như George Bernard Shaw, những người biết hòa đạo đức với dí dỏm.</p>
+
+  <div class="takeaway">
+    <span class="tag">Bài học cốt lõi — Phần 2</span>
+    <ul>
+      <li>Ý tưởng được ghi lại sống lâu hơn con người.</li>
+      <li>Hoài nghi thực tế về con người, kể cả về động cơ của chính mình.</li>
+      <li>Tự hào chính đáng về việc làm tốt củng cố hành vi tốt.</li>
+      <li>Trí tuệ hơn sức vóc; học không ngừng; không than vãn, không keo kiệt.</li>
+      <li>Áo giáp của tuổi già là một đời sống tốt — nhưng biết thích nghi khi vai trò thu hẹp.</li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ===================== CÁC CON ===================== -->
+  <h2 id="cac-con"><span class="num">Phần 3 · Lời các con</span>Charlie qua hồi ức của các con</h2>
+  <p class="sub">Những nguyên tắc được dạy bằng hành động và câu chuyện</p>
+
+  <h3>Công bằng khi không ai để ý</h3>
+  <p><strong>Charles Jr.</strong> kể: dù đang vội ra sân bay, cha vẫn vòng đi đổ đầy bình xăng chiếc jeep mượn của bạn (Rick Guerin), dù bình còn nửa, và dạy rằng mượn xe ai thì phải trả với bình đầy. Người chủ chắc chẳng để ý, nhưng ông không bỏ qua điểm nào của sự công bằng. Sau này Charles Jr. làm đúng như vậy với chiếc xe mượn ở Stanford, và người cho mượn trở thành bạn thân, làm phù rể cho anh. Bài học: cách có một người bạn — và cách giữ họ.</p>
+
+  <h3>Nhận lỗi ngay, đừng che giấu</h3>
+  <p><strong>Wendy</strong> kể cha dạy con qua hai kiểu chuyện ở bàn ăn: chuyện đạo đức (ai đó chọn đúng) và sở trường của ông — chuyện "vòng xoáy đi xuống" (một lựa chọn sai dẫn tới chuỗi thảm họa). Câu chuyện cô nhớ nhất: một giám đốc tài chính gây thiệt hại hàng trăm nghìn đô nhưng báo ngay cho chủ tịch. Ông được giữ lại, vì sai lầm có thể tha thứ, còn <strong>nếu che giấu dù chỉ một thời gian ngắn thì đã bị đuổi</strong>.</p>
+
+  <h3>Trách nhiệm và làm đúng ngay lần đầu</h3>
+  <p><strong>Hal Borthwick</strong> (con riêng của Nancy) kể hai bài học ở Minnesota: quên mua báo, cậu bị bắt lái thuyền băng qua bão để lấy lại; làm rơi chùm chìa khóa duy nhất xuống hồ, cậu phải lặn tìm tới lúc mặt trời lặn. Quyết định của cha luôn nhanh và dứt khoát. Đó cũng là thời gian hiếm hoi các con ở bên ông, vì ngày thường ông làm từ trước bình minh, tối đọc tài liệu Standard &amp; Poor's và gọi điện với Warren.</p>
+
+  <h3>Lợi thế ở chỗ người khác bỏ qua, và sự tập trung tuyệt đối</h3>
+  <p><strong>David Borthwick</strong> kể cha mua máy bắn bóng tennis rồi kiên trì luyện cú volley nhẹ sát lưới — thứ ai cũng muốn đập mạnh và hỏng — để <strong>tự tạo lợi thế ở đúng chỗ ít người chịu luyện</strong>, như ông vẫn làm cả đời. Anh cũng tả cha đắm chìm trong báo tài chính, bản vẽ hay tiểu sử Keynes, gần như điếc trước tiếng ồn quanh mình; khả năng ngăn mọi xao nhãng ấy, theo David, giải thích thành công của ông không kém gì yếu tố khác.</p>
+
+  <h3>Hoài nghi đám đông và giữ thăng bằng</h3>
+  <p><strong>Molly</strong> vào đại học năm 1966, thời sinh viên chiếm văn phòng khoa trưởng; cô thì ngồi thư viện học đọc bảng cân đối kế toán. Cha dạy các con <strong>hoài nghi, thậm chí đi ngược đám đông</strong>, kể chuyện về người theo bầy mù quáng hoặc phản ứng bốc đồng. Ông còn "khắc" bài học vào cơ thể: kéo các con trên tấm ván sau thuyền và bẻ lái gắt, buộc phải liên tục dồn trọng lượng để không ngã — từ đó cô luôn cảnh giác khi điều gì đi quá đà về một phía. Dù còn bảy con khác phải nuôi, ông gửi cô tiền tiêu rộng rãi để cô giữ được sự tự tin giữa thời loạn.</p>
+
+  <h3>Cách truyền thông điệp</h3>
+  <p><strong>Barry</strong> so cha với người cha trong sách <em>Messages from My Father</em> của Calvin Trillin: dè dặt kiểu Trung Tây, không thích "tâm sự". Charlie có thể nói thẳng để trêu (chê bạn chơi bridge "như thợ sửa ống nước"), nhưng lời khuyên nghiêm túc thì ông <strong>gói trong một câu chuyện kể giữa đông người</strong> để không ai bị chỉ mặt — tinh tế hơn vẻ ngoài. Ông gửi con bài nói và bài báo kèm ghi chú ngắn; khi Barry gửi cuốn sách của Trillin, ông lặng lẽ cho thư ký gửi bản sao cho cả nhà. <strong>Emilie</strong> viết về đôi tay của cha — nhấc bổng con, câu cá, làm bánh, và luôn cầm một cuốn sách — như thứ đã nặn nên con người cô.</p>
+
+  <h3>Bền bỉ và truyền thống</h3>
+  <p><strong>Philip</strong> nhớ những lần cùng cha mua vest ở Brooks Brothers và Marks &amp; Spencer. Ông nói vì đã đủ khác người trong hành vi và quan điểm, nên ăn mặc theo lối chuẩn mực để hòa hợp với người khác. Ông quý hai cửa hàng vì chúng là <strong>những định chế bền vững</strong>, hàng hóa bền và giá công bằng; <strong>độ bền</strong>, cùng nghi thức và truyền thống, luôn là đức tính hàng đầu với ông, và như Franklin, ông không đổi thói quen đã hình thành.</p>
+
+  <div class="takeaway">
+    <span class="tag">Bài học cốt lõi — Phần 3</span>
+    <ul>
+      <li>Công bằng và chu đáo cả khi không ai để ý.</li>
+      <li>Nhận lỗi ngay; che giấu mới là không thể tha thứ.</li>
+      <li>Trách nhiệm; luyện điều người khác lười luyện để có lợi thế.</li>
+      <li>Tập trung tuyệt đối; hoài nghi đám đông; giữ thăng bằng.</li>
+      <li>Dạy gián tiếp để giữ thể diện; trân trọng những gì bền bỉ.</li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ===================== BẠN BÈ ===================== -->
+  <h2 id="ban-be"><span class="num">Phần 4 · Bạn bè</span>Bạn bè lên tiếng</h2>
+  <p class="sub">"Thông minh, tò mò, tập trung... và hơi đãng trí"</p>
+
+  <h3>Tò mò tận gốc, tập trung trọn vẹn</h3>
+  <p><strong>Roy Tolles</strong> (bạn từ 1945): Charlie muốn hiểu chính xác cơ chế của mọi thứ, dù có quan trọng với ông hay không. <strong>Glen Mitchel</strong> (từ 1957): ông dồn toàn bộ trí tuệ vào một vấn đề duy nhất, đến mức không nhận ra người vỗ vai hay mời cà phê.</p>
+
+  <h3>Cái giá của sự tập trung: đãng trí</h3>
+  <p><strong>Bob Bird</strong> (Wesco) kể sau buổi đàm phán thành công với CEO của CenFed, Charlie bước thẳng vào thang máy không chào ai. <strong>Warren Buffett</strong> kể đã đứng nói một mình trên vỉa hè New York trong khi Charlie lên taxi ra sân bay, và từng chờ qua ba lượt đèn đỏ khi Charlie mải bàn chuyện giữa ngã tư. Người ta đổ cho thị lực (ông mất một mắt sau ca mổ đục thủy tinh thể), nhưng Buffett nói: không phải do mắt, mà do cái đầu.</p>
+
+  <h3>Học từ người vĩ đại và bám vào thế mạnh</h3>
+  <p><strong>Dick Esbenshade</strong> (từ 1956) nhớ ba bài Charlie nói ở hãng luật về Newton, Einstein và Simon Marks (Marks &amp; Spencer); thông điệp bài cuối cũng là triết lý sống của ông:</p>
+  <div class="quote">
+    <p>"Hãy tìm ra điều mình giỏi nhất và cứ thế bền bỉ nện vào đó."</p>
+    <cite>Charlie Munger, qua lời Dick Esbenshade</cite>
+  </div>
+  <p><strong>Howard Buffett</strong> nhớ những cuộc trò chuyện một chiều thời nhỏ, khi anh sợ hỏi vì sợ trông ngốc; anh từng được trích là coi Charlie thông minh hơn cả cha mình — và "để giữ hòa khí gia đình", anh không bình luận.</p>
+
+  <div class="takeaway">
+    <span class="tag">Bài học cốt lõi — Phần 4</span>
+    <ul>
+      <li>Tò mò muốn hiểu cơ chế tận gốc của mọi thứ.</li>
+      <li>Tập trung 100% vào một vấn đề, chấp nhận cái giá là đôi khi lơ đãng.</li>
+      <li>Tìm ra thế mạnh của mình và kiên trì khai thác nó.</li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ===================== BILL GATES ===================== -->
+  <h2 id="bill-gates"><span class="num">Phần 5 · Bill Gates</span>Và Bill Gates nói</h2>
+  <p class="sub">"Nhà tư duy rộng nhất tôi từng gặp"</p>
+
+  <h3>Người phê bình chính mình giỏi nhất</h3>
+  <p>Gates cho rằng, bất kể lời khen trong sách, Charlie vẫn là người phê bình giỏi nhất của chính mình — và là người thích các câu đùa của mình nhất. Buffett từng cảnh báo Gates đừng mong chen được lời khi nói chuyện với Charlie, và đừng chọn ông làm thuyền trưởng.</p>
+
+  <h3>Bề rộng tư duy và những hình ảnh giản dị</h3>
+  <p>Theo Gates, Charlie là <strong>nhà tư duy rộng nhất</strong> ông từng gặp, từ nguyên lý kinh doanh, kinh tế đến thiết kế ký túc xá hay thuyền hai thân. Thư từ đáng nhớ nhất của họ là về việc <strong>quyền chọn cổ phiếu (stock options) bóp méo kết quả kinh doanh</strong>; dài nhất là về tập tính của chuột chũi trụi lông và điều loài người có thể học từ chúng. Gates khâm phục cách Charlie gói tri thức vào hình ảnh đơn giản: trí thông minh của con cái là <strong>"xổ số di truyền" (genetic lottery)</strong>; nhà đầu tư mạo hiểm bênh vực stock options "chẳng hơn người chơi piano trong nhà thổ"; hợp đồng "chi phí cộng lãi" (cost-plus) làm hiệu quả giảm vì "đến con la cũng biết đi chậm lại". Gates kết: cuốn sách này lẽ ra phải ra đời từ lâu.</p>
+
+  <div class="takeaway">
+    <span class="tag">Bài học cốt lõi — Phần 5</span>
+    <ul>
+      <li>Tư duy đa ngành là thương hiệu của Munger.</li>
+      <li>Tự phê bình nghiêm khắc, không cần lời khen.</li>
+      <li>Hình ảnh giản dị giúp ý tưởng phức tạp dễ nhớ, dễ dùng.</li>
+      <li>Cảnh giác với cơ chế khuyến khích lệch lạc như stock options và cost-plus.</li>
+    </ul>
+  </div>
+
+  <nav class="nav" style="margin-top:3rem">
+    <a href="index.html">← Mục lục</a>
+    <a href="Chuong-02.html">Tiếp: Chương 2 →</a>
+  </nav>
+
+  <footer class="foot">
+    <p><strong>Nguồn:</strong> Poor Charlie's Almanack — The Wit and Wisdom of Charles T. Munger, phần mở đầu (Đề tặng, Lời phản bác, Lời giới thiệu của Peter D. Kaufman) và Chương 1 (trang 1–59).</p>
+    <p>Bản tiếng Việt này là <strong>bản tóm lược chi tiết và diễn giải</strong> phục vụ mục đích đọc hiểu nội bộ; không phải bản dịch nguyên văn toàn bộ tác phẩm. Các câu trong ngoặc kép là trích đoạn ngắn được dịch sát từ nguyên tác.</p>
+  </footer>
+
+</div>
+</body>
+</html>
