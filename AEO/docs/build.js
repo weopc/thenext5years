@@ -62,8 +62,9 @@ ${body}
 </html>
 `;
 
-// Mục lục .md là nguồn duy nhất cho danh sách bài
+// Mục lục .md là nguồn duy nhất cho tên khóa học và danh sách bài
 const idx = read('AEO-tong-hop.md');
+const course = idx.match(/^# (.+)$/m)[1];
 const lessons = [...idx.matchAll(/^\| \[Bài (\d+)\. (.+?)\]\((.+?)\.md\) \| (.+?) \|$/gm)].map(m => ({ n: +m[1], title: m[2], slug: m[3], ask: m[4] }));
 
 lessons.forEach((x, i) => {
@@ -72,7 +73,7 @@ lessons.forEach((x, i) => {
   const { html, toc } = render(src.replace(/^# .+\n/, '').replace(/^\[.*Mục lục\].*\n/m, ''));
   const link = (y, cls, label) => y ? `<a class="${cls}" href="${y.slug}.html" rel="${cls}"><small>${label}</small><b>Bài ${y.n}. ${esc(y.title)}</b></a>` : '';
   fs.writeFileSync(path.join(__dirname, x.slug + '.html'), page({
-    title: `Bài ${x.n}. ${h1} | Học AEO`, desc: x.ask, css: 'style.css',
+    title: `Bài ${x.n}. ${h1} | ${course}`, desc: x.ask, css: 'style.css',
     body: `<header class="hero"><div class="wrap">
 <nav class="bar" aria-label="Điều hướng"><a href="../index.html">← Danh sách bài học</a><span>Bài ${x.n}/${lessons.length}</span></nav>
 <div class="lesson-head"><span class="n" aria-hidden="true">${x.n}</span><h1>${inline(h1)}</h1></div>
@@ -96,9 +97,9 @@ const bySlug = Object.fromEntries(lessons.map(x => [x.n, x.slug]));
 const gloss = render(idx.split('## Từ hay gặp')[1]).html
   .replace(/<td>([\d, ]+)<\/td><\/tr>/g, (_, s) => `<td>${s.split(', ').map(n => `<a href="docs/${bySlug[n]}.html" aria-label="Bài ${n}">${n}</a>`).join(', ')}</td></tr>`);
 fs.writeFileSync(path.join(__dirname, '..', 'index.html'), page({
-  title: `Học AEO qua ${lessons.length} bài`, desc: 'Làm sao để thương hiệu được AI nhắc tên, nói đúng và trích dẫn.', css: 'docs/style.css',
+  title: course, desc: 'Làm sao để thương hiệu được AI nhắc tên, nói đúng và trích dẫn.', css: 'docs/style.css',
   body: `<header class="hero"><div class="wrap intro">
-<div><h1>Học AEO qua ${lessons.length} bài</h1>
+<div><h1>${esc(course)}</h1>
 <p>${inline(intro[0])}</p></div>
 <div class="chat"><p class="q">AEO là gì?</p><p class="a">AEO là việc tối ưu để <mark>thương hiệu có mặt trong câu trả lời của AI</mark><span class="n" aria-hidden="true">1</span> như ChatGPT, Gemini hay Perplexity.</p></div>
 </div></header>

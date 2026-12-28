@@ -1,6 +1,6 @@
-# Học AEO qua 12 bài
+# AEO From Zero To Hero
 
-Ngày trước muốn tìm gì, ta lên Google rồi tự mở từng trang ra đọc. Giờ nhiều người hỏi thẳng ChatGPT, Gemini, Perplexity rồi nghe theo luôn.
+Ngày càng nhiều khách hàng hỏi ChatGPT, Gemini hay Perplexity trước khi chọn mua. Khóa học này giúp bạn hiểu AI tạo ra câu trả lời như thế nào, và cần làm gì để thương hiệu của mình được nhắc đến.
 
 **AEO (Answer Engine Optimization)** là làm sao để khi khách hỏi, thương hiệu của mình có **mention** (được AI nhắc tên), được nói đúng, và có **citation** (trang của mình được AI dùng làm nguồn).
 
