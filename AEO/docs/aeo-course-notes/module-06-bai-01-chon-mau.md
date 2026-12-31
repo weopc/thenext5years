@@ -11,7 +11,7 @@ Bạn muốn biết khi khách hàng hỏi AI, thương hiệu của mình có �
 
 Hỏi AI nhiều lần không làm AI nhắc đến bạn nhiều hơn. Việc này giống xét nghiệm khi đi khám: kết quả cho biết vấn đề ở đâu, còn chữa là việc làm sau đó.
 
-Toàn bộ quy trình từ đo đến tối ưu có năm bước, được trình bày ở [phần giới thiệu Module 4](../module-4-xay-dung-bo-cau-hoi.md). Bài này là phần mở đầu của bước 1, soạn câu hỏi.
+Việc đo gồm ba bước: soạn câu hỏi, hỏi AI và đọc kết quả. Ba bước này được trình bày ở [phần giới thiệu Module 4](../module-4-xay-dung-bo-cau-hoi.md). Bài này là phần mở đầu của bước 1.
 
 ### Vì sao phải chọn câu hỏi kỹ?
 

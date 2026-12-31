@@ -6,17 +6,15 @@ Bạn muốn biết khi khách hàng hỏi AI, thương hiệu của mình có �
 
 **Hỏi AI là để đo, chưa phải để tối ưu.** Hỏi nhiều lần không làm AI nhắc đến bạn nhiều hơn. Việc này giống xét nghiệm khi đi khám: kết quả cho biết vấn đề ở đâu, còn chữa là việc làm sau đó.
 
-### Từ đo đến tối ưu gồm năm bước
+### Ba bước trong module này
 
 | Bước | Việc cần làm | Ví dụ của An Lương | Học ở |
 |---|---|---|---|
-| 1. Soạn câu hỏi | Chọn những câu khách có thể hỏi AI | "Phần mềm nào tính lương theo ca tốt cho nhà máy?" | Bài 13 đến 15 |
+| 1. Soạn câu hỏi | Chọn những câu khách có thể hỏi AI, rồi kiểm tra từng câu | "Phần mềm nào tính lương theo ca tốt cho nhà máy?" | Bài 13, 14, 15 |
 | 2. Hỏi AI | Hỏi nhiều AI, mỗi câu nhiều lần vì AI có thể trả lời mỗi lần một khác | Hỏi mỗi câu 30 lần, bằng tay hoặc bằng công cụ | Bài 16 |
-| 3. Đọc kết quả | Xem AI có nhắc mình không, nói có đúng không | AI ít nhắc An Lương và còn báo giá cũ | Bài 16 đến 19 |
-| 4. Tối ưu | Sửa nguyên nhân tìm được | Cập nhật trang ghi giá cũ, mời khách hàng thật viết đánh giá | Bài 20 đến 25 |
-| 5. Đo lại | Hỏi lại đúng bộ câu hỏi cũ và so sánh | Xem An Lương có được nhắc nhiều hơn không | Bài 26 đến 28 |
+| 3. Đọc kết quả | Xem AI có nhắc mình không, nói có đúng không | AI ít nhắc An Lương và còn báo giá cũ | Bài 16 |
 
-Module này lo bước 1, bước 2 và phần đầu của bước 3.
+Khi đã biết vấn đề, bạn mới bắt đầu sửa, rồi hỏi lại đúng bộ câu hỏi cũ để xem có tốt hơn không. Phần đó thuộc các module sau.
 
 ## Ví dụ xuyên suốt
 

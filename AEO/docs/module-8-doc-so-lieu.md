@@ -28,4 +28,4 @@ Cuối tháng, An Lương phải báo cáo với giám đốc:
 
 ## Module này nối với phần khác thế nào?
 
-Đây là module cuối, nhưng công việc thì lặp lại. Kết quả ở đây cho biết vòng tiếp theo nên làm gì, đúng như vòng lặp đã học ở [Bài 8](bai-8-vong-lap-sage.md).
+Đây là module cuối, nhưng công việc thì lặp lại. Kết quả ở đây cho biết vòng tiếp theo nên làm gì, vì AEO là một vòng lặp, không phải làm một lần là xong.
