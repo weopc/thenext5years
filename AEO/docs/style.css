@@ -53,6 +53,11 @@ article strong{font-weight:700}
 code{font:.92em ui-monospace,Menlo,Consolas,monospace;background:var(--tint);border:1px solid var(--line);border-radius:4px;padding:.1em .35em}
 blockquote{margin:0 0 1.4rem;padding:1.1rem 1.35rem;background:var(--tint);border-radius:4px 20px 20px 20px}
 blockquote p{margin:0}
+.answer{margin:0 0 1.4rem;padding:.9rem 1.35rem;background:var(--tint);border-radius:4px 20px 20px 20px}
+.answer summary{cursor:pointer;font-weight:700}
+.answer[open] summary{margin-bottom:.75rem}
+.answer>:last-child{margin-bottom:0}
+blockquote a{overflow-wrap:anywhere}
 .flow{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem .75rem;list-style:none;margin:.25rem 0 1.6rem;padding:0;font-weight:700}
 article .flow{padding:0}
 .flow li{display:flex;align-items:center;gap:.75rem;margin:0}
@@ -85,6 +90,7 @@ th:last-child,td:last-child{padding-right:0}
 section{padding-block:3.25rem 0}
 section h2{margin:0 0 1rem;font-size:1.75rem;font-weight:800;letter-spacing:-.02em;line-height:1.25}
 section>p{max-width:42rem;margin:0 0 1rem}
+section h3{margin:2.25rem 0 0;font-size:1.25rem;font-weight:700;line-height:1.4}
 .lessons{list-style:none;margin:1.25rem 0 0;padding:0;border-top:2px solid var(--ink)}
 .lessons a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.2rem 1.1rem;align-items:center;padding:1.15rem 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;line-height:1.5}
 .lessons b{font-size:1.1rem;font-weight:700}

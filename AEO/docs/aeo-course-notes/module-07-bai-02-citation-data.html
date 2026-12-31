@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 18. Phân tích dữ liệu trích dẫn | AEO From Zero To Hero</title>
+<meta name="description" content="AI đang dựa vào nguồn nào?">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#noi-dung">Tới nội dung</a>
+<header class="hero"><div class="wrap">
+<nav class="bar" aria-label="Điều hướng"><a href="../../index.html">← Danh sách bài học</a><span>Module 5 · Bài 18/28</span></nav>
+<div class="lesson-head"><span class="n" aria-hidden="true">18</span><h1>Phân tích dữ liệu trích dẫn</h1></div>
+</div></header>
+<main class="wrap" id="noi-dung">
+<div class="layout">
+<nav class="toc" aria-label="Trong bài này"><details open><summary>Trong bài này</summary><ol>
+<li><a href="#muc-1">1. Mục tiêu học tập</a></li>
+<li><a href="#muc-2">2. Cơ sở lý thuyết</a></li>
+<li><a href="#muc-7">3. Ví dụ minh họa</a></li>
+<li><a href="#muc-10">4. Quy trình thực hiện</a></li>
+<li><a href="#muc-11">5. Sai lầm thường gặp</a></li>
+<li><a href="#muc-12">6. Tóm tắt</a></li>
+<li><a href="#muc-13">7. Câu hỏi ôn tập</a></li>
+</ol></details></nav>
+<article>
+<h2 id="muc-1">1. Mục tiêu học tập</h2>
+<p>Sau bài học, người học có thể:</p>
+<ul><li>Giải thích vai trò của trích dẫn (citation) trong câu trả lời của AI.</li>
+<li>Đọc tỷ trọng trích dẫn (citation share) đúng phạm vi và đúng cấp đo.</li>
+<li>Chọn một hành động cụ thể từ dữ liệu trích dẫn.</li></ul>
+<h2 id="muc-2">2. Cơ sở lý thuyết</h2>
+<h3 id="muc-3">2.1. Vai trò của trích dẫn</h3>
+<p>Một kế toán hỏi AI: &quot;Phần mềm tính lương nào tốt cho nhà máy?&quot; AI trả lời: &quot;Bạn có thể xem Đại Lộ và An Lương.&quot; Dưới câu trả lời có hai liên kết: một bài đánh giá trên trang X và một bài trên báo Y.</p>
+<p>Câu trả lời này có hai phần cần phân biệt:</p>
+<ul><li><strong>Được nhắc đến (mention).</strong> Tên An Lương xuất hiện trong câu trả lời. Điểm hiển thị (Visibility Score) đo phần này.</li>
+<li><strong>Trích dẫn (citation).</strong> Trang X và báo Y là nguồn mà AI dẫn ra. Dữ liệu trích dẫn đo phần này.</li></ul>
+<p>Trong ví dụ, An Lương được nhắc đến nhưng website của An Lương không được trích dẫn. AI đang giới thiệu An Lương qua lời của trang khác. Nếu trang X viết sai về An Lương, AI có thể lặp lại lỗi đó.</p>
+<p>Điểm hiển thị cho biết kết quả. Trích dẫn cho biết nơi cần tác động. Nếu AI thường dẫn trang X, An Lương nên kiểm tra thông tin của mình trên trang X trước.</p>
+<p><strong>Tỷ trọng trích dẫn (citation share)</strong> là phần trích dẫn thuộc về một nguồn. Giả sử AI đưa ra tổng cộng 200 trích dẫn:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Bảng: Nguồn, Số trích dẫn, Tỷ trọng, Thứ hạng"><table><thead><tr><th scope="col">Nguồn</th><th scope="col">Số trích dẫn</th><th scope="col">Tỷ trọng</th><th scope="col">Thứ hạng</th></tr></thead><tbody>
+<tr><td>Trang X</td><td>60</td><td>30%</td><td>1</td></tr>
+<tr><td>Báo Y</td><td>40</td><td>20%</td><td>2</td></tr>
+<tr><td>Website Đại Lộ</td><td>24</td><td>12%</td><td>3</td></tr>
+<tr><td>Website An Lương</td><td>10</td><td>5%</td><td>4</td></tr>
+<tr><td>Các nguồn nhỏ khác</td><td>66</td><td>33%</td><td>Không xếp hạng</td></tr>
+</tbody></table></div>
+<p>Tỷ trọng của An Lương là 10 ÷ 200 = 5%.</p>
+<p><strong>Thứ hạng trích dẫn (citation rank)</strong> là vị trí khi xếp các nguồn theo tỷ trọng. Hạng 1 được trích dẫn nhiều nhất, nên số càng nhỏ càng tốt.</p>
+<p>Bảng này cho thấy AI dựa nhiều nhất vào trang X và báo Y. An Lương nên xem hai nguồn này viết gì về mình, rồi mới cải thiện website.</p>
+<h3 id="muc-4">2.2. Nguyên tắc về phạm vi</h3>
+<p>Trước khi đọc tỷ trọng trích dẫn, cần biết số liệu đến từ loại câu hỏi nào. Lý do là câu hỏi ảnh hưởng đến nguồn mà AI tìm.</p>
+<p>Khi câu hỏi có tên thương hiệu (branded prompt), AI đã biết phải tìm thông tin về ai. Website của thương hiệu đó thường là nguồn liên quan nhất, nên dễ được trích dẫn. Tỷ trọng cao trong trường hợp này là điều dễ hiểu. Nó chưa chứng minh rằng thương hiệu có ảnh hưởng trong ngành.</p>
+<p>Khi câu hỏi không có tên thương hiệu (discovery prompt), AI phải tự chọn nguồn để trả lời. Nguồn được chọn cho biết AI đang dựa vào ai khi nói về ngành đó. Đây cũng là tình huống của người mua chưa biết đến doanh nghiệp.</p>
+<p>Vì vậy, nên đọc hai loại riêng. Nếu gộp chung, phần có tên thương hiệu sẽ kéo con số lên và che mất vị thế thật. Ví dụ, một website có thể chiếm 50% ở loại thứ nhất nhưng chỉ 5% ở loại thứ hai. Con số 5% mới cho biết khả năng tiếp cận khách hàng mới.</p>
+<h3 id="muc-5">2.3. Nguyên tắc về cấp đo</h3>
+<p>Trích dẫn có thể được đếm theo hai cách. Cách thứ nhất đếm cho từng trang (page), tức là một địa chỉ cụ thể. Cách thứ hai cộng mọi trang trong cùng một website, gọi là cấp tên miền (domain).</p>
+<p>Hai cách trả lời hai câu hỏi khác nhau. Cấp tên miền cho biết AI dùng cả website đó nhiều đến đâu. Cấp trang cho biết nội dung cụ thể nào đang được dùng. Khi muốn so sánh vị thế với đối thủ (competitor), hãy xem cấp tên miền. Khi muốn biết cần học hỏi hoặc sửa bài nào, hãy xem cấp trang.</p>
+<p>Một website thường có nhiều trang được trích dẫn, nên con số cấp tên miền bằng hoặc lớn hơn con số của từng trang. Nếu lấy một trang của mình so với cả website của đối thủ, mình sẽ luôn có vẻ yếu hơn thực tế. Vì vậy, khi ghi số liệu, luôn ghi kèm cấp đo.</p>
+<h3 id="muc-6">2.4. Nguyên tắc so sánh với toàn ngành</h3>
+<p>Tỷ trọng trích dẫn không có mức chuẩn chung cho mọi ngành. Có ngành mà AI dựa vào vài nguồn lớn. Có ngành mà trích dẫn chia nhỏ cho rất nhiều nguồn. Cùng một con số sẽ có ý nghĩa khác nhau trong hai trường hợp.</p>
+<p>Do đó, câu hỏi đúng không phải là &quot;5% có cao không?&quot; mà là &quot;nguồn đứng đầu có bao nhiêu?&quot;. Nếu nguồn đứng đầu có 6%, doanh nghiệp đang ở gần vị trí đầu. Nếu nguồn đứng đầu có 45%, khoảng cách còn rất lớn.</p>
+<p>Cách đọc này cũng gợi ý hướng hành động. Khi chưa nguồn nào áp đảo, doanh nghiệp có thể đầu tư vào nội dung của mình. Khi đã có một nguồn chi phối, việc có mặt trên chính nguồn đó thường thực tế hơn việc cố vượt qua nó.</p>
+<h2 id="muc-7">3. Ví dụ minh họa</h2>
+<h3 id="muc-8">3.1. Trường hợp Air</h3>
+<p>Air cung cấp nền tảng quản lý công việc sáng tạo hình ảnh. Theo khóa học, trong nhóm cạnh tranh của Air, không tên miền nào chiếm quá 4% tổng số trích dẫn.</p>
+<p>Số liệu này cho thấy chưa có nguồn nào chi phối ngành, nên doanh nghiệp mới vẫn có cơ hội. Khóa học không nêu nền tảng (platform), thời gian và cấp đo của con số 4%. Vì vậy, không nên dùng con số này làm chuẩn cho ngành khác.</p>
+<h3 id="muc-9">3.2. Phân tích hoàn chỉnh cho An Lương</h3>
+<p>Dữ liệu từ các câu hỏi khám phá:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Bảng: Loại nguồn, Tỷ trọng"><table><thead><tr><th scope="col">Loại nguồn</th><th scope="col">Tỷ trọng</th></tr></thead><tbody>
+<tr><td>Trang đánh giá</td><td>38%</td></tr>
+<tr><td>Bài tổng hợp phần mềm</td><td>27%</td></tr>
+<tr><td>Website của các hãng</td><td>20%</td></tr>
+<tr><td>Diễn đàn và video</td><td>15%</td></tr>
+</tbody></table></div>
+<p>Trang đánh giá và bài tổng hợp chiếm 65%. Tiếp theo, An Lương so sánh sự hiện diện với đối thủ:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Bảng: Nguồn, An Lương, Đối thủ A, Đối thủ B"><table><thead><tr><th scope="col">Nguồn</th><th scope="col">An Lương</th><th scope="col">Đối thủ A</th><th scope="col">Đối thủ B</th></tr></thead><tbody>
+<tr><td>Trang đánh giá X</td><td>Không</td><td>Có</td><td>Có</td></tr>
+<tr><td>Bài tổng hợp của báo Y</td><td>Không</td><td>Có</td><td>Có</td></tr>
+<tr><td>Diễn đàn nhân sự Z</td><td>Có</td><td>Không</td><td>Có</td></tr>
+</tbody></table></div>
+<p><strong>Kết luận.</strong> AI dựa nhiều vào trang đánh giá, nhưng An Lương chưa có mặt ở đó.</p>
+<p><strong>Hành động.</strong> An Lương lập hồ sơ trên trang X và mời khách hàng thật viết đánh giá trung thực.</p>
+<h2 id="muc-10">4. Quy trình thực hiện</h2>
+<ol><li>Lọc các câu hỏi khám phá trên nhiều nền tảng.</li>
+<li>Xác định loại nguồn chiếm tỷ trọng lớn.</li>
+<li>Xem trang nào của doanh nghiệp được trích dẫn và cho nội dung gì.</li>
+<li>So sánh với hai hoặc ba đối thủ lớn nhất để tìm nguồn còn thiếu.</li>
+<li>Viết kết luận trong một câu.</li>
+<li>Chọn một hành động. Doanh nghiệp có thể xuất hiện ở nguồn mà đối thủ đã có, hoặc cải thiện một trang của mình.</li></ol>
+<h2 id="muc-11">5. Sai lầm thường gặp</h2>
+<ul><li>Kết luận dựa trên câu hỏi có tên thương hiệu.</li>
+<li>So sánh số liệu cấp trang với số liệu cấp tên miền.</li>
+<li>Đánh giá một tỷ trọng mà không xem nguồn dẫn đầu.</li>
+<li>Lập danh sách dài nhưng không chọn việc cần làm trước.</li></ul>
+<h2 id="muc-12">6. Tóm tắt</h2>
+<ul><li>Trích dẫn cho biết doanh nghiệp cần xuất hiện ở đâu.</li>
+<li>Cần đọc đúng phạm vi, đúng cấp đo và so sánh với toàn ngành.</li>
+<li>Mỗi lần phân tích kết thúc bằng một kết luận và một hành động.</li></ul>
+<h2 id="muc-13">7. Câu hỏi ôn tập</h2>
+<ol><li>Vì sao nên ưu tiên câu hỏi khám phá?</li>
+<li>Doanh nghiệp có tỷ trọng 5%. Nguồn dẫn đầu có 6% ở ngành A và 45% ở ngành B. So sánh vị thế ở hai ngành.</li>
+<li>Một báo cáo ghi: &quot;Trang của ta có 2%, đối thủ có 18%.&quot; Cần xác minh điều gì trước?</li>
+<li>Bộ câu hỏi (prompt set) có 20 câu, trong đó 14 câu chứa tên thương hiệu. Tỷ trọng của doanh nghiệp là 60%. Hãy nhận xét.</li></ol>
+<details class="answer"><summary>Gợi ý trả lời</summary>
+<ol><li>Câu hỏi có tên thương hiệu làm tăng tỷ trọng của chính thương hiệu đó.</li>
+<li>Ở ngành A, doanh nghiệp gần vị trí dẫn đầu. Ở ngành B, doanh nghiệp còn cách xa.</li>
+<li>Hai số liệu có cùng cấp đo và cùng bộ câu hỏi không.</li>
+<li>Có 70% câu hỏi chứa tên thương hiệu, nên con số 60% có thể cao hơn thực tế. Cần tính lại trên 6 câu khám phá và bổ sung câu hỏi vì mẫu này nhỏ.</li></ol>
+</details>
+</article>
+</div>
+<nav class="pager" aria-label="Chuyển bài"><a class="prev" href="module-07-bai-01-aeo-audit.html" rel="prev"><small>← Bài trước</small><b>Bài 17. Kiểm định AEO</b></a><a class="next" href="module-07-bai-03-validation-competitor-market.html" rel="next"><small>Bài tiếp theo →</small><b>Bài 19. Phân tích xác thực, cạnh tranh và nhận thức thị trường</b></a></nav>
+</main>
+</body>
+</html>
