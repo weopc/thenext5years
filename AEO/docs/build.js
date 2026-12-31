@@ -73,13 +73,17 @@ const idx = read('AEO-tong-hop.md');
 const course = idx.match(/^# (.+)$/m)[1];
 const modules = idx.split(/^### Module /m).slice(1).map(part => {
   const [, m, name] = part.match(/^(\d+)\. (.+)/);
-  return { m, name, lessons: [...part.matchAll(/^\| \[Bài (\d+)\. (.+?)\]\((.+?)\.md\) \| (.+?) \|$/gm)].map(x => ({ m, n: +x[1], title: x[2], slug: x[3], ask: x[4] })) };
+  const slug = part.match(/^\[Giới thiệu module\]\((.+?)\.md\)$/m)[1];
+  return { m, name, slug, lessons: [...part.matchAll(/^\| \[Bài (\d+)\. (.+?)\]\((.+?)\.md\) \| (.+?) \|$/gm)].map(x => ({ m, n: +x[1], title: x[2], slug: x[3], ask: x[4] })) };
 });
 const lessons = modules.flatMap(x => x.lessons);
+// Thứ tự đọc: trang giới thiệu module, rồi các bài của module đó
+const pages = modules.flatMap(x => [{ m: x.m, slug: x.slug, title: x.name, ask: `Module ${x.m} dùng để làm gì, gồm những bài nào?`, lessons: x.lessons }, ...x.lessons]);
+const nameOf = x => x.n ? `Bài ${x.n}. ${x.title}` : `Module ${x.m}. ${x.title}`;
 
 const lessonBody = ({ n, h1, count, home, html, toc, pager }) => `<header class="hero"><div class="wrap">
 <nav class="bar" aria-label="Điều hướng"><a href="${home}">← Danh sách bài học</a><span>${count}</span></nav>
-<div class="lesson-head"><span class="n" aria-hidden="true">${n}</span><h1>${inline(h1)}</h1></div>
+<div class="lesson-head">${n ? `<span class="n" aria-hidden="true">${n}</span>` : ''}<h1>${inline(h1)}</h1></div>
 </div></header>
 <main class="wrap" id="noi-dung">
 <div class="layout">
@@ -93,18 +97,19 @@ ${html}
 <nav class="pager" aria-label="Chuyển bài">${pager}</nav>
 </main>`;
 
-lessons.forEach((x, i) => {
+pages.forEach((x, i) => {
   const src = read(x.slug + '.md');
-  const h1 = src.match(/^# (?:Module \d+, bài|Bài) \d+\. (.+)$/m)[1];
+  const h1 = x.n ? src.match(/^# (?:Module \d+, bài|Bài) \d+\. (.+)$/m)[1] : nameOf(x);
   // Bỏ tiêu đề, dòng điều hướng và khối ghi chú nguồn ở đầu file .md
-  const { html, toc } = render(src.replace(/^# .+\n\s*(> .*(Tài liệu|Khóa học|Bài học gốc|Module gốc).*\n)*/, '').replace(/^\[.*Mục lục\].*\n/m, ''));
+  const { html, toc } = render(src.replace(/^# .+\n\s*(> .*(Tài liệu|Khóa học|Bài học gốc|Module gốc).*\n)*/, '').replace(/^\[.*Mục lục\].*\n/m, '')
+    .replace('{{danh-sach-bai}}', () => `| Bài | Học xong bạn trả lời được |\n|---|---|\n${x.lessons.map(y => `| [${nameOf(y)}](${y.slug}.md) | ${y.ask} |`).join('\n')}`));
   const to = f => path.posix.relative(path.posix.dirname(x.slug), f);
   const home = to('../index.html');
-  const link = (y, cls, label) => y ? `<a class="${cls}" href="${to(y.slug + '.html')}" rel="${cls}"><small>${label}</small><b>Bài ${y.n}. ${esc(y.title)}</b></a>` : '';
-  const pager = link(lessons[i - 1], 'prev', '← Bài trước') + (link(lessons[i + 1], 'next', 'Bài tiếp theo →') || `<a class="next" href="${home}"><small>Bài cuối</small><b>Về danh sách bài học</b></a>`);
+  const link = (y, cls, label) => y ? `<a class="${cls}" href="${to(y.slug + '.html')}" rel="${cls}"><small>${label}</small><b>${esc(nameOf(y))}</b></a>` : '';
+  const pager = link(pages[i - 1], 'prev', '← Phần trước') + (link(pages[i + 1], 'next', 'Phần tiếp theo →') || `<a class="next" href="${home}"><small>Bài cuối</small><b>Về danh sách bài học</b></a>`);
   fs.writeFileSync(path.join(__dirname, x.slug + '.html'), page({
-    title: `Bài ${x.n}. ${h1} | ${course}`, desc: x.ask, css: to('style.css'),
-    body: lessonBody({ n: x.n, h1, count: `Module ${x.m} · Bài ${x.n}/${lessons.length}`, home, html, toc, pager })
+    title: `${x.n ? `Bài ${x.n}. ${h1}` : h1} | ${course}`, desc: x.ask, css: to('style.css'),
+    body: lessonBody({ n: x.n, h1, count: x.n ? `Module ${x.m} · Bài ${x.n}/${lessons.length}` : `Giới thiệu module ${x.m}/${modules.length}`, home, html, toc, pager })
   }));
 });
 
@@ -122,8 +127,9 @@ fs.writeFileSync(path.join(__dirname, '..', 'index.html'), page({
 <main class="wrap" id="noi-dung">
 <section><h2>Danh sách bài học</h2>
 ${intro.slice(1).map(p => `<p>${inline(p)}</p>`).join('\n')}
-${modules.map(({ m, name, lessons }) => `<h3>Module ${m}. ${esc(name)}</h3>
+${modules.map(({ m, name, slug, lessons }) => `<h3>Module ${m}. ${esc(name)}</h3>
 <ol class="lessons">
+<li><a href="docs/${slug}.html"><span class="n i" aria-hidden="true">i</span><b>Giới thiệu module</b><span class="ask">Module này dùng để làm gì?</span></a></li>
 ${lessons.map(x => `<li><a href="docs/${x.slug}.html"><span class="n" aria-hidden="true">${x.n}</span><b>${esc(x.title)}</b><span class="ask">${esc(x.ask)}</span></a></li>`).join('\n')}
 </ol>`).join('\n')}
 </section>
@@ -132,4 +138,4 @@ ${gloss}
 </section>
 </main>`
 }));
-console.log(`Đã tạo ${lessons.length} bài trong ${modules.length} module và index.html`);
+console.log(`Đã tạo ${lessons.length} bài, ${modules.length} trang giới thiệu module và index.html`);

@@ -10,6 +10,8 @@ Bài 1 đến 19 soạn lại từ khóa học AEO của Profound. Bài 20 đế
 
 ### Module 1. Nền tảng AEO
 
+[Giới thiệu module](module-1-nen-tang-aeo.md)
+
 | Bài | Học xong bạn trả lời được |
 |---|---|
 | [Bài 1. Không ai click thì làm AEO để làm gì?](bai-1-gia-tri-cua-aeo.md) | Chứng minh giá trị của AEO bằng cách nào? |
@@ -17,6 +19,8 @@ Bài 1 đến 19 soạn lại từ khóa học AEO của Profound. Bài 20 đế
 | [Bài 3. Làm AEO thì cần những ai?](bai-3-ai-lam-aeo.md) | Chia việc cho ai, ai điều phối? |
 
 ### Module 2. AI tìm và trả lời thế nào
+
+[Giới thiệu module](module-2-ai-tim-va-tra-loi.md)
 
 | Bài | Học xong bạn trả lời được |
 |---|---|
@@ -26,6 +30,8 @@ Bài 1 đến 19 soạn lại từ khóa học AEO của Profound. Bài 20 đế
 | [Bài 7. Vì sao mỗi AI trả lời một khác?](bai-7-moi-ai-noi-mot-kieu.md) | Số liệu các AI lệch nhau thì đọc sao? |
 
 ### Module 3. Quy trình và định vị thương hiệu
+
+[Giới thiệu module](module-3-quy-trinh-va-dinh-vi.md)
 
 | Bài | Học xong bạn trả lời được |
 |---|---|
@@ -37,6 +43,8 @@ Bài 1 đến 19 soạn lại từ khóa học AEO của Profound. Bài 20 đế
 
 ### Module 4. Xây dựng bộ câu hỏi
 
+[Giới thiệu module](module-4-xay-dung-bo-cau-hoi.md)
+
 | Bài | Học xong bạn trả lời được |
 |---|---|
 | [Bài 13. Chọn mẫu và tìm hiểu người mua](aeo-course-notes/module-06-bai-01-chon-mau.md) | Lấy câu hỏi từ đâu, bao nhiêu là đủ? |
@@ -46,6 +54,8 @@ Bài 1 đến 19 soạn lại từ khóa học AEO của Profound. Bài 20 đế
 
 ### Module 5. Kiểm định AEO
 
+[Giới thiệu module](module-5-kiem-dinh-aeo.md)
+
 | Bài | Học xong bạn trả lời được |
 |---|---|
 | [Bài 17. Kiểm định AEO](aeo-course-notes/module-07-bai-01-aeo-audit.md) | Thương hiệu đang mạnh, yếu ở đâu trong câu trả lời của AI? |
@@ -53,6 +63,8 @@ Bài 1 đến 19 soạn lại từ khóa học AEO của Profound. Bài 20 đế
 | [Bài 19. Phân tích xác thực, cạnh tranh và nhận thức thị trường](aeo-course-notes/module-07-bai-03-validation-competitor-market.md) | AI có hiểu đúng và chọn mình không? |
 
 ### Module 6. Tối ưu website
+
+[Giới thiệu module](module-6-toi-uu-website.md)
 
 | Bài | Học xong bạn trả lời được |
 |---|---|
@@ -62,6 +74,8 @@ Bài 1 đến 19 soạn lại từ khóa học AEO của Profound. Bài 20 đế
 
 ### Module 7. Hiện diện bên ngoài website
 
+[Giới thiệu module](module-7-hien-dien-ben-ngoai.md)
+
 | Bài | Học xong bạn trả lời được |
 |---|---|
 | [Bài 23. Biết bên ngoài đang nói gì về mình](aeo-course-notes/module-09-bai-01-kiem-ke-ben-ngoai.md) | Tìm ở đâu, đánh giá từng trang ra sao? |
@@ -69,6 +83,8 @@ Bài 1 đến 19 soạn lại từ khóa học AEO của Profound. Bài 20 đế
 | [Bài 25. Tiếp cận nguồn mới và kiểm tra kết quả](aeo-course-notes/module-09-bai-03-tiep-can-va-do-luong.md) | Làm sao để nơi khác nhắc đến mình? |
 
 ### Module 8. Đọc số liệu và ra quyết định
+
+[Giới thiệu module](module-8-doc-so-lieu.md)
 
 | Bài | Học xong bạn trả lời được |
 |---|---|
