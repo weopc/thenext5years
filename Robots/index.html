@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sổ tay sửa robot hút bụi</title>
+<meta name="description" content="18 lỗi thường gặp của robot hút bụi: nguyên nhân, cách đo và cách sửa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --board:#0E4A3D;--board-2:#176252;--on-board:#EAF4F0;
+  --meter:#FFC629;--on-meter:#2A2000;
+  --bg:#EDF2F2;--panel:#FFFFFF;--ink:#17302B;--soft:#4C635D;--line:#C9D6D3;
+  --link:#0B6350;--copper:#97501A;--copper-bg:#FBEEE2;--red:#A92A22;--red-bg:#FCEAE8;--fix-bg:#E2F1EB;
+  --head:"Bricolage Grotesque","Be Vietnam Pro",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  color-scheme:dark;
+  --board:#0B382F;--board-2:#14513F;
+  --bg:#13211F;--panel:#1B2D2A;--ink:#E4EEEB;--soft:#A5BAB4;--line:#35504A;
+  --link:#7FD3BA;--copper:#EFB27E;--copper-bg:#3A2A1C;--red:#FF9E94;--red-bg:#43231F;--fix-bg:#1C4136;
+}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.65 "Be Vietnam Pro",system-ui,sans-serif}
+.wrap{max-width:76rem;margin:0 auto;padding:0 clamp(1rem,4vw,2.5rem)}
+h1,h2{font-family:var(--head);font-weight:700;letter-spacing:-.015em;text-wrap:balance;margin:0}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:var(--panel);padding:.5rem 1rem;z-index:2}
+
+.hero{background:var(--board);color:var(--on-board);padding:1.25rem 0 2rem}
+.hero a{color:inherit}
+.hero :focus-visible{outline-color:var(--meter)}
+.home{font-size:.9rem}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:2rem 3rem;align-items:center;margin-top:1rem}
+h1{font-size:clamp(2.1rem,4.4vw,3.4rem);line-height:1.08}
+.stage p{max-width:34ch;margin:1rem 0 0;font-size:1.06rem}
+.views{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+figure{margin:0}figcaption{text-align:center;font-weight:500;margin-top:.6rem}
+svg{display:block;width:100%;max-width:24rem;margin:auto;overflow:visible}
+.shell{fill:#F4F8F7;stroke:#BFD0CB;stroke-width:3}
+.part{cursor:pointer;outline:none}
+.part .s{fill:#CBDBD6;stroke:#53716A;stroke-width:1.5;transition:fill .15s}
+.part .l{fill:none;stroke:#7D9992;stroke-width:16;stroke-linecap:round;transition:stroke .15s}
+.part .arm{stroke:#53716A;stroke-width:4;stroke-linecap:round}
+.part text{fill:#17302B;font:600 14px "Be Vietnam Pro",system-ui,sans-serif;text-anchor:middle}
+.part .hit{fill:transparent}
+.part:hover .s{fill:#FFE08A}.part:hover .l{stroke:#E0A800}
+.part[aria-pressed=true] .s{fill:var(--meter)}.part[aria-pressed=true] .l{stroke:var(--meter)}
+.part:focus-visible .s,.part:focus-visible .l{stroke:#C22F25}
+.part:focus-visible .s{stroke-width:4}
+
+.work{display:grid;grid-template-columns:20rem minmax(0,1fr);gap:2.5rem;padding-top:2rem;padding-bottom:3rem;align-items:start}
+.list{position:sticky;top:1rem;max-height:calc(100vh - 2rem);overflow:auto;padding:3px}
+.list h2{font-size:1.35rem}
+.search{display:block;font-weight:500;margin-top:.75rem}
+.search input{display:block;width:100%;margin-top:.3rem;padding:.65rem .8rem;border:1.5px solid var(--soft);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit}
+.status{margin:.6rem 0 0;font-size:.9rem;color:var(--soft)}
+button{font:inherit;font-weight:500;cursor:pointer;color:var(--link);background:none;border:0;padding:.5rem 0;text-decoration:underline;text-underline-offset:3px}
+.group h3{font-size:.92rem;font-weight:600;color:var(--soft);margin:1.1rem 0 .25rem}
+.group ul{list-style:none;margin:0;padding:0}
+.list a{display:flex;gap:.7rem;padding:.5rem .65rem;border-radius:6px;color:var(--ink);text-decoration:none;line-height:1.4}
+.list a:hover{background:var(--panel)}
+.list a[aria-current]{background:var(--meter);color:var(--on-meter);font-weight:500}
+.num{flex:none;width:1.5rem;text-align:right;font-variant-numeric:tabular-nums;opacity:.75}
+.done a::after{content:"✓";margin-left:auto;font-weight:600}
+.start{margin-top:.75rem}
+
+.detail{background:var(--panel);border-radius:14px;padding:clamp(1.2rem,3.5vw,2.6rem);min-height:30rem}
+.case+.case{margin-top:4rem}
+.js .case+.case{margin-top:0}
+.case:focus{outline:none}
+.cn{margin:0;color:var(--soft);font-weight:500}
+.case h2{font-size:clamp(1.6rem,3vw,2.25rem);line-height:1.2}
+.case section{margin-top:1.5rem;max-width:44rem}
+.case h3{font-size:1.08rem;font-weight:600;margin:0 0 .3rem}
+.case p{margin:0 0 .6rem}.case .cn{margin:0}
+.case ul{margin:.3rem 0 .6rem;padding-left:1.2rem}.case li{margin:.3rem 0}
+.case ul.steps{list-style:none;padding:0}
+.steps li{border-top:1px solid var(--line);margin:0}.steps li:last-child{border-bottom:1px solid var(--line)}
+.steps label{display:flex;gap:.8rem;padding:.65rem .2rem;cursor:pointer}
+input[type=checkbox]{flex:none;width:1.25rem;height:1.25rem;margin:.2rem 0 0;accent-color:var(--link)}
+.steps input:checked+span{color:var(--soft);text-decoration:line-through}
+.fix,.trap,.warn{padding:.9rem 1.1rem;border-radius:8px}
+.fix{background:var(--fix-bg)}
+.trap{background:var(--copper-bg)}.trap h3{color:var(--copper)}
+.warn{background:var(--red-bg);border:2px solid var(--red)}.warn h3{color:var(--red)}
+.fix p:last-child,.trap p:last-child,.warn p:last-child{margin:0}
+.scroll{overflow-x:auto;margin:.8rem 0}
+table{border-collapse:collapse;width:100%;min-width:28rem}
+th,td{text-align:left;padding:.55rem .7rem .55rem 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.calc{border:1px solid var(--line);border-radius:8px;padding:1rem 1.1rem;margin:1.2rem 0}
+.calc h4{margin:0 0 .5rem;font-size:1rem;font-weight:600}
+.fields{display:flex;flex-wrap:wrap;gap:1rem}
+.fields input{display:block;width:10rem;margin-top:.2rem;padding:.5rem .6rem;border:1.5px solid var(--soft);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit}
+.calc #c-out{margin:.8rem 0 0}
+.learned{display:inline-flex;gap:.7rem;margin-top:1.8rem;font-weight:500;cursor:pointer}
+.order{padding-left:1.4rem;font-size:1.08rem;max-width:40rem}.order li{padding:.45rem 0 .45rem .3rem}.order li::marker{font-weight:600;color:var(--copper)}
+.pager{display:none;justify-content:space-between;gap:1rem;margin-top:1.6rem;padding-top:1rem;border-top:1px solid var(--line)}
+.js .pager{display:flex}.pager a{padding:.4rem 0;max-width:48%}.pager a:last-child{text-align:right;margin-left:auto}
+.back{display:none}
+footer{padding-bottom:3rem;color:var(--soft);font-size:.92rem}footer p{max-width:70ch}
+@media(max-width:900px){
+  .stage,.work{grid-template-columns:minmax(0,1fr)}
+  .stage p{max-width:50ch}
+  .list{position:static;max-height:none}
+  .js .back{display:inline-block;margin-bottom:.8rem}
+}
+@media(max-width:620px){.views{grid-template-columns:minmax(0,1fr)}svg{max-width:21rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.hero,.list,.pager,.back,.learned,.calc,.skip{display:none!important}.work{display:block}.case[hidden]{display:block!important}.case{break-inside:avoid;margin-bottom:2rem}}
+</style>
+</head>
+<body>
+<a class="skip" href="#danh-sach">Tới danh sách lỗi</a>
+<header class="hero"><div class="wrap">
+<a class="home" href="../index.html">Về trang chủ</a>
+<div class="stage">
+<div><h1>Sổ tay sửa robot hút bụi</h1>
+<p>Bấm vào bộ phận đang có vấn đề để xem lỗi thường gặp, cách đo và cách sửa.</p></div>
+<div class="views">
+<figure><svg viewBox="18 18 304 304" role="group" aria-label="Robot nhìn từ trên">
+<circle class="shell" cx="170" cy="170" r="140"/>
+<g class="part" data-part="Cản trước" data-cases="11"><path class="l" d="M38.4 122.1A140 140 0 0 1 301.6 122.1"/><rect class="hit" x="115" y="40" width="110" height="36"/><text x="170" y="64">Cản trước</text></g>
+<g class="part" data-part="Nút bấm" data-cases="5"><circle class="s" cx="170" cy="96" r="17"/><path d="M165 88v16l13-8z" fill="#17302B"/><text x="170" y="131">Nút bấm</text></g>
+<g class="part" data-part="LiDAR" data-cases="4,14,5"><circle class="s" cx="170" cy="184" r="37"/><text x="170" y="189">LiDAR</text></g>
+<g class="part" data-part="Wi-Fi" data-cases="18"><rect class="s" x="52" y="160" width="66" height="48" rx="8"/><text x="85" y="189">Wi-Fi</text></g>
+<g class="part" data-part="Quạt và lọc bụi" data-cases="9,10"><rect class="s" x="220" y="160" width="72" height="48" rx="8"/><text x="256" y="180">Quạt</text><text x="256" y="198">và lọc</text></g>
+<g class="part" data-part="Bình nước" data-cases="15"><rect class="s" x="100" y="236" width="140" height="44" rx="14"/><text x="170" y="263">Bình nước</text></g>
+</svg><figcaption>Mặt trên</figcaption></figure>
+<figure><svg viewBox="18 18 304 304" role="group" aria-label="Robot nhìn từ dưới">
+<circle class="shell" cx="170" cy="170" r="140"/>
+<g class="part" data-part="Cảm biến chống rơi" data-cases="12"><rect class="hit" x="90" y="34" width="160" height="46"/><rect class="s" x="156" y="38" width="28" height="12" rx="6"/><rect class="s" x="94" y="60" width="28" height="12" rx="6" transform="rotate(-32 108 66)"/><rect class="s" x="218" y="60" width="28" height="12" rx="6" transform="rotate(32 232 66)"/><text x="170" y="72">Chống rơi</text></g>
+<g class="part" data-part="Lá sạc và dock" data-cases="2,13"><rect class="hit" x="128" y="86" width="84" height="48"/><rect class="s" x="130" y="90" width="34" height="14" rx="3"/><rect class="s" x="176" y="90" width="34" height="14" rx="3"/><text x="170" y="124">Lá sạc</text></g>
+<g class="part" data-part="Bo mạch" data-cases="1"><rect class="s" x="56" y="98" width="66" height="38" rx="4"/><text x="89" y="122">Bo mạch</text></g>
+<g class="part" data-part="Chổi cạnh" data-cases="3"><circle class="hit" cx="254" cy="110" r="32"/><path class="arm" d="M254 106V80M254 106l22 13M254 106l-22 13"/><circle class="s" cx="254" cy="106" r="9"/><text x="254" y="143">Chổi cạnh</text></g>
+<g class="part" data-part="Bánh xe" data-cases="8"><rect class="s" x="46" y="154" width="34" height="76" rx="9"/><rect class="s" x="260" y="154" width="34" height="76" rx="9"/><text transform="translate(68 192) rotate(-90)">Bánh xe</text><text transform="translate(272 192) rotate(90)">Bánh xe</text></g>
+<g class="part" data-part="Chổi chính" data-cases="7"><rect class="s" x="94" y="156" width="152" height="36" rx="18"/><text x="170" y="179">Chổi chính</text></g>
+<g class="part" data-part="Pin" data-cases="2,6,16,17"><rect class="s" x="100" y="208" width="140" height="60" rx="8"/><text x="170" y="243">Pin</text></g>
+</svg><figcaption>Mặt dưới</figcaption></figure>
+</div></div></div></header>
+
+<main class="wrap work">
+<nav class="list" id="danh-sach" aria-label="Danh sách lỗi" tabindex="-1">
+<h2>Robot bị gì?</h2>
+<label class="search">Tìm theo triệu chứng<input id="q" type="search" placeholder="Ví dụ: không sạc, cầu chì" autocomplete="off"></label>
+<p class="status" id="status" role="status"></p>
+<button id="clear" type="button" hidden>Xem tất cả lỗi</button>
+<div class="start"><a href="#bat-dau"><span>Nên kiểm tra gì trước?</span></a></div>
+<div class="group"><h3>Nguồn và pin</h3><ul><li data-n="1"><a href="#loi-1"><span class="num">1</span><span>Không khởi động</span></a></li><li data-n="2"><a href="#loi-2"><span class="num">2</span><span>Không sạc</span></a></li><li data-n="6"><a href="#loi-6"><span class="num">6</span><span>Báo pin yếu dù pin tốt</span></a></li><li data-n="16"><a href="#loi-16"><span class="num">16</span><span>Báo lỗi nhiệt độ pin</span></a></li><li data-n="17"><a href="#loi-17"><span class="num">17</span><span>Pin nhanh hết</span></a></li></ul></div>
+<div class="group"><h3>Di chuyển và cảm biến</h3><ul><li data-n="4"><a href="#loi-4"><span class="num">4</span><span>LiDAR không chạy</span></a></li><li data-n="14"><a href="#loi-14"><span class="num">14</span><span>LiDAR kẹt hoặc quay chậm</span></a></li><li data-n="8"><a href="#loi-8"><span class="num">8</span><span>Lỗi bánh xe hoặc chạy vòng tròn</span></a></li><li data-n="11"><a href="#loi-11"><span class="num">11</span><span>Báo lỗi cản trước</span></a></li><li data-n="12"><a href="#loi-12"><span class="num">12</span><span>Báo lỗi cảm biến chống rơi trên sàn phẳng</span></a></li><li data-n="13"><a href="#loi-13"><span class="num">13</span><span>Không về được dock</span></a></li></ul></div>
+<div class="group"><h3>Hút, quét và lau</h3><ul><li data-n="7"><a href="#loi-7"><span class="num">7</span><span>Chổi chính không quay</span></a></li><li data-n="3"><a href="#loi-3"><span class="num">3</span><span>Chổi cạnh quay liên tục</span></a></li><li data-n="9"><a href="#loi-9"><span class="num">9</span><span>Hút yếu</span></a></li><li data-n="10"><a href="#loi-10"><span class="num">10</span><span>Báo lỗi quạt hút</span></a></li><li data-n="15"><a href="#loi-15"><span class="num">15</span><span>Lau nhà không ra nước</span></a></li></ul></div>
+<div class="group"><h3>Nút bấm và Wi-Fi</h3><ul><li data-n="5"><a href="#loi-5"><span class="num">5</span><span>LiDAR quay nhưng bấm nút không chạy</span></a></li><li data-n="18"><a href="#loi-18"><span class="num">18</span><span>Không kết nối được Wi-Fi</span></a></li></ul></div>
+</nav>
+<div class="detail">
+<a class="back" href="#danh-sach">Về danh sách lỗi</a>
+<article id="bat-dau" class="case" tabindex="-1" aria-labelledby="t-0">
+<header><h2 id="t-0">Nên kiểm tra gì trước?</h2></header>
+<section><p>Đi theo thứ tự này để không thay nhầm linh kiện.</p><ol class="order"><li>Đọc mã lỗi theo đúng model, vì mỗi model có thể đánh số khác nhau.</li><li>Vệ sinh.</li><li>Tháo nguồn, quay thử bằng tay.</li><li>Kiểm tra jack và dây.</li><li>Cuối cùng mới đo bo mạch.</li></ol></section>
+</article>
+<article id="loi-1" class="case" tabindex="-1" aria-labelledby="t-1">
+<header><p class="cn">Case 1</p><h2 id="t-1">Không khởi động</h2></header>
+<section class=""><h3>Vì sao hỏng</h3><p>Trở bảo vệ nằm nối tiếp trên đường nguồn. Phía sau chập thì dòng tăng vọt, trở nóng rồi đứt.</p></section>
+<section class=""><h3>Cách đo</h3><ul class="steps"><li><label><input type="checkbox"><span>Có pin, đo áp trước trở: khoảng 14V.</span></label></li><li><label><input type="checkbox"><span>Đo sau trở: 0V. Vậy trở đứt.</span></label></li><li><label><input type="checkbox"><span>Tháo pin, đo ohm từ sau trở xuống GND. Gần 0Ω là phía sau còn chập.</span></label></li></ul></section>
+<section class="fix"><h3>Sửa</h3><p>Tìm linh kiện chập (tụ, FET, IC), thay nó, rồi mới thay trở đúng trị số và đúng công suất. Cấp nguồn giới hạn 0,3A để thử. Không thấy chập thì tăng dần giới hạn dòng, vì máy tốt có thể cần hơn 0,3A mới khởi động được.</p></section>
+<section class="trap"><h3>Dễ sai</h3><p>Nối tắt trở bằng dây. Mạch mất bảo vệ, lần sau cháy nặng hơn.</p></section>
+<label class="learned"><input type="checkbox" data-learn="1"><span>Tôi đã hiểu lỗi này</span></label>
+</article>
+<article id="loi-2" class="case" tabindex="-1" aria-labelledby="t-2">
+<header><p class="cn">Case 2</p><h2 id="t-2">Không sạc</h2></header>
+<section class=""><h3>Vì sao hỏng</h3><p>FET sạc bình thường băm 19V xuống mức sạc. FET chập D–S thì 19V đi thẳng qua cuộn cảm vào pin, dòng quá lớn làm cuộn cảm cháy đứt.</p></section>
+<section class=""><h3>Cách đo</h3><ul class="steps"><li><label><input type="checkbox"><span>Đặt máy lên dock, đo ngõ vào: khoảng 19V. Không có thì lỗi ở dock hoặc lá tiếp xúc.</span></label></li><li><label><input type="checkbox"><span>Đo ngõ ra: chỉ có khoảng 14V của pin, không tăng.</span></label></li><li><label><input type="checkbox"><span>Tháo pin, đo D–S cả hai chiều: đều gần 0 là FET chập.</span></label></li><li><label><input type="checkbox"><span>Đo thông mạch cuộn cảm: không kêu là đứt.</span></label></li></ul></section>
+<section class="fix"><h3>Sửa</h3><p>Thay FET và cuộn cảm cùng lúc, kiểm tra IC driver và diode hoặc FET còn lại của mạch sạc.</p></section>
+<section class="warn"><h3>Cẩn thận</h3><p>Trước khi cắm pin: đọc nhãn pin, rồi đo ngõ ra không vượt mức sạc đầy của loại pin đó. 19V vào pin lithium có thể gây cháy.</p><ul><li>Li-ion 4 cell (nhãn 14,4V hoặc 14,8V): tối đa 16,8V.</li><li>LiFePO4 4 cell (nhãn 12,8V): tối đa khoảng 14,6V.</li></ul></section>
+<section class="trap"><h3>Dễ sai</h3><p>Thấy ngõ ra 0V khi chưa cắm pin rồi kết luận mạch sạc hỏng. Một số IC sạc không xuất áp khi không có pin, cần tra datasheet của IC.</p></section>
+<label class="learned"><input type="checkbox" data-learn="2"><span>Tôi đã hiểu lỗi này</span></label>
+</article>
+<article id="loi-6" class="case" tabindex="-1" aria-labelledby="t-6">
+<header><p class="cn">Case 6</p><h2 id="t-6">Báo pin yếu dù pin tốt</h2></header>
+<section class=""><h3>Xem jack pin trước</h3><p>Chỉ có 2 dây thì máy thường đo pin qua mạch chia áp, làm theo phần dưới. Có thêm dây thì có thể là dây dữ liệu (SMBus/I2C) hoặc dây cảm biến nhiệt. Nếu là dây dữ liệu, máy có thể lấy mức pin từ chip trong pin, khi đó kiểm tra jack, dây và pin trước.</p></section>
+<section class=""><h3>Vì sao hỏng</h3><p>Ở máy dùng mạch chia áp, vi điều khiển chỉ biết pin qua mạch này. Với trở 47k/10k, áp chân ADC = áp pin ÷ 5,7.</p><div class="scroll" tabindex="0" role="region" aria-label="Bảng áp chân ADC"><table><thead><tr><th scope="col">Tình trạng</th><th scope="col">Chân ADC</th><th scope="col">Máy hiểu là</th></tr></thead><tbody><tr><td>Bình thường, 14,4V</td><td>2,53V</td><td>14,4V</td></tr><tr><td>Trở 47k tăng thành 60k</td><td>2,06V</td><td>11,7V, yếu</td></tr><tr><td>Trở 47k hoặc cầu chì nhánh đo đứt</td><td>0V</td><td>Cạn</td></tr></tbody></table></div><form class="calc" onsubmit="return false"><h4>Thử tính áp chân ADC</h4><div class="fields"><label>Áp pin (V)<input id="c-v" type="number" min="0" max="20" step="0.1" value="14.4"></label><label>Trở trên, gốc 47 (kΩ)<input id="c-r" type="number" min="1" max="1000" step="1" value="60"></label></div><p id="c-out" role="status"></p></form></section>
+<section class=""><h3>Cách đo</h3><ul class="steps"><li><label><input type="checkbox"><span>Đo pin khi máy đang chạy. Tụt mạnh là pin yếu thật, thay pin.</span></label></li><li><label><input type="checkbox"><span>Pin tốt thì đo chân ADC, so với bảng trên.</span></label></li><li><label><input type="checkbox"><span>Tháo pin, đo từng trở. Cao hơn trị số ghi là hỏng.</span></label></li></ul></section>
+<section class="fix"><h3>Sửa</h3><p>Thay trở đúng trị số, loại 1%. Trở và cầu chì đều tốt thì nghi tụ lọc ở chân ADC bị rò.</p></section>
+<label class="learned"><input type="checkbox" data-learn="6"><span>Tôi đã hiểu lỗi này</span></label>
+</article>
+<article id="loi-16" class="case" tabindex="-1" aria-labelledby="t-16">
+<header><p class="cn">Case 16</p><h2 id="t-16">Báo lỗi nhiệt độ pin</h2></header>
+<section class=""><h3>Vì sao hỏng</h3><p>Pin quá nóng hoặc quá lạnh thật, hoặc cảm biến nhiệt (NTC) đứt, chập.</p></section>
+<section class=""><h3>Cách đo</h3><ul class="steps"><li><label><input type="checkbox"><span>Để máy ở nhiệt độ phòng rồi thử lại.</span></label></li><li><label><input type="checkbox"><span>Vẫn lỗi: tháo pin, đo điện trở chân NTC nếu pin có chân này. Nhiều NTC là loại 10kΩ ở 25°C, nhưng phải tra đúng loại. Vô cùng là đứt, gần 0Ω là chập.</span></label></li></ul></section>
+<section class="fix"><h3>Sửa</h3><p>Vệ sinh jack, thay dây hoặc thay pin.</p></section>
+<section class="warn"><h3>Cẩn thận</h3><p>Pin phồng, rò, có mùi lạ hoặc nóng bất thường: ngừng dùng, không sạc lại. Không thay NTC bằng trở cố định vì máy sẽ mất bảo vệ nhiệt.</p></section>
+<label class="learned"><input type="checkbox" data-learn="16"><span>Tôi đã hiểu lỗi này</span></label>
+</article>
+<article id="loi-17" class="case" tabindex="-1" aria-labelledby="t-17">
+<header><p class="cn">Case 17</p><h2 id="t-17">Pin nhanh hết</h2></header>
+<section class=""><h3>Vì sao hỏng</h3><p>Cell pin già, dung lượng giảm và nội trở tăng. Chổi hoặc bánh kẹt cũng làm máy tốn điện hơn.</p></section>
+<section class=""><h3>Cách đo</h3><ul class="steps"><li><label><input type="checkbox"><span>Vệ sinh chổi và bánh trước.</span></label></li><li><label><input type="checkbox"><span>Sạc đầy, đo áp pin lúc nghỉ và lúc hút mạnh. Tụt mạnh khi có tải là pin yếu.</span></label></li><li><label><input type="checkbox"><span>Áp ổn định mà máy vẫn báo yếu: xem <a href="#loi-6">Case 6</a>.</span></label></li></ul></section>
+<section class="fix"><h3>Sửa</h3><p>Thay pin đúng điện áp, đúng loại hóa học, đúng jack và có mạch bảo vệ.</p></section>
+<label class="learned"><input type="checkbox" data-learn="17"><span>Tôi đã hiểu lỗi này</span></label>
+</article>
+<article id="loi-4" class="case" tabindex="-1" aria-labelledby="t-4">
+<header><p class="cn">Case 4</p><h2 id="t-4">LiDAR không chạy</h2></header>
+<section class=""><h3>Vì sao hỏng</h3><p>LiDAR và cảm biến siêu âm dùng chung đường nguồn. Tụ lọc của cảm biến chập, nối thẳng nguồn xuống GND, nên cầu chì đứt và LiDAR mất điện theo.</p></section>
+<section class=""><h3>Cách đo</h3><ul class="steps"><li><label><input type="checkbox"><span>Đo áp hai đầu cầu chì: một bên có áp, một bên 0V là đứt.</span></label></li><li><label><input type="checkbox"><span>Tháo pin, đo sau cầu chì xuống GND: kêu bíp là còn chập.</span></label></li><li><label><input type="checkbox"><span>Rút từng jack (LiDAR, siêu âm...). Rút cái nào hết kêu thì chỗ chập ở nhánh đó.</span></label></li><li><label><input type="checkbox"><span>Rút hết jack mà vẫn kêu: chỗ chập nằm trên bo chính.</span></label></li><li><label><input type="checkbox"><span>Chỉ kêu một tiếng ngắn rồi tắt: có thể là tụ đang nạp, không phải chập. Chuyển sang thang ohm, số đứng yên gần 0Ω mới là chập.</span></label></li></ul></section>
+<section class="fix"><h3>Sửa</h3><p>Thay tụ chập trước, đo lại hết chập, rồi thay cầu chì cùng dòng định mức.</p></section>
+<section class="trap"><h3>Dễ sai</h3><p>Thay luôn cụm LiDAR đắt tiền trong khi nó vẫn tốt.</p></section>
+<label class="learned"><input type="checkbox" data-learn="4"><span>Tôi đã hiểu lỗi này</span></label>
+</article>
+<article id="loi-14" class="case" tabindex="-1" aria-labelledby="t-14">
+<header><p class="cn">Case 14</p><h2 id="t-14">LiDAR kẹt hoặc quay chậm</h2></header>
+<section class=""><h3>Vì sao hỏng</h3><p>Tóc và bụi quấn quanh trục, dây curoa mòn (ở loại dùng dây) hoặc motor LiDAR yếu. Khác <a href="#loi-4">Case 4</a>: ở đây LiDAR vẫn có điện.</p></section>
+<section class=""><h3>Cách đo</h3><ul class="steps"><li><label><input type="checkbox"><span>Tắt máy, dùng tăm bông xoay nhẹ đầu LiDAR. Phải quay trơn.</span></label></li><li><label><input type="checkbox"><span>Quay trơn mà vẫn lỗi: đo nguồn ở jack LiDAR. Mất nguồn thì xem <a href="#loi-4">Case 4</a>.</span></label></li><li><label><input type="checkbox"><span>Có nguồn: kiểm tra dây curoa, motor, rồi đến dây tín hiệu.</span></label></li></ul></section>
+<section class="fix"><h3>Sửa</h3><p>Gỡ tóc, thay dây curoa hoặc motor. Thay cả cụm LiDAR sau cùng.</p></section>
+<section class="warn"><h3>Cẩn thận</h3><p>Không nhìn thẳng vào tia laser khi máy đang mở nắp.</p></section>
+<label class="learned"><input type="checkbox" data-learn="14"><span>Tôi đã hiểu lỗi này</span></label>
+</article>
+<article id="loi-8" class="case" tabindex="-1" aria-labelledby="t-8">
+<header><p class="cn">Case 8</p><h2 id="t-8">Lỗi bánh xe hoặc chạy vòng tròn</h2></header>
+<section class=""><h3>Vì sao hỏng</h3><p>Một bánh kẹt, motor yếu, hoặc encoder (cảm biến đếm vòng quay) mất xung. Máy tưởng bánh không quay nên báo lỗi hoặc đi lệch.</p></section>
+<section class=""><h3>Cách đo</h3><ul class="steps"><li><label><input type="checkbox"><span>Gỡ rác ở hai bánh chính và bánh trước, quay tay so sánh hai bên.</span></label></li><li><label><input type="checkbox"><span>Nếu hai cụm bánh cho phép, đo điện trở motor hai bên. Lệch nhiều là nghi motor.</span></label></li><li><label><input type="checkbox"><span>Đo nguồn cấp cho encoder, rồi quay bánh chậm và đo chân tín hiệu. Áp phải đổi lên xuống, đứng yên là nghi encoder hoặc dây.</span></label></li></ul></section>
+<section class="fix"><h3>Sửa</h3><p>Vệ sinh, thay dây hoặc thay cả cụm bánh.</p></section>
+<section class="trap"><h3>Dễ sai</h3><p>Thay motor trong khi motor vẫn quay, chỉ encoder mất tín hiệu.</p></section>
+<label class="learned"><input type="checkbox" data-learn="8"><span>Tôi đã hiểu lỗi này</span></label>
+</article>
+<article id="loi-11" class="case" tabindex="-1" aria-labelledby="t-11">
+<header><p class="cn">Case 11</p><h2 id="t-11">Báo lỗi cản trước</h2></header>
+<section class=""><h3>Vì sao hỏng</h3><p>Cản trước kẹt rác nên máy tưởng luôn đang va chạm. Cũng có thể công tắc hoặc cảm biến quang bên trong hỏng.</p></section>
+<section class=""><h3>Cách đo</h3><ul class="steps"><li><label><input type="checkbox"><span>Gõ nhẹ và ấn cản nhiều lần ở bên trái, giữa, bên phải. Cản phải tự bật lại.</span></label></li><li><label><input type="checkbox"><span>Đo chân tín hiệu từng bên khi ấn và khi nhả. Áp không đổi là lỗi công tắc, cảm biến hoặc dây.</span></label></li></ul></section>
+<section class="fix"><h3>Sửa</h3><p>Lấy rác, chỉnh lò xo, thay công tắc hoặc cảm biến.</p></section>
+<label class="learned"><input type="checkbox" data-learn="11"><span>Tôi đã hiểu lỗi này</span></label>
+</article>
+<article id="loi-12" class="case" tabindex="-1" aria-labelledby="t-12">
+<header><p class="cn">Case 12</p><h2 id="t-12">Báo lỗi cảm biến chống rơi trên sàn phẳng</h2></header>
+<section class=""><h3>Vì sao hỏng</h3><p>Cảm biến phát hồng ngoại xuống sàn và đo tia phản xạ. Mặt kính bẩn thì mất phản xạ, máy tưởng đang ở mép cầu thang. Sàn hoặc thảm quá đen cũng có thể gây lỗi này.</p></section>
+<section class=""><h3>Cách đo</h3><ul class="steps"><li><label><input type="checkbox"><span>Lau mọi mắt cảm biến dưới đáy bằng khăn mềm khô.</span></label></li><li><label><input type="checkbox"><span>Thử trên sàn sáng màu. Hết lỗi thì nguyên nhân là màu sàn.</span></label></li><li><label><input type="checkbox"><span>Vẫn lỗi: đo áp ngõ ra từng cảm biến khi đặt sát và khi nhấc khỏi sàn. Mắt nào không đổi là mắt nghi hỏng.</span></label></li></ul></section>
+<section class="fix"><h3>Sửa</h3><p>Vệ sinh, kiểm tra jack, thay cảm biến hỏng.</p></section>
+<section class="warn"><h3>Cẩn thận</h3><p>Không dán che cảm biến để hết báo lỗi. Máy có thể rơi cầu thang.</p></section>
+<label class="learned"><input type="checkbox" data-learn="12"><span>Tôi đã hiểu lỗi này</span></label>
+</article>
+<article id="loi-13" class="case" tabindex="-1" aria-labelledby="t-13">
+<header><p class="cn">Case 13</p><h2 id="t-13">Không về được dock</h2></header>
+<section class=""><h3>Vì sao hỏng</h3><p>Dock đặt sai chỗ, tín hiệu dẫn đường bị che, hoặc lá tiếp xúc bẩn.</p></section>
+<section class=""><h3>Cách kiểm tra</h3><ul class="steps"><li><label><input type="checkbox"><span>Chừa khoảng trống theo hướng dẫn của hãng. Ví dụ Roborock Q5 Max Plus: 0,5m mỗi bên, 1,5m phía trước.</span></label></li><li><label><input type="checkbox"><span>Kiểm tra dock có điện, đặt trên sàn cứng và phẳng.</span></label></li><li><label><input type="checkbox"><span>Lau cửa sổ hồng ngoại và lá tiếp xúc trên cả dock và máy.</span></label></li><li><label><input type="checkbox"><span>Đặt máy lên dock bằng tay. Sạc được là lỗi dẫn đường. Không sạc thì chuyển sang <a href="#loi-2">Case 2</a>.</span></label></li></ul></section>
+<section class="fix"><h3>Sửa</h3><p>Đổi vị trí dock, vệ sinh, rồi mới kiểm tra mắt thu phát hồng ngoại.</p></section>
+<label class="learned"><input type="checkbox" data-learn="13"><span>Tôi đã hiểu lỗi này</span></label>
+</article>
+<article id="loi-7" class="case" tabindex="-1" aria-labelledby="t-7">
+<header><p class="cn">Case 7</p><h2 id="t-7">Chổi chính không quay</h2></header>
+<section class=""><h3>Vì sao hỏng</h3><p>Tóc quấn làm chổi kẹt, motor quá dòng nên máy tự ngắt. Cũng có thể do cụm chổi lắp lệch, hộp số kẹt hoặc motor hỏng.</p></section>
+<section class=""><h3>Cách đo</h3><ul class="steps"><li><label><input type="checkbox"><span>Tắt máy, tháo chổi, gỡ tóc ở hai đầu trục.</span></label></li><li><label><input type="checkbox"><span>Xoay chổi và trục hộp số bằng tay. Nặng hoặc khựng là lỗi cơ khí.</span></label></li><li><label><input type="checkbox"><span>Quay nhẹ mà vẫn không chạy: đo áp ở jack motor lúc máy ra lệnh quay. Có áp mà motor đứng yên là hỏng motor. Không có áp là lỗi FET, driver hoặc dây.</span></label></li></ul></section>
+<section class="fix"><h3>Sửa</h3><p>Vệ sinh, lắp lại đúng khớp, rồi mới thay hộp số hoặc motor.</p></section>
+<section class="trap"><h3>Dễ sai</h3><p>Thay motor khi chỉ có tóc kẹt trong ổ trục.</p></section>
+<label class="learned"><input type="checkbox" data-learn="7"><span>Tôi đã hiểu lỗi này</span></label>
+</article>
+<article id="loi-3" class="case" tabindex="-1" aria-labelledby="t-3">
+<header><p class="cn">Case 3</p><h2 id="t-3">Chổi cạnh quay liên tục</h2></header>
+<section class=""><h3>Vì sao hỏng</h3><p>Motor nối từ pin qua FET xuống GND. FET chập thì luôn có đường xuống GND, vi điều khiển không tắt được.</p></section>
+<section class=""><h3>Cách đo</h3><p>Bật máy lúc chổi đáng lẽ phải dừng, đo áp chân G:</p><ul class="steps"><li><label><input type="checkbox"><span>G = 0V mà chổi vẫn quay: FET chập.</span></label></li><li><label><input type="checkbox"><span>G ở mức cao: FET có thể tốt, lỗi ở driver, vi điều khiển hoặc trở kéo xuống 10k.</span></label></li></ul><p>Xác nhận lại khi tháo pin. FET N tốt thì D–S một chiều khoảng 0,4–0,6V (diode trong thân), chiều kia không thông. Chập thì hai chiều đều gần 0.</p></section>
+<section class="fix"><h3>Sửa</h3><p>Thay FET, đo diode song song motor, gỡ tóc kẹt ở trục chổi. Bỏ qua hai chỗ này thì FET mới dễ cháy lại.</p></section>
+<label class="learned"><input type="checkbox" data-learn="3"><span>Tôi đã hiểu lỗi này</span></label>
+</article>
+<article id="loi-9" class="case" tabindex="-1" aria-labelledby="t-9">
+<header><p class="cn">Case 9</p><h2 id="t-9">Hút yếu</h2></header>
+<section class=""><h3>Vì sao hỏng</h3><p>Thường do đường gió bị tắc hoặc hở: hộp bụi đầy, lọc bẩn, chổi quấn tóc, gioăng hở.</p></section>
+<section class=""><h3>Cách kiểm tra</h3><ul class="steps"><li><label><input type="checkbox"><span>Đổ hộp bụi, vệ sinh lọc, xem đường gió và gioăng.</span></label></li><li><label><input type="checkbox"><span>Kiểm tra mức hút trong app.</span></label></li><li><label><input type="checkbox"><span>Chạy thử thật ngắn khi tháo lọc. Hút mạnh lên rõ là lọc bị tắc.</span></label></li></ul></section>
+<section class="fix"><h3>Sửa</h3><p>Rửa lọc nếu loại đó rửa được, để khô hẳn, hoặc thay lọc. Vẫn yếu thì chuyển sang <a href="#loi-10">Case 10</a>.</p></section>
+<section class="trap"><h3>Dễ sai</h3><p>Lắp lọc còn ẩm. Hơi ẩm có thể vào quạt.</p></section>
+<label class="learned"><input type="checkbox" data-learn="9"><span>Tôi đã hiểu lỗi này</span></label>
+</article>
+<article id="loi-10" class="case" tabindex="-1" aria-labelledby="t-10">
+<header><p class="cn">Case 10</p><h2 id="t-10">Báo lỗi quạt hút</h2></header>
+<section class=""><h3>Vì sao hỏng</h3><p>Cánh quạt kẹt rác, ổ bi mòn, nước vào motor, hoặc hỏng mạch điều khiển.</p></section>
+<section class=""><h3>Cách đo</h3><ul class="steps"><li><label><input type="checkbox"><span>Khởi động lại máy. Hết lỗi thì theo dõi thêm.</span></label></li><li><label><input type="checkbox"><span>Tháo pin, quay cánh quạt bằng tay. Phải trơn, không cạ, không rơ.</span></label></li><li><label><input type="checkbox"><span>Đo nguồn ở jack quạt khi máy ra lệnh hút. Quạt BLDC thường có thêm dây điều khiển tốc độ và dây báo tốc độ, cần tra sơ đồ chân.</span></label></li></ul></section>
+<section class="fix"><h3>Sửa</h3><p>Có nguồn và có lệnh mà không quay thì thay quạt. Mất nguồn thì tìm lỗi trên bo.</p></section>
+<label class="learned"><input type="checkbox" data-learn="10"><span>Tôi đã hiểu lỗi này</span></label>
+</article>
+<article id="loi-15" class="case" tabindex="-1" aria-labelledby="t-15">
+<header><p class="cn">Case 15</p><h2 id="t-15">Lau nhà không ra nước</h2></header>
+<section class=""><h3>Vì sao hỏng</h3><p>Lỗ thoát bị cặn khoáng, đường ống có bọt khí, gioăng hở hoặc bơm hỏng.</p></section>
+<section class=""><h3>Cách đo</h3><ul class="steps"><li><label><input type="checkbox"><span>Kiểm tra bình nước, khăn lau và mức nước trong app.</span></label></li><li><label><input type="checkbox"><span>Thông lỗ thoát bằng bàn chải nhỏ hoặc tăm.</span></label></li><li><label><input type="checkbox"><span>Kiểm tra bọt khí và ống gập.</span></label></li><li><label><input type="checkbox"><span>Đo áp ở jack bơm khi máy đang lau. Bơm có thể chạy theo nhịp nên áp lúc có lúc không. Có áp mà bơm không chạy là hỏng bơm.</span></label></li></ul></section>
+<section class="fix"><h3>Sửa</h3><p>Vệ sinh, thay gioăng, ống hoặc bơm. Tìm và lau khô nước rò trước khi cắm pin lại.</p></section>
+<label class="learned"><input type="checkbox" data-learn="15"><span>Tôi đã hiểu lỗi này</span></label>
+</article>
+<article id="loi-5" class="case" tabindex="-1" aria-labelledby="t-5">
+<header><p class="cn">Case 5</p><h2 id="t-5">LiDAR quay nhưng bấm nút không chạy</h2></header>
+<section class=""><h3>Vì sao hỏng</h3><p>LiDAR quay chỉ chứng minh nguồn của LiDAR còn tốt, chưa chứng minh nguồn motor bánh xe hay mạch nút tốt. Phải khoanh vùng trước khi đo.</p></section>
+<section class=""><h3>Khoanh vùng</h3><p>Ra lệnh chạy từ app.</p><ul><li>App chạy được, nút không chạy: nghi mạch nút, đo theo phần dưới.</li><li>App cũng không chạy: xem mã lỗi, kiểm tra cản trước, cảm biến chống rơi và motor bánh xe.</li><li>LiDAR chỉ bắt đầu quay sau khi bấm nút: có thể máy đã nhận lệnh, nút không hỏng. So với một máy tốt cùng model.</li></ul></section>
+<section class=""><h3>Khi lỗi ở mạch nút</h3><p>Tín hiệu nút không tới được vi điều khiển. Ví dụ nút kéo tín hiệu xuống GND, trở kéo lên 10k:</p><ul><li>Jack tốt: bấm nút thì còn khoảng 0V, vi điều khiển hiểu là có bấm.</li><li>Jack oxy hóa thêm 10kΩ: bấm nút vẫn còn 1,65V, không rõ là 0 hay 1.</li></ul></section>
+<section class=""><h3>Cách đo</h3><p>Đo áp chân tín hiệu phía vi điều khiển khi bấm. Không về gần 0V thì đo tiếp phía nút. Hai bên khác nhau là lỗi ở jack hoặc dây.</p></section>
+<section class="fix"><h3>Sửa</h3><p>Tháo pin, lau hai phía jack bằng cồn IPA, chờ khô. Chân đã đen hoặc rỗ thì thay jack. Tìm chỗ nước vào, thường gần hộp nước lau.</p></section>
+<label class="learned"><input type="checkbox" data-learn="5"><span>Tôi đã hiểu lỗi này</span></label>
+</article>
+<article id="loi-18" class="case" tabindex="-1" aria-labelledby="t-18">
+<header><p class="cn">Case 18</p><h2 id="t-18">Không kết nối được Wi-Fi</h2></header>
+<section class=""><h3>Vì sao hỏng</h3><p>Nhiều máy chỉ dùng Wi-Fi 2,4GHz. Cũng có thể sai mật khẩu, sóng yếu, anten lỏng hoặc module Wi-Fi hỏng.</p></section>
+<section class=""><h3>Cách kiểm tra</h3><ul class="steps"><li><label><input type="checkbox"><span>Reset Wi-Fi trên máy, đặt gần router.</span></label></li><li><label><input type="checkbox"><span>Thử với điểm phát 2,4GHz từ điện thoại. Kết nối được là lỗi ở router hoặc cài đặt.</span></label></li><li><label><input type="checkbox"><span>Vẫn không được: kiểm tra dây anten và nguồn module Wi-Fi (thường 3,3V).</span></label></li></ul></section>
+<section class="fix"><h3>Sửa</h3><p>Chỉnh router, cắm lại anten, rồi mới thay module hoặc bo.</p></section>
+<label class="learned"><input type="checkbox" data-learn="18"><span>Tôi đã hiểu lỗi này</span></label>
+</article>
+<div class="pager"><a id="prev" href="#"></a><a id="next" href="#"></a></div>
+</div>
+</main>
+<footer class="wrap"><p>Các bước đo trên bo ở Case 7 đến 18 dựa trên kiến thức điện tử chung. Hãy đối chiếu với sơ đồ mạch hoặc một máy tốt cùng model trước khi thay linh kiện.</p></footer>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var $=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+  var id=function(x){return document.getElementById(x)};
+  var arts=$('.case'),items=$('.list li[data-n]'),parts=$('.part'),q=id('q'),active=null;
+  var KEY='robot.vacuum.learned.v1',learned={};
+  try{learned=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+  function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d')}
+  var text={};items.forEach(function(li){text[li.dataset.n]=norm(id('loi-'+li.dataset.n).textContent)});
+
+  function filter(){
+    var words=norm(q.value).split(/\s+/).filter(Boolean),set=active&&active.dataset.cases.split(','),n=0;
+    items.forEach(function(li){
+      var k=li.dataset.n,ok=(!set||set.indexOf(k)>=0)&&words.every(function(w){return text[k].indexOf(w)>=0});
+      li.hidden=!ok;if(ok)n++;
+    });
+    $('.group').forEach(function(g){g.hidden=!g.querySelector('li:not([hidden])')});
+    var on=active||words.length;
+    id('clear').hidden=!on;
+    parts.forEach(function(p){p.setAttribute('aria-pressed',p===active)});
+    var done=items.filter(function(li){return learned[li.dataset.n]}).length;
+    id('status').textContent=!on?'Đã hiểu '+done+' trên '+items.length+' lỗi':
+      n?(active?active.dataset.part+': ':'Tìm thấy ')+n+' lỗi':'Không có lỗi nào khớp. Thử từ ngắn hơn, như "pin" hoặc "chổi".';
+  }
+  function show(move){
+    var a=id(location.hash.slice(1));
+    if(a&&a.id==='danh-sach')return;
+    if(!a||arts.indexOf(a)<0){a=arts[0];move=false}
+    arts.forEach(function(x){x.hidden=x!==a});
+    $('.list a').forEach(function(l){
+      if(l.hash==='#'+a.id)l.setAttribute('aria-current','true');else l.removeAttribute('aria-current')});
+    var i=arts.indexOf(a);
+    [['prev',arts[i-1],'Trước: '],['next',arts[i+1],'Tiếp: ']].forEach(function(r){
+      var l=id(r[0]);l.hidden=!r[1];
+      if(r[1]){l.href='#'+r[1].id;l.textContent=r[2]+r[1].querySelector('h2').textContent}});
+    if(move){a.focus({preventScroll:true});document.querySelector('.detail').scrollIntoView()}
+  }
+  function pick(p){
+    q.value='';active=active===p?null:p;filter();
+    if(!active)return;
+    var h='#loi-'+p.dataset.cases.split(',')[0];
+    if(location.hash===h)show(true);else location.hash=h;
+  }
+  parts.forEach(function(p){
+    p.setAttribute('role','button');p.setAttribute('tabindex','0');
+    p.setAttribute('aria-label',p.dataset.part);
+    p.addEventListener('click',function(){pick(p)});
+    p.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(p)}});
+  });
+  q.addEventListener('input',function(){active=null;filter()});
+  id('clear').addEventListener('click',function(){active=null;q.value='';filter();q.focus()});
+  $('[data-learn]').forEach(function(b){
+    var k=b.dataset.learn,li=document.querySelector('li[data-n="'+k+'"]');
+    b.checked=!!learned[k];li.classList.toggle('done',b.checked);
+    b.addEventListener('change',function(){
+      if(b.checked)learned[k]=true;else delete learned[k];
+      try{localStorage.setItem(KEY,JSON.stringify(learned))}catch(e){}
+      li.classList.toggle('done',b.checked);filter();
+    });
+  });
+  function calc(){
+    var v=parseFloat(id('c-v').value),r=parseFloat(id('c-r').value),o=id('c-out');
+    if(!(v>=0&&r>0)){o.textContent='Nhập áp pin và trị số trở để tính.';return}
+    var adc=v*10/(r+10),f=function(x,d){return x.toFixed(d).replace('.',',')};
+    o.textContent='Chân ADC: '+f(adc,2)+'V. Máy hiểu là pin còn '+f(adc*5.7,1)+'V (trở dưới 10kΩ).';
+  }
+  id('c-v').addEventListener('input',calc);id('c-r').addEventListener('input',calc);calc();
+  window.addEventListener('hashchange',function(){show(true)});
+  filter();show(!!location.hash);
+})();
+</script>
+</body>
+</html>
