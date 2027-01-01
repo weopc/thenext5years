@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Mạch điện robot hút bụi: 14 bài học</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<path id="R" d="M-30 0H-18M18 0H30M-18 -8H18V8H-18Z"/>
+<path id="C" d="M-30 0H-4M-4 -14V14M4 -14V14M4 0H30"/>
+<path id="L" d="M-30 0H-24a6 7 0 0 1 12 0a6 7 0 0 1 12 0a6 7 0 0 1 12 0a6 7 0 0 1 12 0H30"/>
+<path id="D" d="M-30 0H-10M-10 -10V10L10 0ZM10 -11V11M10 0H30"/>
+<path id="Z" d="M-30 0H-10M-10 -10V10L10 0ZM4 -14L10 -10V10L16 14M10 0H30"/>
+<path id="B" d="M-30 0H-4M-4 -7V7M4 -15V15M4 0H30"/>
+<path id="M" d="M-30 0H-17M17 0H30M17 0A17 17 0 1 1 -17 0A17 17 0 1 1 17 0M-6 6V-6L0 2L6 -6V6"/>
+<path id="V" d="M0 -30V-17M0 17V30M17 0A17 17 0 1 1 -17 0A17 17 0 1 1 17 0M-6 6V-6L0 2L6 -6V6"/>
+<path id="E" d="M0 0V8M-12 8H12M-7 13H7M-3 18H3"/>
+<path id="N" d="M-30 0H-13M-13 -14V14M-6 -17V-8M-6 -4V4M-6 8V17M-6 -12H12V-30M-6 12H12V30M-6 0H12V12M-4 0L4 -4V4Z"/>
+<path id="P" d="M-30 0H-13M-13 -14V14M-6 -17V-8M-6 -4V4M-6 8V17M-6 -12H12V-30M-6 12H12V30M-6 0H12V-12M9 0L1 -4V4Z"/>
+<path id="Q" d="M-30 0H-8M-8 -14V14M-8 -6L12 -18V-30M-8 6L12 18V30M11 17L2 17L7 9Z"/>
+</defs></svg>
+<header id="top"><div class="in"><div>
+<h1>Mạch điện robot hút bụi, từ định luật Ohm đến BLDC</h1>
+<p>14 bài, chia làm 3 phần. Mạch trong hình là cách đơn giản nhất để chạy một motor, và gần như mỗi linh kiện trong đó là một bài học. Chạm vào tên linh kiện để tới bài.</p>
+<label class="sw"><input type="checkbox" id="run" checked> Cho MOSFET dẫn</label>
+<p id="runT" aria-live="polite"></p></div>
+<svg id="hero" class="run" viewBox="0 0 420 380" role="img" aria-label="Mạch pin, tụ lọc, motor, diode và MOSFET">
+<path id="hp" class="on" d="M40 170V60H252V86M252 154V205M252 265V340H40V230"/>
+<path class="w" d="M40 170V60H330V90M40 230V340H252V265M110 60V170M110 230V340M252 60V86M252 154V205M252 180H330V150M182 235H210M196 235V255M196 315V340"/>
+<use href="#B" transform="translate(40 200) rotate(-90)"/><use href="#C" transform="translate(110 200) rotate(90)"/><use href="#D" transform="translate(330 120) rotate(-90)"/><use href="#N" transform="translate(240 235)"/><use href="#R" transform="translate(196 285) rotate(90)"/>
+<circle class="w" cx="252" cy="120" r="34"/><g id="fan" fill="#191917"><path d="M252 120Q238 100 252 90Q262 104 252 120ZM252 120Q276 118 278 134Q262 138 252 120ZM252 120Q242 142 226 134Q232 120 252 120Z"/></g>
+<rect class="w" x="138" y="222" width="44" height="26" rx="3"/>
+<a href="bai-03-ngan-mach-ho-mach.html"><text x="50" y="158">Pin</text></a><a href="bai-04-tu-dien.html"><text x="129" y="196">Tụ lọc</text></a><a href="bai-11-dong-co-mot-chieu.html"><text x="160" y="116">Motor</text></a><a href="bai-06-ban-dan-pn-diode.html"><text x="348" y="125">Diode</text></a><a href="bai-08-mosfet.html"><text x="264" y="240">MOSFET</text></a><a href="bai-02-noi-tiep-song-song-chia-ap.html"><text x="212" y="290">10k</text></a><a href="bai-12-pwm.html"><text x="143" y="240">PWM</text></a>
+<text id="hi" class="h" x="262" y="325"></text><text x="50" y="50">+14,4V</text><text x="50" y="361">GND</text>
+</svg></div></header>
+<main class="toc">
+<section><div class="in"><div class="row"><div><h2>Phần 1. Điện cơ bản</h2><p>Các mạch ở phần sau đều được xây dựng từ những kiến thức này.</p></div><ol><li><a href="bai-01-ap-dong-tro-cong-suat.html"><span>1</span><span>Điện áp, dòng điện, điện trở và công suất</span></a></li><li><a href="bai-02-noi-tiep-song-song-chia-ap.html"><span>2</span><span>Nối tiếp, song song và chia áp</span></a></li><li><a href="bai-03-ngan-mach-ho-mach.html"><span>3</span><span>Ngắn mạch và hở mạch</span></a></li><li><a href="bai-04-tu-dien.html"><span>4</span><span>Tụ điện và mạch RC</span></a></li><li><a href="bai-05-cuon-cam-tu-cam.html"><span>5</span><span>Cuộn cảm và tự cảm</span></a></li></ol></div></div></section>
+<section><div class="in"><div class="row"><div><h2>Phần 2. Linh kiện bán dẫn</h2><p>Các linh kiện điều khiển thời điểm và chiều của dòng điện.</p></div><ol><li><a href="bai-06-ban-dan-pn-diode.html"><span>6</span><span>Bán dẫn P–N và diode</span></a></li><li><a href="bai-07-zener.html"><span>7</span><span>Diode zener</span></a></li><li><a href="bai-08-mosfet.html"><span>8</span><span>MOSFET</span></a></li><li><a href="bai-09-transistor-bjt.html"><span>9</span><span>Transistor BJT</span></a></li><li><a href="bai-10-op-amp.html"><span>10</span><span>Op-amp</span></a></li></ol></div></div></section>
+<section><div class="in"><div class="row"><div><h2>Phần 3. Motor và điều khiển</h2><p>Cách kết hợp các MOSFET để điều khiển tốc độ và chiều quay của motor.</p></div><ol><li><a href="bai-11-dong-co-mot-chieu.html"><span>11</span><span>Động cơ một chiều</span></a></li><li><a href="bai-12-pwm.html"><span>12</span><span>PWM (điều chế độ rộng xung)</span></a></li><li><a href="bai-13-cau-h.html"><span>13</span><span>Cầu H</span></a></li><li><a href="bai-14-motor-bldc.html"><span>14</span><span>Motor BLDC</span></a></li></ol></div></div></section>
+</main>
+<section id="nho"><div class="in"><h2>Triệu chứng nào thì xem bài nào</h2>
+<table><tr><th>Máy bị</th><th>Nghi trước</th><th>Xem lại</th></tr>
+<tr><td>Không khởi động</td><td>Điện trở bảo vệ đứt, phía sau chập</td><td><a href="bai-01-ap-dong-tro-cong-suat.html">Bài 1</a>, <a href="bai-03-ngan-mach-ho-mach.html">3</a></td></tr>
+<tr><td>Không sạc</td><td>FET chập, cuộn cảm đứt</td><td><a href="bai-05-cuon-cam-tu-cam.html">Bài 5</a>, <a href="bai-08-mosfet.html">8</a></td></tr>
+<tr><td>Chổi cạnh quay mãi</td><td>FET chập D–S, diode đứt</td><td><a href="bai-08-mosfet.html">Bài 8</a>, <a href="bai-11-dong-co-mot-chieu.html">11</a></td></tr>
+<tr><td>LiDAR mất nguồn</td><td>Tụ chập, cầu chì đứt</td><td><a href="bai-04-tu-dien.html">Bài 4</a></td></tr>
+<tr><td>Báo pin yếu dù pin tốt</td><td>Điện trở chia áp đứt</td><td><a href="bai-02-noi-tiep-song-song-chia-ap.html">Bài 2</a></td></tr>
+<tr><td>Báo kẹt dù không kẹt</td><td>Op-amp hoặc shunt sai</td><td><a href="bai-10-op-amp.html">Bài 10</a></td></tr>
+<tr><td>Bánh chỉ chạy một chiều</td><td>Một FET cầu H hỏng</td><td><a href="bai-13-cau-h.html">Bài 13</a></td></tr></table>
+<p><b>An toàn:</b> tháo pin trước khi đo ohm hoặc hàn. Mạch sạc sửa xong phải đo ngõ ra không quá 16,8V (pin 4 cell nối tiếp) rồi mới cắm pin. Pin bị phồng hoặc nóng bất thường phải ngừng sử dụng. Các trị số trong bài là ví dụ; khi sửa máy thật, cần đối chiếu mã linh kiện với datasheet.</p></div></section>
+<script>{
+const $=i=>document.getElementById(i),f=(n,d=1)=>n.toLocaleString('vi-VN',{maximumFractionDigits:d}),T=(i,s)=>$(i).textContent=s,v=i=>+$(i).value,c=i=>$(i).checked;
+const on=(ids,fn)=>{ids.split(' ').forEach(i=>['input','change'].forEach(e=>$(i).addEventListener(e,fn)));fn()};
+const show=(i,b)=>$(i).classList.toggle('off',!b);
+on('run',()=>{const r=c('run');$('hero').classList.toggle('run',r);show('hp',r);T('hi',r?'Có dòng':'Dòng = 0');T('runT',r?'G cao hơn S: MOSFET dẫn, dòng từ pin qua motor xuống GND.':'G bằng S: MOSFET ngắt, motor dừng.')});
+}</script>
+</body></html>
