@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 20. Giúp AI truy cập và hiểu website | AEO From Zero To Hero</title>
+<meta name="description" content="Bot có vào và đọc được trang không?">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#noi-dung">Tới nội dung</a>
+<header class="hero"><div class="wrap">
+<nav class="bar" aria-label="Điều hướng"><a href="../index.html">← Danh sách bài học</a><span>Module 6 · Bài 20/28</span></nav>
+<div class="lesson-head"><span class="n" aria-hidden="true">20</span><h1>Giúp AI truy cập và hiểu website</h1></div>
+</div></header>
+<main class="wrap" id="noi-dung">
+<div class="layout">
+<nav class="toc" aria-label="Trong bài này"><details open><summary>Trong bài này</summary><ol>
+<li><a href="#muc-1">1. Tín hiệu trên website là gì</a></li>
+<li><a href="#muc-2">2. Bot có được phép vào không</a></li>
+<li><a href="#muc-3">3. Bot nhìn thấy gì khi vào trang</a></li>
+<li><a href="#muc-4">4. Bot tìm thấy trang bằng cách nào</a></li>
+<li><a href="#muc-5">5. Vai trò của schema</a></li>
+<li><a href="#muc-6">6. Câu hỏi ôn tập</a></li>
+</ol></details></nav>
+<article>
+<h2 id="muc-1">1. Tín hiệu trên website là gì</h2>
+<p>Khi trả lời một câu hỏi, AI phải chọn trong rất nhiều trang. Tín hiệu (signal) là những gì trên trang giúp AI nhận ra trang nói về điều gì, thông tin có rõ không và có đáng dùng không. Tối ưu trên website (on-page AEO) là làm cho các tín hiệu đó rõ hơn.</p>
+<p>Công việc này bắt đầu từ kỹ thuật. Nếu bot không mở được trang, mọi cải thiện về nội dung đều không có tác dụng. Vì vậy, khi một trang quan trọng không được trích dẫn (citation), hãy loại trừ lỗi kỹ thuật trước khi viết lại bài.</p>
+<h2 id="muc-2">2. Bot có được phép vào không</h2>
+<p>Tệp robots.txt cho biết bot nào được truy cập phần nào của website. Lỗi thường gặp là chặn nhầm. Một quy tắc được thêm từ lúc thử nghiệm có thể còn sót lại sau khi website ra mắt.</p>
+<p>Cần phân biệt mục đích của từng bot. OpenAI dùng GPTBot cho việc huấn luyện và OAI-SearchBot cho tìm kiếm trong ChatGPT. Doanh nghiệp không muốn nội dung được dùng để huấn luyện vẫn có thể cho phép bot tìm kiếm. Nếu chặn tất cả mà không phân biệt, doanh nghiệp có thể tự loại mình khỏi câu trả lời của AI.</p>
+<p>Robots.txt không phải nơi duy nhất cần xem. Tường lửa hoặc dịch vụ chống bot cũng có thể chặn truy cập dù robots.txt cho phép. Nhật ký máy chủ (server log) cho biết bot thật sự nhận được trang hay nhận lỗi.</p>
+<h2 id="muc-3">3. Bot nhìn thấy gì khi vào trang</h2>
+<p>Trình duyệt của người dùng chạy JavaScript rồi mới hiện đủ nội dung. Một số bot chỉ đọc HTML ban đầu. Khi đó, bảng giá do JavaScript tải về sẽ không tồn tại đối với bot.</p>
+<p>Có thể kiểm tra bằng cách xem mã nguồn trang (view source) và tìm một câu quan trọng. Nếu câu đó không có trong mã nguồn, nên chuyển sang tạo HTML từ máy chủ (server-side rendering) hoặc tạo trang tĩnh. Không nên dùng công cụ Inspect để kiểm tra, vì công cụ này hiển thị trang sau khi JavaScript đã chạy.</p>
+<h2 id="muc-4">4. Bot tìm thấy trang bằng cách nào</h2>
+<p>Trang quan trọng cần có liên kết từ những trang khác trong website. Liên kết nội bộ (internal link) vừa giúp bot tìm đến trang, vừa cho biết trang đó liên quan đến chủ đề nào. Chữ trên liên kết nên mô tả đích đến. &quot;Cách tính lương ca đêm&quot; cho nhiều thông tin hơn &quot;xem thêm&quot;.</p>
+<p>Sitemap giúp công cụ tìm kiếm biết danh sách trang và ngày cập nhật. Ngày này chỉ nên đổi khi nội dung thật sự thay đổi. Nếu mọi trang đều ghi ngày hôm nay, thông tin này mất giá trị.</p>
+<h2 id="muc-5">5. Vai trò của schema</h2>
+<p>Dữ liệu có cấu trúc (schema markup) mô tả trang bằng định dạng máy đọc được. Nó cho biết trang là bài viết, sản phẩm hay tổ chức, cùng các chi tiết như tác giả và giá.</p>
+<p>Schema giúp giảm nhầm lẫn, nhưng không làm nội dung yếu trở nên đáng tin. Google cũng cho biết không cần schema đặc biệt để xuất hiện trong tính năng AI của họ. Vì vậy, hãy xem schema là phần hoàn thiện, không phải bước đầu tiên. Nội dung trong schema phải khớp với nội dung người đọc nhìn thấy.</p>
+<h2 id="muc-6">6. Câu hỏi ôn tập</h2>
+<ol><li>Robots.txt cho phép bot, nhưng nhật ký máy chủ ghi lỗi 403. Nguyên nhân có thể là gì?</li>
+<li>Vì sao nên dùng view source thay vì Inspect để kiểm tra?</li>
+<li>Một trang có nội dung mơ hồ nhưng schema đầy đủ. Nên sửa phần nào trước?</li></ol>
+<details class="answer"><summary>Gợi ý trả lời</summary>
+<ol><li>Tường lửa hoặc dịch vụ chống bot đang chặn truy cập.</li>
+<li>View source cho thấy HTML ban đầu, gần với những gì bot không chạy JavaScript nhận được.</li>
+<li>Sửa nội dung. Schema chỉ mô tả lại những gì trang đã có.</li></ol>
+</details>
+</article>
+</div>
+<nav class="pager" aria-label="Chuyển bài"><a class="prev" href="module-6-toi-uu-website.html" rel="prev"><small>← Phần trước</small><b>Module 6. Tối ưu website</b></a><a class="next" href="module-08-bai-02-noi-dung.html" rel="next"><small>Phần tiếp theo →</small><b>Bài 21. Viết nội dung để AI dễ trích dẫn</b></a></nav>
+</main>
+</body>
+</html>

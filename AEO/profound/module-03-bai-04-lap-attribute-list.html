@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 11. Biến pattern thành attribute list | AEO From Zero To Hero</title>
+<meta name="description" content="Viết từng attribute thế nào cho dùng được?">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#noi-dung">Tới nội dung</a>
+<header class="hero"><div class="wrap">
+<nav class="bar" aria-label="Điều hướng"><a href="../index.html">← Danh sách bài học</a><span>Module 3 · Bài 11/28</span></nav>
+<div class="lesson-head"><span class="n" aria-hidden="true">11</span><h1>Biến pattern thành attribute list</h1></div>
+</div></header>
+<main class="wrap" id="noi-dung">
+<div class="layout">
+<nav class="toc" aria-label="Trong bài này"><details open><summary>Trong bài này</summary><ol>
+<li><a href="#muc-1">Mở bài</a></li>
+<li><a href="#muc-2">1. Pattern khác attribute ở đâu?</a></li>
+<li><a href="#muc-3">2. Bảy nhóm attribute để bắt đầu</a></li>
+<li><a href="#muc-11">3. Khi bảy nhóm chưa đủ</a></li>
+<li><a href="#muc-12">4. Cập nhật danh sách thường xuyên</a></li>
+</ol></details></nav>
+<article>
+<h2 id="muc-1">Mở bài</h2>
+<p>Sau Bài 10, bạn đã có một số pattern. Ví dụ: &quot;Khách hàng lo lắng về giai đoạn làm quen với sản phẩm (<em>onboarding</em>).&quot;</p>
+<p>Đây là một pattern thật, nhưng chưa dùng được ngay. Người viết nhận câu này sẽ không biết phải viết gì. Bạn cũng chưa thể đặt thành một prompt để theo dõi, hay dựa vào đó để kiểm tra câu trả lời của AI.</p>
+<p>Nhiều team dừng lại ở đúng chỗ này. Bài 11 hướng dẫn bước tiếp theo: biến pattern thành attribute list.</p>
+<h2 id="muc-2">1. Pattern khác attribute ở đâu?</h2>
+<p><strong>Giải thích.</strong></p>
+<ul><li><strong>Pattern</strong> cho biết cần <strong>tìm hiểu ở đâu</strong>.</li>
+<li><strong>Attribute</strong> cho biết cần <strong>viết gì</strong>, <strong>theo dõi gì</strong>, và <strong>dựa vào đâu để kiểm tra</strong> câu trả lời của AI.</li></ul>
+<p>Một dòng trong attribute list đạt yêu cầu khi bạn viết được một prompt từ dòng đó, và nhận ra được thế nào là một câu trả lời tốt.</p>
+<p><strong><mark>Ví dụ.</mark></strong> Đây là một phần attribute list của Profound, thuộc nhóm product category:</p>
+<ul><li>GEO Tool</li>
+<li>AEO Tool</li>
+<li>AI Visibility Tool</li>
+<li>Answer Engine Optimization Tool</li>
+<li>AI Search Optimization Tool</li></ul>
+<p>Không dòng nào mơ hồ. Dòng nào cũng có thể chuyển thành prompt ngay, chẳng hạn &quot;AEO tool nào tốt nhất?&quot;.</p>
+<p>Mỗi dòng có một số prompt riêng và được theo dõi bằng bốn chỉ số:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Bảng: Chỉ số, Cho biết"><table><thead><tr><th scope="col">Chỉ số</th><th scope="col">Cho biết</th></tr></thead><tbody>
+<tr><td><strong>Visibility rank</strong></td><td>Mình đứng thứ mấy so với đối thủ</td></tr>
+<tr><td><strong>Visibility score</strong></td><td>Bao nhiêu phần trăm câu trả lời có tên mình</td></tr>
+<tr><td><strong>Share of voice</strong></td><td>Mình chiếm bao nhiêu phần trong tổng số lần các thương hiệu được nhắc</td></tr>
+<tr><td><strong>Average position</strong></td><td>Trung bình tên mình đứng ở vị trí thứ mấy trong câu trả lời</td></tr>
+</tbody></table></div>
+<h2 id="muc-3">2. Bảy nhóm attribute để bắt đầu</h2>
+<p>Để không phải nghĩ từ đầu, bạn có thể đi lần lượt qua bảy nhóm sau.</p>
+<h3 id="muc-4">Nhóm 1: Loại sản phẩm (<em>product category</em>)</h3>
+<p><strong>Giải thích.</strong> Đây là cách người mua gọi loại sản phẩm của bạn. Thường có nhiều cách gọi, và cách khách gọi có thể khác cách công ty gọi. AI cần thấy cả hai thì mới xếp bạn vào đúng loại.</p>
+<p><strong><mark>Ví dụ.</mark></strong> Khách tìm &quot;CRM cho agency&quot;, trong khi công ty tự gọi là &quot;nền tảng quản lý khách hàng&quot; (<em>client management platform</em>). Cả hai đều đúng, nên cả hai cần có trong danh sách.</p>
+<h3 id="muc-5">Nhóm 2: Ngành (<em>industry and vertical</em>)</h3>
+<p><strong>Giải thích.</strong> Mỗi ngành có cách nói và mối quan tâm riêng, kể cả khi dùng cùng một sản phẩm.</p>
+<p><strong><mark>Ví dụ.</mark></strong> Một phần mềm xếp lịch bán cho cả bệnh viện và ngân hàng:</p>
+<ul><li>Bệnh viện nói về luồng bệnh nhân và bố trí nhân sự.</li>
+<li>Ngân hàng nói về việc bố trí đủ người ở các chi nhánh và tuân thủ quy định.</li></ul>
+<h3 id="muc-6">Nhóm 3: Vấn đề của khách (<em>pain points</em>)</h3>
+<p><strong>Giải thích.</strong> Đây là vấn đề khiến khách phải đi tìm giải pháp. Hãy ghi đúng lời phàn nàn cụ thể mà khách sẽ gõ, không ghi câu quảng cáo chung chung.</p>
+<p><strong><mark>Ví dụ.</mark></strong></p>
+<ul><li>Chưa đạt: &quot;Chúng tôi giúp nâng cao hiệu quả.&quot;</li>
+<li>Đạt: &quot;Team chúng tôi không theo dõi được pipeline vì nằm rải rác ở ba công cụ.&quot;</li>
+<li>Đạt, với phần mềm quản lý dự án: &quot;Chúng tôi hay bỏ sót việc khi bàn giao giữa thiết kế và kỹ thuật.&quot;</li></ul>
+<h3 id="muc-7">Nhóm 4: Cách sử dụng (<em>use cases</em>)</h3>
+<p><strong>Giải thích.</strong> Đây là cách khách thực sự dùng sản phẩm. Nó có thể khác với những gì công ty đang quảng bá.</p>
+<p><strong><mark>Ví dụ.</mark></strong> Một team mua công cụ khảo sát để lấy ý kiến khách hàng, rồi nhận ra công cụ này còn dùng để sàng lọc ứng viên được. Đó là thêm một use case để làm nội dung.</p>
+<h3 id="muc-8">Nhóm 5: Khả năng kết nối (<em>integrations</em>)</h3>
+<p><strong>Giải thích.</strong> Đây là những hệ thống mà sản phẩm của bạn kết nối được. Với nhiều người mua, đây là yêu cầu bắt buộc, quyết định bạn có được vào danh sách rút gọn (<em>shortlist</em>) hay không.</p>
+<p><strong><mark>Ví dụ.</mark></strong> Khi chọn công cụ mới, team sales có thể hỏi trước tiên: &quot;Có kết nối được với CRM và nền tảng email của chúng tôi không?&quot;</p>
+<h3 id="muc-9">Nhóm 6: Tính năng (<em>features</em>)</h3>
+<p><strong>Giải thích.</strong> Chỉ ghi những tính năng làm bạn <strong>khác</strong> với một sản phẩm thông thường cùng loại.</p>
+<p><strong><mark>Ví dụ.</mark></strong> Ứng dụng ghi chú thông thường chỉ lưu văn bản. Ứng dụng nổi bật hơn thì tự ghi lại nội dung cuộc họp và rút ra những việc cần làm. Phần khác biệt đó mới là attribute.</p>
+<h3 id="muc-10">Nhóm 7: Người quyết định mua (<em>buyer persona</em>)</h3>
+<p><strong>Giải thích.</strong> Cùng một sản phẩm, nhưng mỗi người mua hỏi một câu khác nhau, tùy vào vai trò của họ.</p>
+<p><strong><mark>Ví dụ.</mark></strong> Cùng quan tâm đến AEO:</p>
+<ul><li><strong>SEO manager</strong> hỏi: &quot;Làm thế nào để có citation trong câu trả lời của AI?&quot;</li>
+<li><strong>Founder</strong> hỏi: &quot;Đầu tư vào AI visibility có đáng thời gian không?&quot;</li></ul>
+<h2 id="muc-11">3. Khi bảy nhóm chưa đủ</h2>
+<p><strong>Giải thích.</strong> Bảy nhóm trên là điểm bắt đầu, không phải điểm kết thúc. Công ty bạn có thể cần thêm một nhóm riêng mà không danh sách chung nào có.</p>
+<p><strong><mark>Ví dụ.</mark></strong> ShipBob cung cấp dịch vụ kho và giao hàng cho thương mại điện tử. Họ theo dõi thêm nhóm <strong>vị trí kho hàng</strong> (<em>fulfillment center location</em>), vì khách hàng hỏi thẳng về điều này. ShipBob biết được nhờ lắng nghe người mua, đúng với việc tìm hiểu ở Bài 10.</p>
+<h2 id="muc-12">4. Cập nhật danh sách thường xuyên</h2>
+<p>Bản đầu tiên không cần hoàn hảo. Chỉ cần đủ cụ thể để từ <strong>bất kỳ dòng nào</strong> cũng viết được một prompt.</p>
+<p>Sau đó, hãy coi đây là một tài liệu luôn được cập nhật (<em>living document</em>). Định vị có thể thay đổi, đối thủ mới xuất hiện, và một pattern sáu tháng trước còn nhỏ có thể trở thành điều khách quan tâm nhất hôm nay.</p>
+<ul><li><strong>Định kỳ:</strong> xem lại mỗi quý một lần.</li>
+<li><strong>Khi có thay đổi lớn:</strong> xem lại ngay khi đổi thương hiệu, ra mắt sản phẩm hoặc nhắm tới nhóm khách mới.</li></ul>
+</article>
+</div>
+<nav class="pager" aria-label="Chuyển bài"><a class="prev" href="module-03-bai-03-tim-diem-chung.html" rel="prev"><small>← Phần trước</small><b>Bài 10. Tìm pattern trong lời khách hàng</b></a><a class="next" href="module-03-bai-05-chon-attribute-uu-tien.html" rel="next"><small>Phần tiếp theo →</small><b>Bài 12. Nên ưu tiên attribute nào trước?</b></a></nav>
+</main>
+</body>
+</html>
